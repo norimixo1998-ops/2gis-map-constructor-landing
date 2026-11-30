@@ -1,6 +1,6 @@
-# Паспорта секций
+# Паспорта блоков
 
-Названия и ID типов секций совпадают с [каталогом и правилами сборки](landing-blocks-spec.md) и [корневым README](../README.md). ID `S01`–`S14` обозначают тип, а не порядок на странице: последовательность задаётся ТЗ конкретного лендинга. Технические имена файлов и React-компонентов связаны с типами через каталог; [правила именования](file-naming-conventions.md) описывают формат новых путей.
+Названия и ID типов секций совпадают с [каталогом и правилами сборки](landing-blocks-spec.md) и [корневым README](../README.md). ID `S01`–`S15` обозначают тип, а не порядок на странице: последовательность задаётся ТЗ конкретного лендинга. Технические имена файлов и React-компонентов связаны с типами через каталог; [правила именования](file-naming-conventions.md) описывают формат новых путей.
 
 | ID | Название типа | Паспорт |
 | --- | --- | --- |
@@ -18,7 +18,14 @@
 | S12 | Вопросы и ответы | [faq-spec.md](faq-spec.md) |
 | S13 | Форма заявки | [cta-form-spec.md](cta-form-spec.md) |
 | S14 | Горизонтальная панель | [horizontal-panel-spec.md](horizontal-panel-spec.md) |
+| S15 | Числовые факты о продукте | [numeric-facts-spec.md](numeric-facts-spec.md) |
 
-Отдельно описаны общие [Header](header-spec.md), [Footer](footer-spec.md), [упрощённый Header для отдельных лендингов](campaign-header-spec.md), [состояния кнопок](button-states-spec.md), [ИИ-чат](ai-chat-handoff.md) и [сборка акции «ГеоПоток: Логистика»](geoflow-holiday-blocks-spec.md). Они не добавляют новых типов в каталог.
+## Интерактивные блоки поверх страницы
+
+| ID | Название типа | Паспорт | Где используется |
+| --- | --- | --- | --- |
+| O01 | Видео в поп-апе | [video-popup-spec.md](video-popup-spec.md) | Второе действие S01 на `/geoflow-hero-preview` |
+
+O01 не занимает место в последовательности секций. Отдельно также описаны общие [Header](header-spec.md), [Footer](footer-spec.md), [упрощённый Header для отдельных лендингов](campaign-header-spec.md), [состояния кнопок](button-states-spec.md), [ИИ-чат](ai-chat-handoff.md) и [сборка акции «ГеоПоток: Логистика»](geoflow-holiday-blocks-spec.md).
 
 Паспорт сборки акции относится к раннему маршруту `/geoflow-holiday`. Фактический состав новой сборки `/geoflow-hero-preview` приведён в [каталоге секций](landing-blocks-spec.md) и [README приложения](../landing-prototype/README.md); тексты — в [`content/geoflow-hero-preview.ts`](../landing-prototype/content/geoflow-hero-preview.ts).

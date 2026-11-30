@@ -6,14 +6,15 @@ import { Faq } from "../../components/faq/Faq";
 import { CampaignHeader } from "../../components/campaign-header/CampaignHeader";
 import { ImageFeatureCards } from "../../components/image-feature-cards/ImageFeatureCards";
 import { IconFeatureNumbers } from "../../components/icon-feature-numbers/IconFeatureNumbers";
+import { NumericFacts } from "../../components/numeric-facts/NumericFacts";
 import { DeliveryScenarios } from "../../components/delivery-scenarios/DeliveryScenarios";
 import { IntermediateCta } from "../../components/intermediate-cta/IntermediateCta";
 import { AudienceScenarios } from "../../components/audience-scenarios/AudienceScenarios";
-import { audienceScenarios, capabilities, connectCta, deliveryScenarios, faq, hero, keyPoints, workTools, workflow } from "../../content/geoflow-hero-preview";
+import { audienceScenarios, capabilities, connectCta, deliveryScenarios, faq, hero, keyPoints, numericFacts, workTools, workflow } from "../../content/geoflow-hero-preview";
 import { typographContent } from "../../lib/typography";
 import styles from "./page.module.css";
 
-const copy = typographContent({ hero, keyPoints, audienceScenarios, workflow, deliveryScenarios, capabilities, workTools, faq, connectCta });
+const copy = typographContent({ hero, keyPoints, audienceScenarios, numericFacts, workflow, deliveryScenarios, capabilities, workTools, faq, connectCta });
 
 export const metadata: Metadata = {
   title: "Доставка на завтра — акция ГеоПотока",
@@ -22,5 +23,5 @@ export const metadata: Metadata = {
 };
 
 export default function GeoflowHeroPreviewPage() {
-  return <><CampaignHeader holidayGarland /><main className={styles.page}><div className={styles.heroStage}><Hero {...copy.hero} /></div><MainValues {...copy.keyPoints} /><AudienceScenarios {...copy.audienceScenarios} /><StartWork {...copy.workflow} /><DeliveryScenarios {...copy.deliveryScenarios} /><IconFeatureNumbers {...copy.workTools} /><ImageFeatureCards {...copy.capabilities} /><Faq {...copy.faq} /><IntermediateCta {...copy.connectCta} /></main></>;
+  return <><CampaignHeader holidayGarland /><main className={styles.page}><div className={styles.heroStage}><Hero {...copy.hero} /></div><AudienceScenarios {...copy.audienceScenarios} /><MainValues {...copy.keyPoints} /><NumericFacts {...copy.numericFacts} /><StartWork {...copy.workflow} /><DeliveryScenarios {...copy.deliveryScenarios} /><IconFeatureNumbers {...copy.workTools} /><ImageFeatureCards {...copy.capabilities} /><Faq {...copy.faq} /><IntermediateCta {...copy.connectCta} /></main></>;
 }

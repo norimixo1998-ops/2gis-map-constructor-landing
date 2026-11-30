@@ -1,13 +1,13 @@
 import type { CSSProperties } from "react";
 import { publicAsset } from "../../lib/public-asset";
-import type { HeroAction } from "./Hero";
+import type { HeroLinkAction } from "./Hero";
 import { actionLinkProps } from "../../lib/action-link";
 import styles from "./HeroVariant2.module.css";
 
 export type HeroVariant2Props = {
   title: string;
   description: string;
-  actions: [HeroAction<"primary">] | [HeroAction<"secondary">, HeroAction<"primary">];
+  actions: [HeroLinkAction<"primary">] | [HeroLinkAction<"secondary">, HeroLinkAction<"primary">];
   image?: { src: string; mobileSrc?: string; alt: string };
   gridSrc?: string;
   glowSrc?: string;

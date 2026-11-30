@@ -7,16 +7,17 @@ import type { IconFeatureNumbersProps } from "../components/icon-feature-numbers
 import type { DeliveryScenariosProps } from "../components/delivery-scenarios/DeliveryScenarios";
 import type { IntermediateCtaProps } from "../components/intermediate-cta/IntermediateCta";
 import type { AudienceScenariosProps } from "../components/audience-scenarios/AudienceScenarios";
+import type { NumericFactsProps } from "../components/numeric-facts/NumericFacts";
 
 export const hero: HeroProps = {
-  eyebrow: "Геопоток бесплатно до конца февраля",
+  eyebrow: "До 28 февраля 2027 года",
   eyebrowIconSrc: "/icons/geoflow-holiday/snowflake-stroke.svg",
   title: "Доставка на завтра без ручного планирования",
   titleBreakAfter: "завтра",
-  description: "Соберите заказы, при необходимости задайте время доставки и получите готовые маршруты на завтра, неделю, месяц вперёд за 5 минут",
+  description: "Соберите заказы, при необходимости задайте время доставки, и получите готовые маршруты на завтра, неделю, месяц вперёд за 5 минут",
   actions: [
-    { kind: "primary", label: "Подключить курьеров", href: "#connect" },
-    { kind: "secondary", label: "Посмотреть, как считается маршрут", href: "#workflow" },
+    { kind: "primary", label: "Подготовить маршрут", href: "#connect" },
+    { kind: "secondary", label: "Посмотреть, как считается маршрут", video: { title: "Как строится маршрут в ГеоПотоке", src: "/videos/geoflow-hero-preview/route-building.mp4?v=20261130-1033", poster: "/videos/geoflow-hero-preview/route-building-poster.jpg" } },
   ],
   media: {
     kind: "meaningful",
@@ -30,7 +31,7 @@ export const keyPoints: MainValuesProps = {
   id: "key-points",
   orientation: "horizontal",
   items: [
-    { title: "Срок акции", description: "До 28 февраля 2027 года", iconSrc: "/images/benefits/main-values/clock-blue.png" },
+    { title: "3 месяца за 0 ₽", description: "Для первых клиентов", iconSrc: "/images/benefits/main-values/clock-blue.png" },
     { title: "До 5 курьеров", description: "Вместе с диспетчером", iconSrc: "/images/benefits/main-values/courier.png" },
     { title: "Без ограничений", description: "На количество маршрутов", iconSrc: "/images/benefits/main-values/gear.png" },
   ],
@@ -48,8 +49,8 @@ export const audienceScenarios: AudienceScenariosProps = {
     "Сравнение плана и факта",
   ],
   image: {
-    desktop: "/images/audience-scenarios/geopotok-image-desktop.png",
-    mobile: "/images/audience-scenarios/geopotok-image-mobile.png",
+    desktop: "/images/audience-scenarios/geopotok-image-desktop.png?v=20261127",
+    mobile: "/images/audience-scenarios/geopotok-image-mobile.png?v=20261127",
     alt: "Мобильный навигатор курьера на фоне карты с маршрутами доставки",
   },
 };
@@ -57,7 +58,7 @@ export const audienceScenarios: AudienceScenariosProps = {
 export const workflow: StartWorkProps = {
   id: "workflow",
   title: "От списка заказов до маршрута в телефоне",
-  description: "Логист готовит план на завтра, курьеры начинают день с распределенными задачами.",
+  description: "Логист готовит план на завтра, курьеры начинают день с распределенными задачами",
   desktopColumns: 2,
   items: [
     {
@@ -83,7 +84,7 @@ export const deliveryScenarios: DeliveryScenariosProps = {
   id: "delivery-scenarios",
   title: "Сценарий для доставки, где важно выполнить задачу вовремя",
   titleBreakBefore: "где",
-  description: "Сценарии для команд, которые сейчас распределяют заказы в таблицах, мессенджерах и по телефону",
+  description: "Сценарии для команд, которые сейчас распределяют заказы в CRM, Service desk, таблицах, мессенджерах и по телефону",
   items: [
     { title: "Интернет-магазины с собственной доставкой", color: "#12951a", situation: "Вечером заказы нужно распределить по районам", automation: "Постройте маршруты, чтобы утром каждый курьер получил свой план" },
     { title: "Подарки и праздничная атрибутика", color: "#f4776e", situation: "В пиковый день адресов больше, а подарок нужен к точному времени", automation: "Задайте время доставки — маршрут учтёт временные окна" },
@@ -94,7 +95,7 @@ export const deliveryScenarios: DeliveryScenariosProps = {
     { title: "Цветы и флористика", color: "#40c4b3", situation: "Букет нужен к часу, а получателя может не быть дома", automation: "Задайте временное окно и запас времени на вручение при построении маршрута" },
     { title: "Фермерские продукты и подписки", color: "#a5d65b", situation: "Каждую неделю — одни и те же клиенты в разных районах", automation: "Сохраните регулярные маршруты и повторяйте их по расписанию" },
     { title: "Аптеки и медтовары", color: "#59bed4", situation: "Часть заказов срочные, часть — плановые на день", automation: "Поставьте срочные точки в начало маршрута" },
-    { title: "Коммунальные службы и управляющие компании", color: "#f4a261", situation: "В течение дня поступили срочные заявки. Нужно определить ответственных.", automation: "Перепланирование списка задач с учётом доступных исполнителей и отправка им уведомлений об изменениях." },
+    { title: "Коммунальные службы и управляющие компании", color: "#f4a261", situation: "В течение дня поступили срочные заявки. Нужно определить ответственных", automation: "Перепланирование списка задач с учётом доступных исполнителей и отправка им уведомлений об изменениях" },
   ],
 };
 
@@ -106,14 +107,14 @@ export const capabilities: ImageFeatureCardsProps = {
   items: [
     {
       title: "Веб-панель администратора",
-      description: "Управляйте маршрутами и загрузкой курьеров, отслеживайте точки доставки и порядок их посещения на карте. Настраивайте временные окна и контролируйте статус задач в реальном времени.",
+      description: "Управляйте маршрутами и загрузкой курьеров, отслеживайте точки доставки и порядок их посещения на карте. Настраивайте временные окна и контролируйте статус задач в реальном времени",
       imageSrc: "/images/image-feature-cards/Web-logistics-desktops.png",
       mobileImageSrc: "/images/image-feature-cards/Web-logistics-mobile-2.png",
       imageAlt: "Маршруты курьеров и точки доставки на карте веб-панели",
     },
     {
       title: "Приложение курьера",
-      description: "Получайте готовую последовательность адресов на рабочий день и детальный список задач для каждой точки. Удобный мобильный интерфейс поможет эффективно выполнять работу без лишних действий.",
+      description: "Получайте готовую последовательность адресов на рабочий день и детальный список задач для каждой точки. Удобный мобильный интерфейс поможет эффективно выполнять работу без лишних действий",
       imageSrc: "/images/image-feature-cards/Web-logistics-desktop.png",
       mobileImageSrc: "/images/image-feature-cards/Web-logistics-mobile.png",
       imageAlt: "Маршрут курьера на карте в мобильном приложении",
@@ -137,13 +138,13 @@ export const workTools: IconFeatureNumbersProps = {
     },
     {
       title: "Публичный API",
-      description: "Передача заказов из вашей учётной системы. Настройка обмена выполняется отдельно.",
+      description: "Передача заказов из вашей учётной системы. Настройка обмена выполняется отдельно",
       iconSrc: "/images/icon-feature-cards/globe-stroke.svg",
     },
   ],
   metrics: [
-    { value: "350", label: "задач в одном маршрутном плане" },
-    { value: "200", label: "агентов в одном маршруте" },
+    { value: "до 350", label: "задач в одном маршрутном плане" },
+    { value: "до 200", label: "агентов в одном маршруте" },
   ],
   note: "В рамках акции доступ предоставляется до пяти исполнителей (курьеров)",
 };
@@ -163,15 +164,28 @@ export const faq: FaqProps = {
     { question: "Как добавить заказы?", answer: "Адреса и задачи можно загрузить через веб-панель или передать через публичный API." },
     { question: "Нужна ли интеграция с учётной системой?", answer: "Для начала работы можно использовать веб-панель. Передачу заказов из учётной системы можно настроить через публичный API." },
     { question: "На каких устройствах работает приложение курьера?", answer: "Приложение курьера работает на Android 10 и выше, а также на iOS." },
+    { question: "Сколько занимает внедрение?", answer: "Подключиться и начать работать можно сразу после регистрации в продукте." },
+  ],
+};
+
+export const numericFacts: NumericFactsProps = {
+  id: "implementation-results",
+  title: "Результаты внедрения",
+  description: "Показатели помогают оценить эффект от планирования и контроля маршрутов в Геопотоке",
+  items: [
+    { value: "≥ 3 раза", label: "сокращение времени на планирование задач и контроль выполнения" },
+    { value: "до 60%", label: "уменьшение опозданий по заказам" },
+    { value: "до 25%", label: "рост эффективности персонала" },
+    { value: "до 20%", label: "экономия затрат на логистику", footnote: "За счёт оптимизации времени сотрудников, сокращения маршрутов и, как следствие, расходов на ГСМ." },
   ],
 };
 
 export const connectCta: IntermediateCtaProps = {
   id: "connect",
   title: "Подготовьте маршруты следующего рабочего дня",
-  description: "Оставьте рабочие контакты, чтобы обсудить подключение команды к 2ГИС ГеоПоток: Логистика",
+  description: "Оставьте рабочие контакты, чтобы обсудить подключение команды к Геопотоку",
   primaryAction: {
-    label: "Подключить курьеров",
+    label: "Подготовить маршрут",
     href: "https://geoflow.2gis.ru/auth/register?utm_content=landing_page&utm_source=dev.2gis-geoflow&utm_medium=dev.2gis-geoflow&utm_campaign=dev.2gis-geoflow",
     target: "_blank",
   },

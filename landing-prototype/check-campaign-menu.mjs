@@ -14,10 +14,10 @@ try {
     const badge = page.locator("header span[class*='badge']");
     const headerOverflow = await page.locator("header > div:first-child").evaluate((inner) => [...inner.querySelectorAll("img, span, button, a")].filter((element) => getComputedStyle(element).display !== "none" && element.getBoundingClientRect().right > innerWidth + 1).map((element) => ({ tag: element.tagName, text: element.textContent, right: element.getBoundingClientRect().right })));
     assert.deepEqual(headerOverflow, [], `${width}px header overflow`);
-    assert.equal(await menuButton.isVisible(), width <= 768, `${width}px burger visibility`);
-    assert.equal(await badge.isVisible(), width <= 768 || width >= 992, `${width}px badge visibility`);
+    assert.equal(await menuButton.isVisible(), width <= 991, `${width}px burger visibility`);
+    assert.equal(await badge.isVisible(), true, `${width}px badge visibility`);
 
-    if (width <= 768) {
+    if (width <= 991) {
       const positions = await page.evaluate(() => {
         const header = document.querySelector("header");
         const logo = header.querySelector('img[alt="2ГИС"]');
@@ -35,11 +35,11 @@ try {
       await dialog.waitFor();
       assert.equal(await menuButton.getAttribute("aria-expanded"), "true");
       assert.deepEqual(await dialog.getByRole("navigation").getByRole("link").allTextContents(), ["Акция", "Как работает", "Кому подходит", "Вопросы"]);
-      assert.equal(await dialog.getByRole("link", { name: "Подключить курьеров" }).isVisible(), true);
+      assert.equal(await dialog.getByRole("link", { name: "Подготовить маршрут" }).isVisible(), true);
       assert.equal(await page.evaluate(() => document.body.style.overflow), "hidden");
       assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("aria-label")), "Закрыть меню");
       await page.keyboard.press("Shift+Tab");
-      assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Подключить курьеров");
+      assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Подготовить маршрут");
       await page.keyboard.press("Tab");
       assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("aria-label")), "Закрыть меню");
       const bounds = await dialog.boundingBox();
@@ -56,9 +56,9 @@ try {
       assert.equal(new URL(page.url()).hash, "#faq");
       assert.equal(await dialog.count(), 0);
       assert.notEqual(await page.evaluate(() => document.body.style.overflow), "hidden");
-      if (width === 768) {
+      if (width === 991) {
         await menuButton.click();
-        await page.setViewportSize({ width: 769, height: 800 });
+        await page.setViewportSize({ width: 992, height: 800 });
         assert.equal(await dialog.count(), 0);
       }
     }

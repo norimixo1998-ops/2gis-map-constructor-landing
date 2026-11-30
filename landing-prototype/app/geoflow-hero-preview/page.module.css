@@ -3,8 +3,14 @@
 }
 
 .heroStage > section { width: 100%; }
-.page > section:first-of-type { margin-top: 80px; }
+.page > section:first-of-type { margin-top: 120px; }
+.page > :global(#audience-scenarios) { margin-bottom: 0; }
+.page > :global(#key-points) { margin-top: 32px; }
 
 @media (max-width: 991px) {
   .page > section:first-of-type { margin-top: 64px; }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .page > section:first-of-type { margin-top: 120px; }
 }

@@ -39,7 +39,7 @@ export function CampaignHeader({ holidayGarland = false }: { holidayGarland?: bo
     document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
 
-    const desktop = window.matchMedia("(min-width: 769px)");
+    const desktop = window.matchMedia("(min-width: 992px)");
     const closeOnDesktop = () => {
       if (desktop.matches) setMenuOpen(false);
     };
@@ -88,7 +88,7 @@ export function CampaignHeader({ holidayGarland = false }: { holidayGarland?: bo
                   ? <a key={label} href={href}>{label}</a>
                   : <span key={label}>{label}</span>)}
               </nav>
-              <a className={styles.action} href="#connect">Подключить курьеров</a>
+              <a className={styles.action} href="#connect">Подготовить маршрут</a>
             </div>
             <div className={styles.mobileControls}>
               <button ref={menuButtonRef} className={styles.menuToggle} type="button" aria-label="Открыть меню" aria-expanded={menuOpen} aria-controls="campaign-mobile-menu" onClick={() => setMenuOpen(true)}>
@@ -108,7 +108,7 @@ export function CampaignHeader({ holidayGarland = false }: { holidayGarland?: bo
               <nav className={styles.menuNavigation} aria-label="Навигация по лендингу">
                 {navigation.map(({ label, href }) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
               </nav>
-              <a className={styles.menuAction} href="#connect" onClick={() => setMenuOpen(false)}>Подключить курьеров</a>
+              <a className={styles.menuAction} href="#connect" onClick={() => setMenuOpen(false)}>Подготовить маршрут</a>
             </div>
           </div>
         ) : null}

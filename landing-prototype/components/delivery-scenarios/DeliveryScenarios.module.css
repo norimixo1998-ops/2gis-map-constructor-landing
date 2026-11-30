@@ -1,7 +1,7 @@
 .section { width: min(calc(100% - 32px), var(--content-width)); margin: 120px auto; color: #fff; font-family: var(--font-suisse), Arial, sans-serif; }
 .section h2 { max-width: 750px; margin: 0 0 20px; font-size: 44px; font-weight: 500; line-height: 52px; letter-spacing: -.01em; }
 .desktopBreak { display: none; }
-@media (min-width: 1080px) { .desktopBreak { display: initial; } }
+@media (min-width: 1080px) { .section h2 { max-width: 860px; } .desktopBreak { display: initial; } }
 .section h2:has(+ .panels) { margin-bottom: var(--section-heading-content-gap); }
 .description { max-width: 750px; margin: 0 0 48px; font-size: 16px; line-height: 24px; }
 .panels { display: flex; gap: 10px; height: 420px; }

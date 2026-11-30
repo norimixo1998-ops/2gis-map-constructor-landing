@@ -1,14 +1,25 @@
 import type { CSSProperties } from "react";
 import { publicAsset } from "../../lib/public-asset";
 import { actionLinkProps } from "../../lib/action-link";
+import { VideoPopup, type VideoPopupMedia } from "../video-popup/VideoPopup";
 import styles from "./Hero.module.css";
 
-export type HeroAction<Kind extends "primary" | "secondary"> = {
+type HeroActionBase<Kind extends "primary" | "secondary"> = {
   kind: Kind;
   label: string;
+};
+
+export type HeroLinkAction<Kind extends "primary" | "secondary"> = HeroActionBase<Kind> & {
   href: string;
   target?: "_self" | "_blank";
+  video?: never;
 };
+
+export type HeroAction<Kind extends "primary" | "secondary"> = HeroLinkAction<Kind> | (HeroActionBase<Kind> & {
+  video: VideoPopupMedia;
+  href?: never;
+  target?: never;
+});
 
 export type HeroVisualSource = {
   src: string;
@@ -84,7 +95,9 @@ export function Hero({ eyebrow, eyebrowIconSrc, title, titleBreakAfter, descript
             <p>{description}</p>
           </div>
           <div className={styles.actions}>
-            {actions.map((action) => (
+            {actions.map((action) => action.video ? (
+              <VideoPopup key={action.kind} label={action.label} media={action.video} className={`${styles.action} ${styles.secondary}`} />
+            ) : (
               <a
                 key={action.kind}
                 className={`${styles.action} ${action.kind === "primary" ? styles.primary : styles.secondary}`}
