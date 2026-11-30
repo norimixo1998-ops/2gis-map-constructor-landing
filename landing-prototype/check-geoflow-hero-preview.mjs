@@ -25,7 +25,7 @@ try {
           return { family: style.fontFamily, weight: style.fontWeight, size: style.fontSize, lineHeight: style.lineHeight };
         });
         const divider = getComputedStyle(header, "::after");
-        const heroSecondary = document.querySelectorAll("main section a")[1];
+        const heroSecondary = document.querySelectorAll("main > div:first-child section a, main > div:first-child section button")[1];
         const heroLayout = document.querySelector("main > div:first-child section > div");
         return {
           count: document.querySelectorAll("body > header").length,
@@ -57,8 +57,9 @@ try {
         const style = getComputedStyle(tag);
         return { height: tag.getBoundingClientRect().height, gap: style.gap, padding: style.padding, radius: style.borderRadius, color: style.color, background: style.backgroundColor, blur: style.backdropFilter };
       })(),
-      buttons: [...document.querySelectorAll("main > div:first-child section a")].map((a) => a.textContent.trim()),
+      buttons: [...document.querySelectorAll("main > div:first-child section a, main > div:first-child section button")].map((action) => action.textContent.trim()),
       imageLoaded: document.querySelector("main picture img")?.naturalWidth > 0,
+      heroImageSrc: document.querySelector("main picture img")?.currentSrc,
       keyPoints: [...document.querySelectorAll("#key-points li")].map((card) => ({
         title: card.querySelector("h3")?.textContent,
         titleLines: Math.round(card.querySelector("h3").getBoundingClientRect().height / parseFloat(getComputedStyle(card.querySelector("h3")).lineHeight)),
@@ -183,6 +184,10 @@ try {
     }
     if (response?.status() !== 200 || result.header.count !== 1 || result.header.height !== 80 || result.header.spacerHeight !== 80 || !result.header.logoLoaded || !result.header.badge || result.header.languageCount !== 0 || result.header.heroTopPadding !== (width <= 991 ? 40 : 80) || (width <= 991 ? !result.header.menuVisible || !result.header.menuLoaded || result.header.navVisible : result.header.menuVisible || !result.header.navVisible || result.header.nav.join() !== "Акция,Как работает,Кому подходит,Вопросы") || plain(result.title) !== "Доставка на завтра без ручного планирования" || plain(result.tag) !== "До 28 февраля 2027 года" || !result.tagIconLoaded || result.tagGeometry.height !== 40 || result.tagGeometry.gap !== "4px" || result.tagGeometry.padding !== "8px 12px" || result.tagGeometry.radius !== "12px" || result.tagGeometry.color !== "rgb(59, 182, 67)" || result.tagGeometry.background !== "rgba(25, 170, 30, 0.12)" || result.tagGeometry.blur !== "blur(40px)" || result.buttons.length !== 2 || !result.imageLoaded || result.keyPoints.length !== 3 || result.keyPoints.some((card, i) => plain(card.title) !== expectedKeyPoints[i][0] || plain(card.description) !== expectedKeyPoints[i][1] || !card.iconLoaded || card.direction !== "row") || result.heroToFirstSection !== (width < 768 ? 64 : 120) || (width >= 900 && result.keyPoints.some((card) => card.height !== result.keyPoints[0].height)) || plain(result.workflow.title) !== "От списка заказов до маршрута в телефоне" || result.workflow.intro.length !== 1 || result.workflow.eyebrowCount !== 0 || plain(result.workflow.intro[0]) !== "Логист готовит план на завтра, курьеры начинают день с распределенными задачами" || result.workflow.headingToDescription !== 20 || result.workflow.descriptionToCards !== (width <= 768 ? 36 : 48) || result.workflow.descriptionStyle.fontSize !== "16px" || result.workflow.descriptionStyle.lineHeight !== "24px" || result.workflow.descriptionStyle.color !== "rgb(255, 255, 255)" || (width >= 900 && result.workflow.columns !== 2) || result.workflow.cards.length !== 4 || result.workflow.cards.some((card, i) => plain(card.heading) !== expectedSteps[i] || plain(card.text) !== expectedStepTexts[i] || card.number !== String(i + 1).padStart(2, "0") || card.clipped) || !result.faq.afterCapabilities || plain(result.faq.title) !== "Вопросы и ответы" || result.faq.questions.length !== expectedFaq.length || result.faq.questions.some((question, i) => plain(question.text) !== expectedFaq[i][0] || plain(question.answer) !== expectedFaq[i][1] || question.expanded !== (i === 0 ? "true" : "false")) || (width >= 1200 && result.h2TooWide.length) || result.footerCount || result.overflow) {
       throw new Error(`${name}: ${JSON.stringify({ status: response?.status(), ...result })}`);
+    }
+    const expectedHeroImage = width <= 991 ? "Christmas-tree-mobile.png" : "Christmas-tree-desktop.png";
+    if (!result.heroImageSrc?.endsWith(`/images/hero/${expectedHeroImage}`) || result.buttons.map(plain).join() !== "Подготовить маршрут,Посмотреть, как считается маршрут") {
+      throw new Error(`${name}: unexpected Hero media or actions: ${JSON.stringify({ src: result.heroImageSrc, buttons: result.buttons })}`);
     }
     const audience = await page.locator("#audience-scenarios").evaluate((section) => ({
       afterHero: section.previousElementSibling?.className?.includes("heroStage"), beforeKeyPoints: section.nextElementSibling?.id === "key-points",

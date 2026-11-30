@@ -21,9 +21,9 @@ export const hero: HeroProps = {
   ],
   media: {
     kind: "meaningful",
-    desktop: { src: "/images/hero/logistics-desktop.png", placement: "contain" },
-    mobile: { src: "/images/hero/logistics-mobile.png", placement: "contain" },
-    alt: "Объёмная иконка ГеоПотока с маршрутом на карте",
+    desktop: { src: "/images/hero/Christmas-tree-desktop.png", placement: "contain" },
+    mobile: { src: "/images/hero/Christmas-tree-mobile.png", placement: "contain" },
+    alt: "Зелёная новогодняя ёлка в форме маршрута с метками ГеоПотока",
   },
 };
 

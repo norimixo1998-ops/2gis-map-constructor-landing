@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | `/` — Конструктор карт | S01 (вариант 2) → S02 → S04 → S11 → S08 → S09 → S10 → S12 → S13 | Данные содержательных секций, включая S10, находятся в [`content/map-constructor.ts`](content/map-constructor.ts). |
 | `/geoflow-holiday` — черновик акции | S01 (вариант 1) → S07 → S02 → S08 → S09 → S11 → S12 | [`content/geoflow-holiday.ts`](content/geoflow-holiday.ts); состав описан в [паспорте сборки](../specs/geoflow-holiday-blocks-spec.md). |
-| `/geoflow-hero-preview` — новая сборка акции | S01 → S07 → S03 → S15 → S09 → S14 → S05 → S04 → S12 → S11 | [`content/geoflow-hero-preview.ts`](content/geoflow-hero-preview.ts); упрощённый Header с зажжённой гирляндой, вторая кнопка S01 открывает O01 с видео. В S03 показано предложение «3 месяца за 0 ₽», в S15 — четыре предварительных результата внедрения. Далее идут десять сценариев в горизонтальной панели, инструменты, карточки с изображениями, FAQ и финальный CTA с кнопкой регистрации. |
+| `/geoflow-hero-preview` — новая сборка акции | S01 → S07 → S03 → S15 → S09 → S14 → S05 → S04 → S12 → S11 | [`content/geoflow-hero-preview.ts`](content/geoflow-hero-preview.ts); упрощённый Header с зажжённой гирляндой, новогодние иллюстрации S01 для десктопа и мобильного экрана, вторая кнопка S01 открывает вспомогательный блок O01 с видео. В S03 показано предложение «3 месяца за 0 ₽», в S15 — четыре предварительных результата внедрения. Далее идут десять сценариев в горизонтальной панели, инструменты, карточки с изображениями, FAQ и финальный CTA с кнопкой регистрации. |
 
 Порядок задают [`app/page.tsx`](app/page.tsx), [`app/geoflow-holiday/page.tsx`](app/geoflow-holiday/page.tsx) и [`app/geoflow-hero-preview/page.tsx`](app/geoflow-hero-preview/page.tsx). В раннем черновике CTA с саморегистрацией стоит перед FAQ, а адрес ещё не подтверждён, поэтому кнопка отключена. В новой сборке финальный CTA стоит после FAQ и ведёт на регистрацию ГеоПотока; выдачу акционного доступа после регистрации нужно проверить перед запуском.
 
@@ -18,7 +18,7 @@
 
 Общие Header и Footer подключаются через [`app/layout.tsx`](app/layout.tsx) и [`SiteChrome`](components/site-chrome/SiteChrome.tsx); на `/geoflow-hero-preview` они скрыты, поскольку маршрут выводит собственный `CampaignHeader`. ИИ-чат подключён только на `/`; он пока показывает демонстрационный ответ и не связан с моделью. Форма заявки S13 без `action` тоже работает лишь как предпросмотр и не отправляет данные в CRM.
 
-## Блок O01: видео в поп-апе
+## Вспомогательный блок O01: видео в поп-апе
 
 [`VideoPopup`](components/video-popup/VideoPopup.tsx) находится в собственном каталоге со стилями. [`Hero`](components/hero/Hero.tsx) выводит его, когда действие содержит `video`; подпись и пути к файлам находятся в [`content/geoflow-hero-preview.ts`](content/geoflow-hero-preview.ts). MP4 и обложка лежат в [`public/videos/geoflow-hero-preview/`](public/videos/geoflow-hero-preview/README.md), общая иконка закрытия — в `public/icons/ai-chat/close.svg`. Правила поведения, адаптива и публикации описаны в [паспорте O01](../specs/video-popup-spec.md). Проверка: `node check-video-popup.mjs` при запущенном `pnpm dev`.
 

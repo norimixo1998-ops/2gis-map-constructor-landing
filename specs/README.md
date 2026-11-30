@@ -20,12 +20,12 @@
 | S14 | Горизонтальная панель | [horizontal-panel-spec.md](horizontal-panel-spec.md) |
 | S15 | Числовые факты о продукте | [numeric-facts-spec.md](numeric-facts-spec.md) |
 
-## Интерактивные блоки поверх страницы
+## Вспомогательные блоки
 
 | ID | Название типа | Паспорт | Где используется |
 | --- | --- | --- | --- |
 | O01 | Видео в поп-апе | [video-popup-spec.md](video-popup-spec.md) | Второе действие S01 на `/geoflow-hero-preview` |
 
-O01 не занимает место в последовательности секций. Отдельно также описаны общие [Header](header-spec.md), [Footer](footer-spec.md), [упрощённый Header для отдельных лендингов](campaign-header-spec.md), [состояния кнопок](button-states-spec.md), [ИИ-чат](ai-chat-handoff.md) и [сборка акции «ГеоПоток: Логистика»](geoflow-holiday-blocks-spec.md).
+O01 открывается поверх страницы и не занимает место в последовательности секций. Отдельно также описаны общие [Header](header-spec.md), [Footer](footer-spec.md), [упрощённый Header для отдельных лендингов](campaign-header-spec.md), [состояния кнопок](button-states-spec.md), [ИИ-чат](ai-chat-handoff.md) и [сборка акции «ГеоПоток: Логистика»](geoflow-holiday-blocks-spec.md).
 
 Паспорт сборки акции относится к раннему маршруту `/geoflow-holiday`. Фактический состав новой сборки `/geoflow-hero-preview` приведён в [каталоге секций](landing-blocks-spec.md) и [README приложения](../landing-prototype/README.md); тексты — в [`content/geoflow-hero-preview.ts`](../landing-prototype/content/geoflow-hero-preview.ts).
