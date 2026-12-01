@@ -3,6 +3,7 @@
 }
 
 .heroStage > section { width: 100%; }
+.page :is(h2, h3, p) { text-wrap: pretty; }
 .page > section:first-of-type { margin-top: 120px; }
 .page > :global(#audience-scenarios) { margin-bottom: 0; }
 .page > :global(#key-points) { margin-top: 32px; }

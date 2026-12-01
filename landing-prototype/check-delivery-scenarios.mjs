@@ -12,7 +12,23 @@ try {
     const triggers = section.locator("button[aria-expanded]");
     const count = await triggers.count();
     if (response?.status() !== 200 || count !== 10) throw new Error(`${width}: page or scenarios missing (status ${response?.status()}, found ${count}, title ${await page.title()})`);
+    if (width >= 1100) {
+      const heading = await section.locator("h2").evaluate((element) => ({ lines: Math.round(element.getBoundingClientRect().height / parseFloat(getComputedStyle(element).lineHeight)), width: element.getBoundingClientRect().width, forcedBreaks: element.querySelectorAll("br").length }));
+      if (heading.lines !== 2 || heading.width > 900 || heading.forcedBreaks) throw new Error(`${width}: heading wrap ${JSON.stringify(heading)}`);
+    }
     if (await triggers.first().getAttribute("aria-expanded") !== "true") throw new Error(`${width}: first scenario is not open initially`);
+    const icons = await section.locator("article").evaluateAll((articles) => articles.map((article) => {
+      const image = article.querySelector("[class*='iconFrame'] img");
+      const openImage = article.querySelector("[class*='openIcon']");
+      const panel = article.getBoundingClientRect();
+      const frame = image.getBoundingClientRect();
+      const open = openImage.getBoundingClientRect();
+      return { file: image.getAttribute("src")?.split("/").at(-1), loaded: image.naturalWidth === 24 && openImage.naturalWidth === 24, size: [frame.width, frame.height], opacity: getComputedStyle(image).opacity, openOpacity: getComputedStyle(openImage).opacity, inset: [Math.round(open.top - panel.top), Math.round(panel.right - open.right)], collapsedInsets: [Math.round(frame.top - panel.top), Math.round(frame.left - panel.left), Math.round(panel.right - frame.right)] };
+    }));
+    const expectedIcons = ["shopping-bag-fill.svg", "star-fill.svg", "truck-3t-fill.svg", "document-text-fill.svg", "wrench-fill.svg", "teddybear-head-fill.svg", "flower-fill.svg", "fork-knife-fill.svg", "pills-fill.svg", "city-fill.svg"];
+    if (icons.some((icon, index) => icon.file !== expectedIcons[index] || !icon.loaded || icon.size.some((size) => size !== 24) || icon.openOpacity !== "0.64" || (index !== 0 && icon.opacity !== "0.36"))) throw new Error(`${width}: scenario icons ${JSON.stringify(icons)}`);
+    if (width >= 1100 && icons.some((icon, index) => (index !== 0 && (Math.max(...icon.collapsedInsets) - Math.min(...icon.collapsedInsets) > 2)) || icon.inset.some((value) => Math.abs(value - 24) > 2))) throw new Error(`${width}: icon spacing ${JSON.stringify(icons)}`);
+    if (width === 375 || width === 1440) await section.screenshot({ path: `preview-checks/delivery-scenarios-${width}.png` });
     const firstAccent = await section.locator("article").first().evaluate(element => getComputedStyle(element).getPropertyValue("--accent").trim());
     if (firstAccent !== "#12951a") throw new Error(`${width}: first scenario does not use primary color`);
     if (width < 1100) {
@@ -22,19 +38,21 @@ try {
         let multiLineCount = 0;
         for (const button of element.querySelectorAll("button[aria-expanded='false']")) {
           const title = button.querySelector("[class*='horizontalTitle']");
-          const number = button.querySelector("[class*='number']");
+          const icon = button.querySelector("[class*='iconFrame']");
           const chevron = button.querySelector("[class*='chevron']");
+          const iconToTitle = title.getBoundingClientRect().left - icon.getBoundingClientRect().right;
+          if (Math.abs(iconToTitle - 12) > 1) errors.push(`${title.textContent}: icon-to-title gap ${iconToTitle}`);
           const oneLine = title.offsetHeight <= Number.parseFloat(getComputedStyle(title).lineHeight) + 1;
           if (oneLine) {
             singleLineCount++;
             const middle = button.getBoundingClientRect().top + button.getBoundingClientRect().height / 2;
-            for (const part of [title, number, chevron]) {
+            for (const part of [title, icon, chevron]) {
               const rect = part.getBoundingClientRect();
               if (Math.abs(rect.top + rect.height / 2 - middle) > 1) errors.push(`${title.textContent}: not centered`);
             }
           } else {
             multiLineCount++;
-            if (Math.abs(number.offsetTop - title.offsetTop) > 1 || Math.abs(chevron.offsetTop - title.offsetTop) > 1) errors.push(`${title.textContent}: not top aligned`);
+            if (Math.abs(icon.offsetTop - title.offsetTop) > 1 || Math.abs(chevron.offsetTop - title.offsetTop) > 1) errors.push(`${title.textContent}: not top aligned`);
           }
         }
         return { singleLineCount, multiLineCount, errors };
@@ -56,7 +74,7 @@ try {
     const body = section.locator("#delivery-scenarios-scenario-2");
     if (!(await body.isVisible())) throw new Error(`${width}: active scenario content hidden`);
     const scenarioCopy = await body.locator("h3, [class*='detail'] p").allTextContents();
-    if (scenarioCopy.map((text) => text.replace(/\u00a0/g, " ")).join("|") !== "Дистрибьюторы|Товар нужно забрать у производителя и развезти по торговым точкам. У каждой — своё время приёмки|Рассчитайте маршрут от производителя до торговых точек с учётом времени доставки") throw new Error(`${width}: distributor copy ${JSON.stringify(scenarioCopy)}`);
+    if (scenarioCopy.map((text) => text.replace(/\u00a0/g, " ")).join("|") !== "Дистрибьюторы|Товар нужно забрать у производителя и развезти по торговым точкам. У каждой — своё время приёмки.|Рассчитайте маршрут от производителя до торговых точек с учётом времени доставки") throw new Error(`${width}: distributor copy ${JSON.stringify(scenarioCopy)}`);
     if (width >= 1100) await page.waitForTimeout(550);
     const typography = await page.evaluate(() => {
       const section = document.querySelector("#delivery-scenarios");
@@ -67,18 +85,18 @@ try {
       const automation = details?.[1];
       const label = section?.querySelector("[class*='detail'] span");
       const chevron = section?.querySelector("[class*='chevron'] img");
-      const number = section?.querySelector("button[aria-expanded] [class*='number']");
+      const icon = section?.querySelector("button[aria-expanded] [class*='iconFrame']");
       const style = (element) => element ? getComputedStyle(element) : null;
       const activeBody = section?.querySelector("article:has(button[aria-expanded='true']) [class*='body']:not([class*='bodyInner'])");
       const inner = activeBody?.querySelector("[class*='bodyInner']");
       const outerRect = activeBody?.getBoundingClientRect();
       const firstRect = inner?.firstElementChild?.getBoundingClientRect();
       const lastRect = inner?.lastElementChild?.getBoundingClientRect();
-      return { title: style(title)?.fontSize, titleWeight: style(title)?.fontWeight, openTitle: style(openTitle)?.fontSize, openWeight: style(openTitle)?.fontWeight, situation: style(situation)?.fontSize, automation: style(automation)?.fontSize, label: style(label)?.fontSize, families: [title, openTitle, situation, automation, label].map(element => style(element)?.fontFamily ?? ""), topGap: outerRect && firstRect ? firstRect.top - outerRect.top : null, bottomGap: outerRect && lastRect ? outerRect.bottom - lastRect.bottom : null, chevron: chevron?.getAttribute("src"), chevronLoaded: Boolean(chevron?.complete && chevron.naturalWidth), numberTitleTopGap: number && title ? number.getBoundingClientRect().top - title.getBoundingClientRect().top : null, chevronTitleTopGap: chevron?.parentElement && title ? chevron.parentElement.offsetTop - title.offsetTop : null, text: section?.textContent ?? "" };
+      return { title: style(title)?.fontSize, titleWeight: style(title)?.fontWeight, openTitle: style(openTitle)?.fontSize, openWeight: style(openTitle)?.fontWeight, situation: style(situation)?.fontSize, automation: style(automation)?.fontSize, label: style(label)?.fontSize, families: [title, openTitle, situation, automation, label].map(element => style(element)?.fontFamily ?? ""), topGap: outerRect && firstRect ? firstRect.top - outerRect.top : null, bottomGap: outerRect && lastRect ? outerRect.bottom - lastRect.bottom : null, chevron: chevron?.getAttribute("src"), chevronLoaded: Boolean(chevron?.complete && chevron.naturalWidth), iconTitleTopGap: icon && title ? icon.getBoundingClientRect().top - title.getBoundingClientRect().top : null, chevronTitleTopGap: chevron?.parentElement && title ? chevron.parentElement.offsetTop - title.offsetTop : null, text: section?.textContent ?? "" };
     });
     if (typography.text.includes("МАРШРУТ ДНЯ") || typography.text.includes("Вечерняя разнарядка") || /Сценарий \d{2} \/ \d{2}/.test(typography.text)) throw new Error(`${width}: removed content remains`);
     if (typography.openTitle !== "24px" || typography.openWeight !== "500" || typography.situation !== "16px" || typography.automation !== "16px" || typography.label !== "14px" || typography.families.some(family => !family.toLowerCase().includes("suisse"))) throw new Error(`${width}: detail typography ${JSON.stringify(typography)}`);
-    if (width < 1100 && (typography.title !== "20px" || typography.titleWeight !== "500" || !typography.chevron?.endsWith("/icons/header/chevron-down-small-stroke.svg") || !typography.chevronLoaded || typography.numberTitleTopGap === null || Math.abs(typography.numberTitleTopGap) > 1 || typography.chevronTitleTopGap === null || Math.abs(typography.chevronTitleTopGap) > 1)) throw new Error(`${width}: accordion typography or top alignment ${JSON.stringify(typography)}`);
+    if (width < 1100 && (typography.title !== "20px" || typography.titleWeight !== "500" || !typography.chevron?.endsWith("/icons/header/chevron-down-small-stroke.svg") || !typography.chevronLoaded || typography.iconTitleTopGap === null || Math.abs(typography.iconTitleTopGap) > 1 || typography.chevronTitleTopGap === null || Math.abs(typography.chevronTitleTopGap) > 1)) throw new Error(`${width}: accordion typography or top alignment ${JSON.stringify(typography)}`);
     if (width >= 1100) {
       const collapsedLayout = await section.evaluate(element => {
         const panels = element.querySelector("[class*='panels']").getBoundingClientRect();
@@ -106,7 +124,7 @@ try {
     }
     if (await triggers.last().getAttribute("aria-expanded") !== "true") await triggers.last().click();
     const lastCopy = await section.locator(`#delivery-scenarios-scenario-9 h3, #delivery-scenarios-scenario-9 [class*='detail'] p`).allTextContents();
-    if (await triggers.last().getAttribute("aria-expanded") !== "true" || lastCopy.map(text => text.replace(/\u00a0/g, " ")).join("|") !== "Коммунальные службы и управляющие компании|В течение дня поступили срочные заявки. Нужно определить ответственных.|Перепланирование списка задач с учётом доступных исполнителей и отправка им уведомлений об изменениях.") throw new Error(`${width}: tenth scenario ${JSON.stringify(lastCopy)}`);
+    if (await triggers.last().getAttribute("aria-expanded") !== "true" || lastCopy.map(text => text.replace(/\u00a0/g, " ")).join("|") !== "Коммунальные службы и управляющие компании|В течение дня поступили срочные заявки. Нужно определить ответственных.|Перепланирование списка задач с учётом доступных исполнителей и отправка им уведомлений об изменениях") throw new Error(`${width}: tenth scenario ${JSON.stringify(lastCopy)}`);
     console.log(`${width}px: 10 scenarios, switching and layout OK`);
     await page.close();
   }

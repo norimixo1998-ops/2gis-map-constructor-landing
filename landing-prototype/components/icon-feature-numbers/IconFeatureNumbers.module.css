@@ -19,8 +19,12 @@
 .card:last-child { grid-column: 1 / -1; }
 .copy h3 { margin: 0 0 12px; font-size: 24px; font-weight: 500; line-height: 32px; letter-spacing: -0.005em; overflow-wrap: break-word; }
 .copy p { margin: 0; font-size: 16px; font-weight: 400; line-height: 24px; overflow-wrap: break-word; }
-.iconSlot { display: flex; flex: none; margin-top: auto; padding-top: 24px; }
+.cardFooter { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 24px; }
+.iconSlot { display: flex; flex: none; }
 .iconSlot img { display: block; width: 48px; height: 48px; }
+.action { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 12px; background: rgb(255 255 255 / 12%); color: #fff; font: 500 16px/24px var(--font-suisse), Arial, sans-serif; text-align: center; text-decoration: none; }
+.action:hover { background: var(--button-secondary-hover); color: #fff; }
+.action:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 .numbers { display: flex; min-width: 0; flex-direction: column; padding-left: 32px; border-left: 1px solid rgb(255 255 255 / 16%); }
 .metrics { display: grid; gap: 48px; }

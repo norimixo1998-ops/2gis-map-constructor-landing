@@ -58,6 +58,8 @@ try {
         return { height: tag.getBoundingClientRect().height, gap: style.gap, padding: style.padding, radius: style.borderRadius, color: style.color, background: style.backgroundColor, blur: style.backdropFilter };
       })(),
       buttons: [...document.querySelectorAll("main > div:first-child section a, main > div:first-child section button")].map((action) => action.textContent.trim()),
+      heroPrimaryHref: document.querySelector("main > div:first-child section a")?.href,
+      ctaPrimaryHref: document.querySelector("#connect a")?.href,
       imageLoaded: document.querySelector("main picture img")?.naturalWidth > 0,
       heroImageSrc: document.querySelector("main picture img")?.currentSrc,
       keyPoints: [...document.querySelectorAll("#key-points li")].map((card) => ({
@@ -117,7 +119,7 @@ try {
           note: note?.querySelector("p")?.textContent,
           noteX: note?.getBoundingClientRect().left,
           noteY: note?.getBoundingClientRect().top,
-          cards: cards.map((card) => ({ title: card.querySelector("h3")?.textContent, description: card.querySelector("p")?.textContent, iconLoaded: card.querySelector("img")?.naturalWidth > 0, iconBelowText: card.querySelector("img")?.getBoundingClientRect().top >= card.querySelector("p")?.getBoundingClientRect().bottom + 24, background: getComputedStyle(card).backgroundColor, padding: getComputedStyle(card).padding, titleSize: getComputedStyle(card.querySelector("h3")).fontSize, titleLine: getComputedStyle(card.querySelector("h3")).lineHeight, descriptionSize: getComputedStyle(card.querySelector("p")).fontSize, descriptionLine: getComputedStyle(card.querySelector("p")).lineHeight, x: card.getBoundingClientRect().left, y: card.getBoundingClientRect().top, width: card.getBoundingClientRect().width })),
+          cards: cards.map((card) => ({ title: card.querySelector("h3")?.textContent, description: card.querySelector("p")?.textContent, iconLoaded: card.querySelector("img")?.naturalWidth > 0, iconBelowText: card.querySelector("img")?.getBoundingClientRect().top >= card.querySelector("p")?.getBoundingClientRect().bottom + 24, action: card.querySelector("a") ? { label: card.querySelector("a").textContent, href: card.querySelector("a").href, height: card.querySelector("a").getBoundingClientRect().height, bottom: Math.round(card.querySelector("a").getBoundingClientRect().bottom), iconBottom: Math.round(card.querySelector("img").getBoundingClientRect().bottom), rightInset: Math.round(card.getBoundingClientRect().right - card.querySelector("a").getBoundingClientRect().right) } : null, background: getComputedStyle(card).backgroundColor, padding: getComputedStyle(card).padding, titleSize: getComputedStyle(card.querySelector("h3")).fontSize, titleLine: getComputedStyle(card.querySelector("h3")).lineHeight, descriptionSize: getComputedStyle(card.querySelector("p")).fontSize, descriptionLine: getComputedStyle(card.querySelector("p")).lineHeight, x: card.getBoundingClientRect().left, y: card.getBoundingClientRect().top, width: card.getBoundingClientRect().width })),
         };
       })(),
       faq: (() => {
@@ -130,7 +132,7 @@ try {
       })(),
       headerCount: document.querySelectorAll("body > header").length,
       footerCount: document.querySelectorAll("body > footer").length,
-      h2TooWide: [...document.querySelectorAll("h2")].filter((heading) => heading.getBoundingClientRect().width > 801).map((heading) => ({ text: heading.textContent, width: heading.getBoundingClientRect().width })),
+      h2TooWide: [...document.querySelectorAll("h2")].filter((heading) => heading.getBoundingClientRect().width > (heading.closest("#delivery-scenarios") ? 901 : 801)).map((heading) => ({ text: heading.textContent, width: heading.getBoundingClientRect().width })),
       overflow: document.documentElement.scrollWidth > innerWidth,
       scrollWidth: document.documentElement.scrollWidth,
       overflowers: [...document.querySelectorAll("body *")].filter((el) => el.getBoundingClientRect().right > innerWidth + 1 && getComputedStyle(el).position !== "absolute").slice(0, 8).map((el) => ({ tag: el.tagName, className: el.className, right: el.getBoundingClientRect().right })),
@@ -150,8 +152,8 @@ try {
       "Веб-панель показывает маршруты и статус задач на карте в течение рабочего дня",
     ];
     const expectedCapabilities = [
-      ["Веб-панель администратора", "Управляйте маршрутами и загрузкой курьеров, отслеживайте точки доставки и порядок их посещения на карте. Настраивайте временные окна и контролируйте статус задач в реальном времени"],
-      ["Приложение курьера", "Получайте готовую последовательность адресов на рабочий день и детальный список задач для каждой точки. Удобный мобильный интерфейс поможет эффективно выполнять работу без лишних действий"],
+      ["Веб-панель администратора", "Управляйте маршрутами и загрузкой курьеров, отслеживайте точки доставки и порядок их посещения на карте. Настраивайте временные окна и контролируйте статус задач в реальном времени."],
+      ["Приложение курьера", "Получайте готовую последовательность адресов на рабочий день и детальный список задач для каждой точки. Удобный мобильный интерфейс поможет эффективно выполнять работу без лишних действий."],
     ];
     const expectedMobileImages = ["Web-logistics-mobile-2.png", "Web-logistics-mobile.png"];
     const expectedFaq = [
@@ -159,10 +161,10 @@ try {
       ["Что делать, если нужно больше 5 курьеров?", "Свяжитесь с менеджером 2ГИС по контактам, указанным в личном кабинете. Менеджер поможет обсудить возможное решение для вашей команды."],
       ["Где посмотреть, сколько времени осталось до окончания акции?", "Оставшийся срок участия отображается в личном кабинете вашего профиля."],
       ["Как узнать цену и купить полный доступ?", "Обратитесь к команде менеджеров 2ГИС. Они расскажут о тарифах, помогут выбрать подходящий вариант и при необходимости подготовят коммерческое предложение. Контакты менеджера доступны в личном кабинете."],
-      ["Что входит в акционный доступ?", "Доступ не более чем для 5 агентов-курьеров и одного главного веб-пользователя. Количество построений маршрутов не ограничено. Одна компания может участвовать в акции один раз."],
+      ["Что входит в акционный доступ?", "Доступ не более чем для 5 исполнителей и одного главного веб-пользователя. Количество построений маршрутов не ограничено. Одна компания может участвовать в акции один раз."],
       ["До какого числа действует акция?", "Акция действует до 28 февраля 2027. Оставшееся время участия можно посмотреть в личном кабинете."],
       ["Что делать, если не получается решить задачу или нужна дополнительная функция?", "Продукт создавался с учётом разных процессов компаний. Если ваш сценарий не удалось настроить, обратитесь в техническую поддержку. Команда поможет разобраться в задаче и обсудить возможное решение вашей бизнес-потребности. Контакты поддержки находятся в профиле компании."],
-      ["Как добавить заказы?", "Адреса и задачи можно загрузить через веб-панель или передать через публичный API."],
+      ["Как добавить заказы?", "Адреса и задачи можно добавить вручную, загрузить через веб-панель или передать через публичный API."],
       ["Нужна ли интеграция с учётной системой?", "Для начала работы можно использовать веб-панель. Передачу заказов из учётной системы можно настроить через публичный API."],
       ["На каких устройствах работает приложение курьера?", "Приложение курьера работает на Android 10 и выше, а также на iOS."],
       ["Сколько занимает внедрение?", "Подключиться и начать работать можно сразу после регистрации в продукте."],
@@ -171,11 +173,11 @@ try {
       throw new Error(`${name}: capabilities ${JSON.stringify(result.capabilities)}`);
     }
     const expectedTools = [
-      ["Веб-панель администратора", "Загрузка заказов, настройка расчёта и контроль на карте"],
-      ["Мобильное приложение сотрудника", "Маршрут, список точек и задачи курьера на Android 10 и iOS"],
-      ["Публичный API", "Передача заказов из вашей учётной системы. Настройка обмена выполняется отдельно"],
+      ["Веб-панель администратора", "Удобная загрузка заказов, настройка расчёта и контроль на карте"],
+      ["Простое мобильное приложение сотрудника", "Маршрут, список точек и задачи курьера на Android 10 и iOS"],
+      ["Публичный API", "Передача заказов из вашей учётной системы. Настройка обмена выполняется отдельно."],
     ];
-    if (!result.workTools.afterDeliveryScenarios || plain(result.workTools.title) !== "Рабочие инструменты для логиста и курьеров" || result.workTools.introCount !== 0 || (width >= 1200 && result.workTools.headingWidth > 801) || result.workTools.cards.length !== 3 || result.workTools.cards.some((card, index) => plain(card.title) !== expectedTools[index][0] || plain(card.description) !== expectedTools[index][1] || !card.iconLoaded || !card.iconBelowText || card.background !== "rgb(40, 49, 54)" || (width < 700 && (card.padding !== "20px" || card.titleSize !== "20px" || card.titleLine !== "24px" || card.descriptionSize !== "16px" || card.descriptionLine !== "24px"))) || result.workTools.metrics.length !== 2 || result.workTools.metrics[0].value !== "до 350" || plain(result.workTools.metrics[0].label) !== "задач в одном маршрутном плане" || result.workTools.metrics[1].value !== "до 200" || plain(result.workTools.metrics[1].label) !== "агентов в одном маршруте" || plain(result.workTools.note) !== "В рамках акции доступ предоставляется до пяти исполнителей (курьеров)" || (width >= 700 && (result.workTools.cards[0].y !== result.workTools.cards[1].y || result.workTools.cards[2].y <= result.workTools.cards[0].y || Math.abs(result.workTools.cards[2].width - (result.workTools.cards[0].width + result.workTools.cards[1].width + 32)) > 1)) || (width < 700 && !(result.workTools.cards[0].y < result.workTools.cards[1].y && result.workTools.cards[1].y < result.workTools.cards[2].y && result.workTools.cards[2].y < result.workTools.noteY)) || (width >= 1200 && Math.abs(result.workTools.noteX - (result.workTools.cards[2].x + result.workTools.cards[2].width + 100)) > 1)) {
+    if (!result.workTools.afterDeliveryScenarios || plain(result.workTools.title) !== "Рабочие инструменты для логиста и курьеров" || result.workTools.introCount !== 0 || (width >= 1200 && result.workTools.headingWidth > 801) || result.workTools.cards.length !== 3 || result.workTools.cards.some((card, index) => plain(card.title) !== expectedTools[index][0] || plain(card.description) !== expectedTools[index][1] || !card.iconLoaded || !card.iconBelowText || card.background !== "rgb(40, 49, 54)" || (width < 700 && (card.padding !== "20px" || card.titleSize !== "20px" || card.titleLine !== "24px" || card.descriptionSize !== "16px" || card.descriptionLine !== "24px"))) || result.workTools.cards.slice(0, 2).some((card) => card.action) || result.workTools.cards[2].action?.label !== "Публичный API" || result.workTools.cards[2].action?.href !== "https://docs.2gis.com/logistics/api/overview" || result.workTools.cards[2].action?.height !== 48 || result.workTools.cards[2].action?.bottom !== result.workTools.cards[2].action?.iconBottom || result.workTools.cards[2].action?.rightInset !== (width < 768 ? 20 : 24) || result.workTools.metrics.length !== 2 || result.workTools.metrics[0].value !== "до 350" || plain(result.workTools.metrics[0].label) !== "задач в одном маршрутном плане" || result.workTools.metrics[1].value !== "до 200" || plain(result.workTools.metrics[1].label) !== "исполнителей в одном маршруте" || plain(result.workTools.note) !== "В рамках акции доступ предоставляется до пяти исполнителей (курьеров)" || (width >= 700 && (result.workTools.cards[0].y !== result.workTools.cards[1].y || result.workTools.cards[2].y <= result.workTools.cards[0].y || Math.abs(result.workTools.cards[2].width - (result.workTools.cards[0].width + result.workTools.cards[1].width + 32)) > 1)) || (width < 700 && !(result.workTools.cards[0].y < result.workTools.cards[1].y && result.workTools.cards[1].y < result.workTools.cards[2].y && result.workTools.cards[2].y < result.workTools.noteY)) || (width >= 1200 && Math.abs(result.workTools.noteX - (result.workTools.cards[2].x + result.workTools.cards[2].width + 100)) > 1)) {
       throw new Error(`${name}: work tools ${JSON.stringify(result.workTools)}`);
     }
     const [badgeType, navType, actionType] = result.header.typography;
@@ -186,7 +188,7 @@ try {
       throw new Error(`${name}: ${JSON.stringify({ status: response?.status(), ...result })}`);
     }
     const expectedHeroImage = width <= 991 ? "Christmas-tree-mobile.png" : "Christmas-tree-desktop.png";
-    if (!result.heroImageSrc?.endsWith(`/images/hero/${expectedHeroImage}`) || result.buttons.map(plain).join() !== "Подготовить маршрут,Посмотреть, как считается маршрут") {
+    if (!result.heroImageSrc?.endsWith(`/images/hero/${expectedHeroImage}?v=20261201`) || result.heroPrimaryHref !== result.ctaPrimaryHref || result.buttons.map(plain).join() !== "Подготовить маршрут,Посмотреть, как считается маршрут") {
       throw new Error(`${name}: unexpected Hero media or actions: ${JSON.stringify({ src: result.heroImageSrc, buttons: result.buttons })}`);
     }
     const audience = await page.locator("#audience-scenarios").evaluate((section) => ({
@@ -213,8 +215,7 @@ try {
       beforeWorkflow: section.nextElementSibling?.id === "workflow",
       title: section.querySelector("h2")?.textContent,
       description: section.querySelector("h2 + p")?.textContent,
-      descriptionToValues: Math.round(section.querySelector("ul").getBoundingClientRect().top - section.querySelector("h2 + p").getBoundingClientRect().bottom),
-      descriptionLines: Math.round(section.querySelector("h2 + p").getBoundingClientRect().height / parseFloat(getComputedStyle(section.querySelector("h2 + p")).lineHeight)),
+      headingToValues: Math.round(section.querySelector("ul").getBoundingClientRect().top - section.querySelector("h2").getBoundingClientRect().bottom),
       previousGap: Math.round(section.getBoundingClientRect().top - section.previousElementSibling.getBoundingClientRect().bottom),
       h2Style: { size: getComputedStyle(section.querySelector("h2")).fontSize, lineHeight: getComputedStyle(section.querySelector("h2")).lineHeight },
       leftEdges: [section, section.querySelector("h2"), section.querySelector("ul"), section.querySelector("svg")].map((element) => Math.round(element.getBoundingClientRect().left)),
@@ -229,9 +230,8 @@ try {
       graphicTransform: getComputedStyle(section.querySelector("svg[aria-hidden='true']")).transform,
       visualBackground: getComputedStyle(section.querySelector("h2").parentElement).backgroundColor,
     }));
-    if (!results.afterKeyPoints || !results.beforeWorkflow || plain(results.title) !== "Результаты внедрения" || plain(results.description) !== "Показатели помогают оценить эффект от планирования и контроля маршрутов в Геопотоке" || results.descriptionToValues !== 48 || results.leftEdges.some((left) => Math.abs(left - results.neighborLeft) > 1) || results.values.join() !== "≥ 3 раза,до 60%,до 25%,до 20%" || results.hasSourceLine || results.columns !== (width < 768 ? 1 : 2) || results.valueStyle.fontSize !== (width <= 768 ? "24px" : "30px") || results.valueStyle.lineHeight !== (width <= 768 ? "30px" : "36px") || results.valueStyle.color !== "rgb(255, 255, 255)" || results.dividerWidth !== "3px" || results.borderLeft !== "0px" || results.graphic !== "0 0 960 568" || results.graphicTransform !== (width < 768 ? "none" : `matrix(1, 0, 0, 1, 0, ${width >= 1200 ? 64 : 56})`) || results.visualBackground !== "rgba(0, 0, 0, 0)") throw new Error(`${name}: results ${JSON.stringify(results)}`);
+    if (!results.afterKeyPoints || !results.beforeWorkflow || plain(results.title) !== "Результаты внедрения" || results.description || results.headingToValues !== 48 || results.leftEdges.some((left) => Math.abs(left - results.neighborLeft) > 1) || results.values.join() !== "≥ 3 раза,до 60%,до 25%,до 30%" || results.hasSourceLine || results.columns !== (width < 768 ? 1 : 2) || results.valueStyle.fontSize !== (width <= 768 ? "24px" : "30px") || results.valueStyle.lineHeight !== (width <= 768 ? "30px" : "36px") || results.valueStyle.color !== "rgb(255, 255, 255)" || results.dividerWidth !== "3px" || results.borderLeft !== "0px" || results.graphic !== "0 0 960 568" || results.graphicTransform !== (width < 768 ? "none" : `matrix(1, 0, 0, 1, 0, ${width >= 1200 ? 64 : 56})`) || results.visualBackground !== "rgba(0, 0, 0, 0)") throw new Error(`${name}: results ${JSON.stringify(results)}`);
     if (width === 768 && (results.previousGap !== 120 || results.h2Style.size !== "32px" || results.h2Style.lineHeight !== "40px")) throw new Error(`${name}: section rhythm ${JSON.stringify(results)}`);
-    if (width >= 768 && results.descriptionLines !== 2) throw new Error(`${name}: description should wrap to two lines ${JSON.stringify(results)}`);
     const graphLines = await page.locator("#implementation-results svg").evaluate((svg) => [...svg.querySelectorAll("g")].map((group) => [...group.querySelectorAll("path[stroke-dasharray]")].map((path) => ({ width: path.getAttribute("stroke-width"), endOpacity: svg.querySelector(path.getAttribute("stroke").slice(4, -1))?.querySelectorAll("stop")[1]?.getAttribute("stop-opacity"), start: Number(path.getAttribute("d").split(" ")[2]) }))));
     if (graphLines.some((group) => group.length !== 16 || group.some((line) => line.width !== "1" || line.endOpacity !== "0" || line.start < 16))) throw new Error(`${name}: graph lines ${JSON.stringify(graphLines)}`);
     const curveIntersections = await page.locator("#implementation-results").evaluate((section) => {

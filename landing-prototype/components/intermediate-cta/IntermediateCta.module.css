@@ -18,7 +18,7 @@
 }
 .card.noImage { min-height: 0; }
 
-.copy { position: relative; z-index: 1; width: min(680px, calc(62% - 56px)); }
+.copy { position: relative; z-index: 1; width: min(680px, calc(66% - 32px)); }
 .noImage .copy { width: min(100%, 680px); }
 .copy h2 { max-width: 680px; margin: 0; font-size: 44px; font-weight: 500; line-height: 52px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .copy p { margin: var(--section-heading-description-gap) 0 0; font-size: 16px; font-weight: 400; line-height: 24px; overflow-wrap: anywhere; }

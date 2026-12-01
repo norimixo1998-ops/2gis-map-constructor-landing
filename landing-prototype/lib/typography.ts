@@ -50,7 +50,7 @@ export function typographContent<T>(content: T): T {
     }
 
     return typeof value === "string" && isCopy(value, key)
-      ? typograf.execute(value)
+      ? typograf.execute(value).replace(/(^|[\s\u00a0])(где) (?=\S)/giu, "$1$2\u00a0")
       : value;
   }
 

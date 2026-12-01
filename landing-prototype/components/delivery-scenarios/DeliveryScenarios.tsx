@@ -4,10 +4,10 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { publicAsset } from "../../lib/public-asset";
 import styles from "./DeliveryScenarios.module.css";
 
-export type DeliveryScenario = { title: string; color: string; situation: string; automation: string };
-export type DeliveryScenariosProps = { id?: string; title: string; titleBreakBefore?: string; description?: string; items: DeliveryScenario[] };
+export type DeliveryScenario = { title: string; color: string; iconSrc: string; situation: string; automation: string };
+export type DeliveryScenariosProps = { id?: string; title: string; description?: string; items: DeliveryScenario[] };
 
-export function DeliveryScenarios({ id = "delivery-scenarios", title, titleBreakBefore, description, items }: DeliveryScenariosProps) {
+export function DeliveryScenarios({ id = "delivery-scenarios", title, description, items }: DeliveryScenariosProps) {
   const [active, setActive] = useState(0);
   const titleRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [singleLineTitles, setSingleLineTitles] = useState<boolean[]>([]);
@@ -31,14 +31,13 @@ export function DeliveryScenarios({ id = "delivery-scenarios", title, titleBreak
 
   if (items.length === 0) return null;
   const selected = Math.min(active, items.length - 1);
-  const breakAt = titleBreakBefore ? title.indexOf(titleBreakBefore) : -1;
   return <section className={styles.section} id={id} aria-labelledby={`${id}-title`}>
-    <h2 id={`${id}-title`}>{breakAt < 0 ? title : <>{title.slice(0, breakAt)}<br className={styles.desktopBreak} />{title.slice(breakAt)}</>}</h2>
+    <h2 id={`${id}-title`}>{title}</h2>
     {description ? <p className={styles.description}>{description}</p> : null}
     <div className={styles.panels}>
       {items.map((item, index) => <article className={`${styles.panel} ${selected === index ? styles.active : ""}`} key={`${index}-${item.title}`} style={{ "--accent": item.color } as React.CSSProperties}>
         <button className={`${styles.trigger} ${selected !== index && singleLineTitles[index] ? styles.singleLine : ""}`} type="button" onClick={() => setActive(index)} aria-expanded={selected === index} aria-controls={`${id}-scenario-${index}`}>
-          <span className={styles.number}>{String(index + 1).padStart(2, "0")}</span>
+          <span className={styles.iconFrame} aria-hidden="true"><img className={styles.icon} src={publicAsset(item.iconSrc)} alt="" width="24" height="24" /></span>
           <span className={styles.verticalTitle}>{item.title}</span>
           <span className={styles.horizontalTitle} ref={(element) => { titleRefs.current[index] = element; }}>{item.title}</span>
           <span className={styles.chevron} aria-hidden="true"><img src={publicAsset("/icons/header/chevron-down-small-stroke.svg")} alt="" /></span>
@@ -49,6 +48,7 @@ export function DeliveryScenarios({ id = "delivery-scenarios", title, titleBreak
             <div className={styles.detail}><span>Ситуация</span><p>{item.situation}</p></div>
             <div className={styles.detail}><span>Как мы решаем</span><p>{item.automation}</p></div>
           </div>
+          <img className={styles.openIcon} src={publicAsset(item.iconSrc)} alt="" width="24" height="24" aria-hidden="true" />
         </div>
       </article>)}
     </div>
