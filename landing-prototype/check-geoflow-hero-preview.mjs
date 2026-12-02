@@ -62,6 +62,15 @@ try {
       ctaPrimaryHref: document.querySelector("#connect a")?.href,
       imageLoaded: document.querySelector("main picture img")?.naturalWidth > 0,
       heroImageSrc: document.querySelector("main picture img")?.currentSrc,
+      heroGeometry: (() => {
+        const layout = document.querySelector("main > div:first-child section > div");
+        const [copy, visual] = layout.children;
+        const badge = copy.querySelector("p");
+        const actions = copy.lastElementChild;
+        const media = visual.querySelector("video");
+        const rect = (element) => element.getBoundingClientRect();
+        return { badgeTop: rect(badge).top, actionsBottom: rect(actions).bottom, visualTop: rect(visual).top, visualBottom: rect(visual).bottom, visualHeight: rect(visual).height, visualWidth: rect(visual).width, mediaScale: getComputedStyle(media).scale };
+      })(),
       keyPoints: [...document.querySelectorAll("#key-points li")].map((card) => ({
         title: card.querySelector("h3")?.textContent,
         titleLines: Math.round(card.querySelector("h3").getBoundingClientRect().height / parseFloat(getComputedStyle(card.querySelector("h3")).lineHeight)),
@@ -190,6 +199,12 @@ try {
     const expectedHeroImage = width <= 991 ? "Christmas-tree-mobile.png" : "Christmas-tree-desktop.png";
     if (!result.heroImageSrc?.endsWith(`/images/hero/${expectedHeroImage}?v=20261201`) || result.heroPrimaryHref !== result.ctaPrimaryHref || result.buttons.map(plain).join() !== "Подготовить маршрут,Посмотреть, как считается маршрут") {
       throw new Error(`${name}: unexpected Hero media or actions: ${JSON.stringify({ src: result.heroImageSrc, buttons: result.buttons })}`);
+    }
+    if (width >= 992 && (Math.abs(result.heroGeometry.visualTop - result.heroGeometry.badgeTop) > 1 || Math.abs(result.heroGeometry.visualBottom - result.heroGeometry.actionsBottom) > 1 || result.heroGeometry.visualHeight <= result.heroGeometry.visualWidth * 399 / 485 || result.heroGeometry.mediaScale !== "1.08")) {
+      throw new Error(`${name}: Hero visual alignment ${JSON.stringify(result.heroGeometry)}`);
+    }
+    if (width < 768 && (Math.abs(result.heroGeometry.visualHeight - result.heroGeometry.visualWidth * 230 / 342 - 24) > 1 || result.heroGeometry.mediaScale !== "1.08")) {
+      throw new Error(`${name}: mobile Hero visual size ${JSON.stringify(result.heroGeometry)}`);
     }
     const audience = await page.locator("#audience-scenarios").evaluate((section) => ({
       afterHero: section.previousElementSibling?.className?.includes("heroStage"), beforeKeyPoints: section.nextElementSibling?.id === "key-points",

@@ -8,8 +8,31 @@
 .page > :global(#audience-scenarios) { margin-bottom: 0; }
 .page > :global(#key-points) { margin-top: 32px; }
 
+@media (min-width: 992px) {
+  /* On this campaign page, the tree follows the badge and action row. */
+  .heroStage > section > div > div:last-child {
+    align-self: stretch;
+    aspect-ratio: auto;
+  }
+
+  .heroStage > section > div > div:last-child :is(video, picture img) {
+    scale: 1.08;
+  }
+}
+
 @media (max-width: 991px) {
   .page > section:first-of-type { margin-top: 64px; }
+}
+
+@media (max-width: 767px) {
+  .heroStage > section > div > div:last-child {
+    aspect-ratio: auto;
+    height: calc(min(100vw - 32px, 600px) * 0.6725146 + 24px);
+  }
+
+  .heroStage > section > div > div:last-child :is(video, picture img) {
+    scale: 1.08;
+  }
 }
 
 @media (min-width: 768px) and (max-width: 991px) {
