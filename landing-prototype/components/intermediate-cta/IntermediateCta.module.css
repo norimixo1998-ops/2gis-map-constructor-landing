@@ -20,12 +20,12 @@
 
 .copy { position: relative; z-index: 1; width: min(680px, calc(66% - 32px)); }
 .noImage .copy { width: min(100%, 680px); }
-.copy h2 { max-width: 680px; margin: 0; font-size: 44px; font-weight: 500; line-height: 52px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
-.copy p { margin: var(--section-heading-description-gap) 0 0; font-size: 16px; font-weight: 400; line-height: 24px; overflow-wrap: anywhere; }
+.copy h2 { max-width: 680px; margin: 0; font-size: var(--type-heading-l-size); font-weight: var(--type-heading-weight); line-height: var(--type-heading-l-line-height); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.copy p { margin: var(--section-heading-description-gap) 0 0; font-size: var(--card-description-size); font-weight: var(--type-text-weight); line-height: var(--card-description-line-height); overflow-wrap: anywhere; }
 
 .actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 16px; margin-top: var(--section-heading-content-gap); }
 .noImage .actions { margin-top: var(--section-heading-content-gap); }
-.action { display: inline-flex; min-height: 56px; align-items: center; justify-content: center; padding: 16px 24px; border: 0; border-radius: 12px; font: 500 16px/24px var(--font-suisse), Arial, sans-serif; text-align: center; text-decoration: none; }
+.action { display: inline-flex; min-height: 56px; align-items: center; justify-content: center; padding: 16px 24px; border: 0; border-radius: 12px; font-family: var(--font-suisse), Arial, sans-serif; font-size: var(--type-accent-m-size); font-weight: var(--type-accent-weight); line-height: var(--type-accent-m-line-height); text-align: center; text-decoration: none; }
 .primary { background: #fff; color: #1a1a1a; }
 .primary:disabled { cursor: not-allowed; opacity: 1; }
 .secondary { background: rgb(255 255 255 / 16%); color: #fff; }
@@ -42,7 +42,7 @@
 @media (max-width: 991px) {
   .card { padding: 32px; }
   .copy { width: calc(58% - 32px); }
-  .copy h2 { font-size: 36px; line-height: 42px; }
+  .copy h2 { font-size: var(--type-heading-l-size); line-height: var(--type-heading-l-line-height); }
   .visual { width: 42%; }
 }
 
@@ -50,7 +50,7 @@
   .section { margin-block: 64px; }
   .card { min-height: 486px; align-items: stretch; padding: 24px; border-radius: 20px; }
   .copy { width: 100%; }
-  .copy h2 { max-width: none; font-size: 30px; line-height: 38px; }
+  .copy h2 { max-width: none; font-size: var(--type-heading-l-size); line-height: var(--type-heading-l-line-height); }
   .copy p { margin-top: var(--section-heading-description-gap); }
   .visual { position: relative; inset: auto; width: calc(100% + 16px); max-width: 440px; min-height: 218px; flex: none; align-self: center; margin: var(--section-heading-content-gap) 0 24px; }
   .visual picture, .visual img { height: auto; }
@@ -66,13 +66,13 @@
   .section { margin-block: 120px; }
 }
 @media (min-width: 768px) and (max-width: 1079px) {
-  .copy h2 { font-size: clamp(32px, calc(3.846vw + 2.46px), 44px); line-height: clamp(40px, calc(3.846vw + 10.46px), 52px); }
+  .copy h2 { font-size: var(--type-heading-l-size); line-height: var(--type-heading-l-line-height); }
 }
 @media (min-width: 768px) and (max-width: 899px) {
   .visual { margin-top: var(--section-heading-content-gap); }
 }
 @media (min-width: 699px) and (max-width: 767.98px) {
   .section { margin-block: 64px; }
-  .copy h2 { font-size: 32px; line-height: 40px; }
+  .copy h2 { font-size: var(--type-heading-l-size); line-height: var(--type-heading-l-line-height); }
   .visual { margin-top: var(--section-heading-content-gap); }
 }

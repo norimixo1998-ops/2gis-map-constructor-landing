@@ -7,9 +7,9 @@
 
 .section h2 {
   margin: 0 0 var(--section-heading-content-gap);
-  font-size: 44px;
-  font-weight: 500;
-  line-height: 52px;
+  font-size: var(--type-heading-l-size);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-l-line-height);
   letter-spacing: -0.01em;
 }
 
@@ -38,7 +38,7 @@
 }
 .cardTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .icon { display: block; flex: none; width: 96px; height: 96px; object-fit: contain; }
-.text { display: block; font-size: 16px; font-weight: 400; line-height: 24px; letter-spacing: -0.01em; overflow-wrap: break-word; }
+.text { display: block; font-size: var(--card-description-size); font-weight: var(--type-text-weight); line-height: var(--card-description-line-height); letter-spacing: -0.01em; overflow-wrap: break-word; }
 .arrow { display: grid; width: 48px; height: 48px; flex: none; place-items: center; margin-top: 9px; border-radius: 12px; background: #40494e; transition: background-color 300ms ease; }
 .arrow img { display: block; width: 20px; height: 20px; transition: transform 300ms ease; }
 .cardLink { transition: transform 300ms ease, background-color 300ms ease; }
@@ -53,7 +53,7 @@
 
 @media (max-width: 899px) {
   .section { margin-block: 64px; }
-  .section h2 { margin-bottom: var(--section-heading-content-gap); font-size: 30px; line-height: 38px; }
+  .section h2 { margin-bottom: var(--section-heading-content-gap); font-size: var(--type-heading-l-size); line-height: var(--type-heading-l-line-height); }
   .list {
     display: flex;
     width: calc(100% + 16px);
@@ -71,19 +71,19 @@
   .list::after { content: ""; flex: 0 0 max(19px, calc(100% - 340px)); }
   .item { flex: 0 0 min(328px, calc(100% - 31px)); scroll-snap-align: start; }
   .card { min-height: 236px; padding: 24px 20px; }
-  .text { font-size: 16px; line-height: 24px; }
+  .text { font-size: var(--card-description-size); line-height: var(--card-description-line-height); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .arrow, .arrow img, .cardLink { transition: none; }
 }
 @media (min-width: 768px) and (max-width: 1079px) {
-  .section h2 { font-size: clamp(32px, calc(3.846vw + 2.46px), 44px); line-height: clamp(40px, calc(3.846vw + 10.46px), 52px); }
+  .section h2 { font-size: var(--type-heading-l-size); line-height: var(--type-heading-l-line-height); }
 }
 @media (min-width: 768px) and (max-width: 899px) {
   .section { margin-block: 120px; }
   .section h2 { margin-bottom: var(--section-heading-content-gap); }
 }
 @media (min-width: 699px) and (max-width: 767.98px) {
-  .section h2 { font-size: 32px; line-height: 40px; }
+  .section h2 { font-size: var(--type-heading-l-size); line-height: var(--type-heading-l-line-height); }
 }

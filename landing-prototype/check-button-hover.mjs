@@ -39,7 +39,7 @@ try {
         };
       });
       const passed = style.background === testCase.background && style.color === "rgb(255, 255, 255)" &&
-        style.fontFamily.includes("suisse") && style.fontSize === "16px" && style.fontWeight === "500" && style.lineHeight === "24px";
+        style.fontFamily.includes("suisse") && style.fontSize === (width < 768 ? "14px" : "16px") && style.fontWeight === "500" && style.lineHeight === (width < 768 ? "20px" : "24px");
       const paddingPassed = testCase.label !== "В кабинет" || (style.paddingLeft === "16px" && style.paddingRight === "16px");
       console.log(JSON.stringify({ width, label: testCase.label, passed: passed && paddingPassed, style }));
       if (!passed || !paddingPassed) process.exitCode = 1;

@@ -17,13 +17,13 @@
 .section h2 {
   max-width: 800px;
   margin: 0 0 var(--section-heading-description-gap);
-  font-size: 44px;
-  font-weight: 500;
-  line-height: 52px;
+  font-size: var(--type-heading-l-size);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-l-line-height);
   letter-spacing: -0.01em;
 }
 .section h2:has(+ .grid) { margin-bottom: 48px; }
-.description { max-width: 668px; margin: 0 0 48px; font-size: 16px; line-height: 24px; }
+.description { max-width: 668px; margin: 0 0 48px; font-size: var(--section-description-size); line-height: var(--section-description-line-height); }
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -40,16 +40,16 @@
   min-height: var(--numeric-value-line-height);
   padding-left: 20px;
   border-left: 3px solid #12951a;
-  font-size: var(--numeric-value-size);
-  font-weight: var(--numeric-value-weight);
-  line-height: var(--numeric-value-line-height);
+  font-size: var(--type-heading-m-size);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-m-line-height);
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 .fact p { margin: 8px 0 0; padding-left: 23px; color: var(--numeric-label-color); font-size: var(--numeric-label-size); line-height: var(--numeric-label-line-height); overflow-wrap: break-word; }
-.fact sup { margin-left: 2px; font-size: 1.125em; line-height: 0; }
-.footnote, .source { margin: 24px 0 0; color: rgb(255 255 255 / 72%); font-size: 16px; line-height: 24px; }
-.footnote { font-size: 14px; font-weight: 400; line-height: 20px; }
+.fact sup { margin-left: 2px; font-size: inherit; line-height: inherit; }
+.footnote, .source { margin: 24px 0 0; color: rgb(255 255 255 / 72%); font-size: var(--type-text-m-size); line-height: var(--type-text-m-line-height); }
+.footnote { font-size: var(--type-text-s-size); font-weight: var(--type-text-weight); line-height: var(--type-text-s-line-height); }
 .source { margin-top: 8px; }
 
 @media (min-width: 768px) {
@@ -57,7 +57,7 @@
 }
 
 @media (min-width: 768px) and (max-width: 1079px) {
-  .section h2 { font-size: clamp(32px, calc(3.846vw + 2.46px), 44px); line-height: clamp(40px, calc(3.846vw + 10.46px), 52px); }
+  .section h2 { font-size: var(--type-heading-l-size); line-height: var(--type-heading-l-line-height); }
 }
 
 @media (min-width: 768px) and (max-width: 1199.98px) {
@@ -75,6 +75,6 @@
   .graphic { top: auto; height: 360px; }
   .desktopCurve { display: none; }
   .mobileCurve { display: block; }
-  .section h2 { font-size: 30px; line-height: 38px; }
+  .section h2 { font-size: var(--type-heading-l-size); line-height: var(--type-heading-l-line-height); }
   .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }

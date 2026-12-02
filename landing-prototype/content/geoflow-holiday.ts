@@ -54,7 +54,6 @@ export const audiences: AudienceScenariosProps = {
 export const steps: StartWorkProps = {
   id: "how-it-works",
   title: "Как начать работу",
-  cardTextStyle: "regular18",
   items: [
     { heading: "Зарегистрируйте компанию по ссылке акции" },
     { heading: "Добавьте курьеров и заказы" },

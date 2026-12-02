@@ -7,7 +7,6 @@ const suisse = localFont({
   src: [
     { path: "./fonts/SuisseIntl-Regular.otf", weight: "400", style: "normal" },
     { path: "./fonts/SuisseIntl-Medium.otf", weight: "500", style: "normal" },
-    { path: "./fonts/SuisseIntl-SemiBold.otf", weight: "600", style: "normal" },
   ],
   display: "swap",
   variable: "--font-suisse",

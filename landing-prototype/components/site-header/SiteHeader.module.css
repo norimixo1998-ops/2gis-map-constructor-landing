@@ -14,12 +14,12 @@
 .desktopControls { display: flex; align-items: center; gap: 12px; }
 .desktopControls img, .mobileControls img, .navRow img { display: block; flex: none; }
 .search, .cabinet, .consultation { display: inline-flex; height: 48px; align-items: center; border-radius: 12px; white-space: nowrap; }
-.search { width: 200px; gap: 4px; padding: 0 8px; margin-right: 20px; background: rgb(255 255 255 / 12%); color: rgb(255 255 255 / 64%); font-size: 16px; }
+.search { width: 200px; gap: 4px; padding: 0 8px; margin-right: 20px; background: rgb(255 255 255 / 12%); color: rgb(255 255 255 / 64%); font-size: var(--type-text-m-size); line-height: var(--type-text-m-line-height); }
 .search img { width: 24px; height: 24px; }
-.language { display: inline-flex; align-items: center; gap: 0; margin-right: 20px; white-space: nowrap; font-size: 16px; line-height: 24px; }
+.language { display: inline-flex; align-items: center; gap: 0; margin-right: 20px; white-space: nowrap; font-size: var(--type-text-m-size); line-height: var(--type-text-m-line-height); }
 .language img { width: 24px; height: 24px; }
 .language img:last-child { margin-left: 4px; }
-.cabinet, .consultation { justify-content: center; font-size: 16px; font-weight: 500; line-height: 24px; }
+.cabinet, .consultation { justify-content: center; font-size: var(--type-accent-m-size); font-weight: var(--type-accent-weight); line-height: var(--type-accent-m-line-height); }
 .cabinet { padding-inline: 16px; background: rgb(255 255 255 / 12%); }
 .consultation { padding-inline: 16px; background: #12951a; }
 .navRow {
@@ -33,8 +33,8 @@
   background: #283136;
   white-space: nowrap;
   color: rgb(255 255 255 / 64%);
-  font-size: 16px;
-  line-height: 24px;
+  font-size: var(--type-text-m-size);
+  line-height: var(--type-text-m-line-height);
 }
 .navRow > span { display: inline-flex; align-items: center; gap: 8px; }
 .navRow .navPrimary { color: #fff; }
@@ -60,7 +60,7 @@
 .space { height: 188px; }
 
 @media (max-width: 1199px) {
-  .navRow { gap: clamp(12px, 2vw, 32px); padding-inline: 20px; font-size: 14px; }
+  .navRow { gap: clamp(12px, 2vw, 32px); padding-inline: 20px; font-size: var(--type-text-m-size); }
   .search { margin-right: 8px; }
   .language { margin-right: 8px; }
 }

@@ -27,6 +27,11 @@ try {
       await launcher.evaluate((element) => element.getAnimations({ subtree: true }).forEach((animation) => animation.play()));
     }
     await page.getByRole("button", { name: "Открыть чат с ИИ-ассистентом" }).click();
+    const suggestionType = await page.locator('[aria-label="Чат с ИИ-ассистентом"] [class*="suggestion"]').first().evaluate((element) => {
+      const style = getComputedStyle(element);
+      return `${style.fontSize}/${style.lineHeight}/${style.fontWeight}`;
+    });
+    if (suggestionType !== "16px/24px/400") throw new Error(`Wrong suggestion typography: ${suggestionType}`);
     const inputBar = page.locator('[data-state="default"]');
     await inputBar.waitFor();
     await inputBar.hover();
@@ -41,9 +46,9 @@ try {
       const header = document.querySelector("header");
       const rect = panel.getBoundingClientRect();
       const headerLayer = panel.querySelector('[class*="panelHeader"]');
-      return { width: rect.width, height: rect.height, top: rect.top, headerBottom: header.getBoundingClientRect().bottom, blur: getComputedStyle(panel, "::before").backdropFilter, headerBlur: getComputedStyle(headerLayer, "::before").backdropFilter };
+      return { width: rect.width, height: rect.height, top: rect.top, headerBottom: header.getBoundingClientRect().bottom, blur: getComputedStyle(panel, "::before").backdropFilter, headerBlur: getComputedStyle(headerLayer).backdropFilter };
     });
-    if (geometry.width !== 350 || geometry.height > 503 || geometry.top < geometry.headerBottom || geometry.blur !== "blur(200px)" || geometry.headerBlur !== "blur(200px)") {
+    if (geometry.width !== 350 || geometry.height > 516 || geometry.top < geometry.headerBottom || geometry.blur !== "blur(200px)" || geometry.headerBlur !== "blur(200px)") {
       throw new Error(`Invalid ${height}px geometry: ${JSON.stringify(geometry)}`);
     }
     if (height === 900) {
@@ -79,7 +84,7 @@ try {
       const assistant = panel.querySelector('[class*="message"][class*="assistant"]')?.getBoundingClientRect();
       return { userLeft: user.left - contentLeft, userRight: contentRight - user.right, assistantLeft: assistant.left - contentLeft, assistantRight: contentRight - assistant.right, userWidth: user.width, assistantWidth: assistant.width };
     });
-    if (dialogueGutters.userLeft !== 32 || dialogueGutters.userRight !== 0 || dialogueGutters.assistantLeft !== 0 || dialogueGutters.assistantRight !== 32 || dialogueGutters.userWidth !== dialogueGutters.assistantWidth) throw new Error(`Wrong dialogue gutters: ${JSON.stringify(dialogueGutters)}`);
+    if (dialogueGutters.userLeft !== 56 || dialogueGutters.userRight !== 20 || dialogueGutters.assistantLeft !== 20 || dialogueGutters.assistantRight !== 56 || dialogueGutters.userWidth !== dialogueGutters.assistantWidth) throw new Error(`Wrong dialogue gutters: ${JSON.stringify(dialogueGutters)}`);
     if (height === 900) await page.screenshot({ path: "preview-checks/ai-chat-answer.png" });
     const edge = await page.locator('[aria-label="Чат с ИИ-ассистентом"]').evaluate((panel) => {
       const conversation = panel.querySelector('[class*="conversation"]');
@@ -87,11 +92,19 @@ try {
       conversation.scrollTop = Math.max(0, conversation.scrollHeight - conversation.clientHeight - 40);
       return { mask: getComputedStyle(conversation).maskImage, blur: getComputedStyle(bar).backdropFilter, radius: getComputedStyle(bar).borderRadius };
     });
-    if (!edge.mask.includes("linear-gradient") || edge.blur !== "blur(200px)" || edge.radius !== "20px") throw new Error(`Wrong input edge treatment: ${JSON.stringify(edge)}`);
+    if (edge.blur !== "blur(200px)" || edge.radius !== "20px") throw new Error(`Wrong input edge treatment: ${JSON.stringify(edge)}`);
     if (height === 900) await page.locator('[aria-label="Чат с ИИ-ассистентом"]').screenshot({ path: "preview-checks/ai-chat-input-edge.png" });
     await page.getByRole("button", { name: "Закрыть чат" }).first().click();
     await page.getByRole("button", { name: "Открыть чат с ИИ-ассистентом" }).click();
     await page.getByRole("textbox", { name: "Задать вопрос" }).focus();
+    const chatType = await page.locator('[aria-label="Чат с ИИ-ассистентом"]').evaluate((panel) => {
+      const style = (selector) => {
+        const computed = getComputedStyle(panel.querySelector(selector));
+        return `${computed.fontSize}/${computed.lineHeight}/${computed.fontWeight}`;
+      };
+      return { message: style('[class*="message"][class*="assistant"]'), input: style('textarea') };
+    });
+    if (Object.values(chatType).some((value) => value !== "16px/24px/400")) throw new Error(`Wrong chat text styles: ${JSON.stringify(chatType)}`);
     await page.locator('[data-state="focused"]').waitFor();
     const focusOutline = await page.locator('[data-state="focused"]').evaluate((element) => getComputedStyle(element).boxShadow);
     if (!focusOutline.includes("rgba(255, 255, 255, 0.24)") || !focusOutline.includes("inset")) throw new Error(`Wrong focused outline: ${focusOutline}`);

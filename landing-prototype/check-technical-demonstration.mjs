@@ -62,7 +62,7 @@ try {
       !close(result.copy.x - result.card.x, inset) || !close(result.copy.y - result.card.y, inset) ||
       !close(result.media.x, result.copy.x) || !close(result.media.y - result.copy.bottom, width <= 768 ? 36 : 48) ||
       !close(result.descriptionTop - result.headingBottom, descriptionGap) || result.descriptionFontSize !== "16px" || result.descriptionLineHeight !== "24px" ||
-      result.action?.text !== "Получить демо-ключ" || !result.action.href.startsWith("https://platform.2gis.ru/") || result.action.height !== 56 || result.action.radius !== "12px" || result.action.fontSize !== "16px" || result.action.lineHeight !== "24px" || result.action.weight !== "500" ||
+      result.action?.text !== "Получить демо-ключ" || !result.action.href.startsWith("https://platform.2gis.ru/") || result.action.height !== 56 || result.action.radius !== "12px" || result.action.fontSize !== (width < 768 ? "14px" : "16px") || result.action.lineHeight !== (width < 768 ? "20px" : "24px") || result.action.weight !== "500" ||
       (width >= 900 ? !close(result.action.x - result.descriptionRight, 64) || !close(result.headingRightInset, 160) : !close(result.action.y - result.descriptionBottom, 24) || !close(result.headingRightInset, 0)) ||
       !close(result.media.bottom, result.card.bottom) ||
       !close(result.frame.width, result.media.width) || !close(result.frame.height, result.media.height) ||

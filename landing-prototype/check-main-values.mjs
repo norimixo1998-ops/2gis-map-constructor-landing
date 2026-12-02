@@ -41,7 +41,7 @@ try {
       controlsWork &&= await list.evaluate((element) => element.scrollLeft < 2);
     }
     const mobile = width < 900;
-    const passed = !errors.length && controlsWork && typography.iconWidth === 96 && typography.iconHeight === 96 && typography.headingSize === (mobile ? "20px" : "24px") && typography.headingLine === (mobile ? "24px" : "32px") && typography.headingWeight === "500" && typography.descriptionSize === "16px" && typography.descriptionLine === "24px" && initial[0].count === 3 && initial[1].count === 4 && initial[2].count === 5 && !initial[0].controls && initial[1].controls && initial[2].controls && (mobile ? initial.every((value) => value.scrollable && value.gap === 12) : !initial[0].scrollable && initial[0].columns === 3 && initial[1].scrollable && initial[2].scrollable);
+    const passed = !errors.length && controlsWork && typography.iconWidth === 96 && typography.iconHeight === 96 && typography.headingSize === (width < 768 ? "20px" : "24px") && typography.headingLine === (width < 768 ? "24px" : "32px") && typography.headingWeight === "500" && typography.descriptionSize === "16px" && typography.descriptionLine === "24px" && initial[0].count === 3 && initial[1].count === 4 && initial[2].count === 5 && !initial[0].controls && initial[1].controls && initial[2].controls && (mobile ? initial.every((value) => value.scrollable && value.gap === 12) : !initial[0].scrollable && initial[0].columns === 3 && initial[1].scrollable && initial[2].scrollable);
     if ([375, 1440].includes(width)) await page.locator("#main-values-four").screenshot({ path: `preview-checks/main-values-four-${width}.png` });
     console.log(JSON.stringify({ width, passed, controlsWork, typography, initial, errors }));
     if (!passed) process.exitCode = 1;

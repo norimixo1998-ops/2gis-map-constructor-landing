@@ -35,7 +35,7 @@ type HeroMediaBase = {
 export type HeroMedia = { kind: "placeholder"; label: string } | HeroMediaBase & (
   | { kind: "decorative"; alt: "" }
   | { kind: "meaningful"; alt: string }
-);
+) & { video?: string };
 
 type HeroBase = {
   eyebrow?: string;
@@ -65,13 +65,32 @@ function HeroImage({ media }: { media: HeroMedia }) {
     "--mobile-position": media.mobile?.position ?? media.desktop.position ?? "center",
   } as CSSProperties;
 
-  return (
+  const picture = (
     <picture className={styles.picture}>
       {media.mobile && (
         <source media={`(max-width: ${breakpoint - 1}px)`} srcSet={publicAsset(media.mobile.src)} />
       )}
       <img src={publicAsset(media.desktop.src)} alt={media.alt} style={imageStyle} />
     </picture>
+  );
+
+  if (!media.video) return picture;
+
+  return (
+    <div className={styles.videoVisual}>
+      <video
+        className={styles.heroVideo}
+        src={publicAsset(media.video)}
+        style={imageStyle}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        aria-label={media.alt || undefined}
+      />
+      <div className={styles.motionFallback}>{picture}</div>
+    </div>
   );
 }
 

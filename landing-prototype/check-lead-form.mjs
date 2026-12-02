@@ -49,10 +49,15 @@ try {
       ? "rgba(255, 255, 255, 0.24)" : "rgba(255, 255, 255, 0.12)"), hoverBackground);
     await name.focus();
     check("focus background", await nameField.evaluate((element) => getComputedStyle(element).backgroundColor) === "rgba(255, 255, 255, 0.24)");
-    check("focused label", await nameLabel.evaluate((element) => getComputedStyle(element).fontSize === "12px"));
+    const inputType = await name.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return `${style.fontSize}/${style.lineHeight}/${style.fontWeight}`;
+    });
+    check("entered text typography", inputType === "16px/24px/400", inputType);
+    check("focused label", await nameLabel.evaluate((element) => getComputedStyle(element).fontSize === (innerWidth < 768 ? "10px" : "12px")));
     await name.fill("Тестовый посетитель");
     await email.focus();
-    check("entered label", await nameLabel.evaluate((element) => getComputedStyle(element).fontSize === "12px"));
+    check("entered label", await nameLabel.evaluate((element) => getComputedStyle(element).fontSize === (innerWidth < 768 ? "10px" : "12px")));
 
     await email.fill("wrong-email");
     await name.focus();

@@ -24,10 +24,8 @@ try {
       const expected = width === 390
         ? { H1: ["40px", "44px"], H2: ["30px", "38px"] }
         : { H1: ["56px", "68px"], H2: ["44px", "52px"] };
-      const deviations = headings.filter(({ tag, section, size, lineHeight, weight }) => {
-        const [expectedSize, expectedLineHeight] = width === 390 && section === "lead-form"
-          ? ["24px", "28px"]
-          : expected[tag];
+      const deviations = headings.filter(({ tag, size, lineHeight, weight }) => {
+        const [expectedSize, expectedLineHeight] = expected[tag];
         return size !== expectedSize || lineHeight !== expectedLineHeight || weight !== "500";
       });
       console.log(JSON.stringify({ route, width, status: response?.status(), headings: headings.length, deviations }));
