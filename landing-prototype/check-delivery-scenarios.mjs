@@ -31,6 +31,24 @@ try {
     if (width === 375 || width === 1440) await section.screenshot({ path: `preview-checks/delivery-scenarios-${width}.png` });
     const firstAccent = await section.locator("article").first().evaluate(element => getComputedStyle(element).getPropertyValue("--accent").trim());
     if (firstAccent !== "#12951a") throw new Error(`${width}: first scenario does not use primary color`);
+    const surface = await section.evaluate(element => {
+      const panels = [...element.querySelectorAll("article")];
+      const dots = element.querySelector('[class*="dots"]');
+      return {
+        borders: panels.map(panel => getComputedStyle(panel).borderTopWidth),
+        idleGlow: getComputedStyle(panels[0]).backgroundImage,
+        line: getComputedStyle(dots).backgroundImage,
+        inactiveDot: getComputedStyle(dots.querySelectorAll("button span")[1]).backgroundColor,
+      };
+    });
+    if (surface.borders.some(border => border !== "0px") || surface.idleGlow !== "none" || !surface.line.includes("linear-gradient") || surface.inactiveDot !== "rgb(172, 175, 176)") throw new Error(`${width}: panel surface or navigation colors ${JSON.stringify(surface)}`);
+    await section.locator("article").first().hover();
+    const activeHover = await section.locator("article").first().evaluate(panel => getComputedStyle(panel).backgroundImage);
+    if (activeHover !== "none") throw new Error(`${width}: active panel has a hover glow`);
+    await section.locator("article").nth(1).hover();
+    const collapsedHover = await section.locator("article").nth(1).evaluate(panel => getComputedStyle(panel).backgroundImage);
+    if (!collapsedHover.includes("radial-gradient") || !collapsedHover.includes("50% 110%")) throw new Error(`${width}: bottom-centered collapsed hover glow missing`);
+    await page.mouse.move(0, 0);
     if (width < 1100) {
       const alignment = await section.evaluate((element) => {
         const errors = [];
@@ -78,14 +96,14 @@ try {
     if (width >= 1100) await page.waitForTimeout(550);
     const typography = await page.evaluate(() => {
       const section = document.querySelector("#delivery-scenarios");
-      const title = section?.querySelector("button[aria-expanded] [class*='horizontalTitle']");
+      const title = section?.querySelector("button[aria-expanded='true'] [class*='horizontalTitle']");
       const openTitle = section?.querySelector("article:has(button[aria-expanded='true']) h3");
       const details = section?.querySelectorAll("[class*='detail'] p");
       const situation = details?.[0];
       const automation = details?.[1];
       const label = section?.querySelector("[class*='detail'] span");
-      const chevron = section?.querySelector("[class*='chevron'] img");
-      const icon = section?.querySelector("button[aria-expanded] [class*='iconFrame']");
+      const chevron = section?.querySelector("button[aria-expanded='true'] [class*='chevron'] img");
+      const icon = section?.querySelector("button[aria-expanded='true'] [class*='iconFrame']");
       const style = (element) => element ? getComputedStyle(element) : null;
       const activeBody = section?.querySelector("article:has(button[aria-expanded='true']) [class*='body']:not([class*='bodyInner'])");
       const inner = activeBody?.querySelector("[class*='bodyInner']");

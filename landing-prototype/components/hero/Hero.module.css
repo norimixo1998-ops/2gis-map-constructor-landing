@@ -71,6 +71,21 @@
 .actions { margin-top: 40px; }
 .visual { grid-area: visual; width: 100%; aspect-ratio: 485 / 399; }
 
+.holidayHero .visual { position: relative; isolation: isolate; }
+.holidayHero .videoVisual, .holidayHero .picture { position: relative; z-index: 1; }
+.sideGlows { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.sideGlows img { position: absolute; display: block; height: 100%; width: auto; max-width: none; }
+.glowLeft { left: 0; top: 0; }
+.glowRight { right: 0; top: 0; }
+.snow { position: absolute; z-index: 2; top: 2%; left: 0; display: block; width: 100%; height: auto; pointer-events: none; }
+.snow img { display: block; width: 100%; height: auto; }
+.snow .snowMobile { display: none; }
+
+@media (min-width: 992px) {
+  .snow { z-index: 0; top: -23%; left: -82%; width: 201%; }
+  .snowDesktop { mask-image: linear-gradient(to bottom, #000 0 79%, transparent 92%); }
+}
+
 @media (max-width: 991px) {
   .layout {
     display: flex;
@@ -80,10 +95,30 @@
     padding-block: 40px 0;
   }
   .visual { order: 0; width: 100%; max-width: 600px; margin-inline: auto; aspect-ratio: 342 / 230; }
+  .sideGlows img { height: 65%; }
+  .snow .snowDesktop { display: none; }
+  .snow .snowMobile { display: block; }
   .copy { order: 1; }
   .text { gap: 16px; }
   .text .eyebrow { margin-bottom: 4px; }
   .actions { margin-top: 32px; }
+}
+
+@media (max-width: 991px) {
+  .holidayHero .sideGlows { display: none; }
+  .holidayHero .snow {
+    z-index: 0;
+    top: 0;
+    left: 50%;
+    width: auto;
+    height: 280%;
+    aspect-ratio: 2339 / 2727;
+    transform: translate(-58.4%, -44%);
+  }
+}
+
+@media (min-width: 600px) and (max-width: 991px) {
+  .holidayHero .snow { transform: translate(-58.4%, -46%); }
 }
 
 @media (max-width: 991px) {

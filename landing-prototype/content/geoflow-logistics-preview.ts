@@ -56,8 +56,8 @@ export const intermediateCta: IntermediateCtaProps = {
   primaryAction: { label: "Текст кнопки", mobileLabel: "Получить доступ", href: "#lead-form" },
   secondaryAction: { label: "Текст кнопки", href: "#lead-form" },
   image: {
-    desktop: "/images/intermediate-cta/illustration-desktop.png",
-    mobile: "/images/intermediate-cta/illustration-mobile.png",
+    desktop: "/images/intermediate-cta/geoflow-route-desktop.png",
+    mobile: "/images/intermediate-cta/geoflow-route-mobile.png",
     alt: "",
   },
 };

@@ -18,16 +18,17 @@
 .iconPlaceholder { border-radius: 18px; background: linear-gradient(135deg, #0869e6, #008bfc 60%, #04ac80); }
 .copy h3 { margin: 0 0 8px; font-size: var(--type-heading-s-size); font-weight: var(--type-heading-weight); line-height: var(--type-heading-s-line-height); }
 .copy p { margin: 0; font-size: var(--card-description-size); line-height: var(--card-description-line-height); overflow-wrap: break-word; }
-.horizontal .card { min-height: 136px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; padding: 20px; }
+.horizontal .card { min-height: 112px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; padding: 8px; }
 .horizontal .copy { min-width: 0; }
-.horizontal .copy h3 { font-size: var(--type-heading-s-size); line-height: var(--type-heading-s-line-height); }
+.horizontal .copy h3 { margin-bottom: 2px; font-size: var(--type-heading-s-size); line-height: var(--type-heading-s-line-height); }
 .horizontal .copy h3, .horizontal .copy p { overflow-wrap: anywhere; }
 @media (min-width: 900px) and (max-width: 1199px) {
   .horizontal .icon, .horizontal .iconPlaceholder { width: 80px; height: 80px; }
   .horizontal .copy h3 { font-size: var(--type-heading-s-size); line-height: var(--type-heading-s-line-height); }
 }
-@media (min-width: 900px) and (max-width: 959px) {
+@media (min-width: 900px) and (max-width: 1079px) {
   .horizontal .icon, .horizontal .iconPlaceholder { width: 64px; height: 64px; }
+  .horizontal .copy h3 { font-size: 20px; line-height: 24px; }
 }
 @media (max-width: 899px) {
   .section { margin-block: 64px; }
@@ -40,7 +41,9 @@
   .card { min-height: 236px; gap: 16px; padding: 24px 20px; }
   .copy { margin-top: auto; }
   .copy h3 { font-size: var(--type-heading-s-size); line-height: var(--type-heading-s-line-height); }
-  .horizontal .card { min-height: 136px; padding: 20px; }
+  .horizontal .list { gap: 12px; }
+  .horizontal .grid .item, .horizontal .slider .item { flex: 0 0 max-content; min-width: min(320px, calc(100% - 31px)); max-width: calc(100% - 16px); }
+  .horizontal .card { min-height: 112px; padding: 8px; }
   .horizontal .copy { margin-top: 0; }
   .horizontal .copy h3 { font-size: var(--type-heading-s-size); line-height: var(--type-heading-s-line-height); }
 }

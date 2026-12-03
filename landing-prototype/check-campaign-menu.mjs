@@ -23,7 +23,7 @@ try {
         const logo = header.querySelector('img[alt="2ГИС"]');
         const badge = header.querySelector('span[class*="badge"]');
         const button = header.querySelector('button[aria-label="Открыть меню"]');
-        return { logoRight: logo.getBoundingClientRect().right, badgeLeft: badge.getBoundingClientRect().left, badgeRight: badge.getBoundingClientRect().right, buttonLeft: button.getBoundingClientRect().left };
+        return { logoTop: logo.getBoundingClientRect().top, logoLeft: logo.getBoundingClientRect().left, logoRight: logo.getBoundingClientRect().right, badgeLeft: badge.getBoundingClientRect().left, badgeRight: badge.getBoundingClientRect().right, buttonTop: button.getBoundingClientRect().top, buttonLeft: button.getBoundingClientRect().left };
       });
       assert.ok(positions.logoRight < positions.badgeLeft && positions.badgeRight < positions.buttonLeft, `${width}px header spacing: ${JSON.stringify(positions)}`);
       if (width === 375) {
@@ -33,6 +33,14 @@ try {
       await menuButton.click();
       const dialog = page.getByRole("dialog", { name: "Меню" });
       await dialog.waitFor();
+      const openPositions = await dialog.evaluate((menu) => {
+        const logo = menu.querySelector('img[alt="2ГИС"]');
+        const button = menu.querySelector('button[aria-label="Закрыть меню"]');
+        return { logoTop: logo.getBoundingClientRect().top, logoLeft: logo.getBoundingClientRect().left, buttonTop: button.getBoundingClientRect().top, buttonLeft: button.getBoundingClientRect().left };
+      });
+      for (const key of ["logoTop", "logoLeft", "buttonTop", "buttonLeft"]) {
+        assert.ok(Math.abs(positions[key] - openPositions[key]) < 1, `${width}px ${key} shifts: ${JSON.stringify({ closed: positions, open: openPositions })}`);
+      }
       assert.equal(await menuButton.getAttribute("aria-expanded"), "true");
       assert.deepEqual(await dialog.getByRole("navigation").getByRole("link").allTextContents(), ["Акция", "Как работает", "Кому подходит", "Вопросы"]);
       assert.equal(await dialog.getByRole("link", { name: "Подготовить маршрут" }).isVisible(), true);

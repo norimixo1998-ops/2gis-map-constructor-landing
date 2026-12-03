@@ -51,15 +51,15 @@
   .menuIcon { display: block; width: 36px; height: 36px; }
   .sticky { background: #192025; }
   .menuOverlay { position: fixed; inset: 0; z-index: 2; display: block; height: 100dvh; overflow-y: auto; background: #192025; }
-  .menuContent { display: flex; min-height: 100%; flex-direction: column; padding: 16px 16px 32px; }
+  .menuContent { display: flex; min-height: 100%; flex-direction: column; padding: 8px 16px 32px; }
   .menuTop { display: flex; height: 64px; flex: none; align-items: center; justify-content: space-between; }
   .menuClose { position: relative; }
   .menuClose::before, .menuClose::after { content: ""; position: absolute; width: 24px; height: 2px; border-radius: 2px; background: currentColor; transform: rotate(45deg); }
   .menuClose::after { transform: rotate(-45deg); }
-  .menuNavigation { display: flex; flex-direction: column; gap: 8px; margin-top: 48px; }
-  .menuNavigation a { display: flex; min-height: 56px; align-items: center; color: #fff; font-size: var(--type-heading-s-size); font-weight: var(--type-heading-weight); line-height: var(--type-heading-s-line-height); text-decoration: none; }
+  .menuNavigation { display: flex; flex-direction: column; gap: 4px; margin-top: 24px; }
+  .menuNavigation a { display: flex; min-height: 48px; align-items: center; color: #fff; font-size: var(--type-heading-s-size); font-weight: var(--type-heading-weight); line-height: var(--type-heading-s-line-height); text-decoration: none; }
   .menuNavigation a:hover { color: rgb(255 255 255 / 64%); }
-  .menuAction { display: flex; min-height: 56px; align-items: center; justify-content: center; margin-top: 32px; padding: 12px 16px; border-radius: 12px; background: rgb(255 255 255 / 12%); color: #fff; font-size: var(--type-accent-m-size); font-weight: var(--type-accent-weight); line-height: var(--type-accent-m-line-height); text-align: center; text-decoration: none; }
+  .menuAction { display: flex; min-height: 56px; align-items: center; justify-content: center; margin-top: 48px; padding: 12px 16px; border-radius: 12px; background: rgb(255 255 255 / 12%); color: #fff; font-size: var(--type-accent-m-size); font-weight: var(--type-accent-weight); line-height: var(--type-accent-m-line-height); text-align: center; text-decoration: none; }
   .menuAction:hover { background: var(--button-secondary-hover); }
 }
 

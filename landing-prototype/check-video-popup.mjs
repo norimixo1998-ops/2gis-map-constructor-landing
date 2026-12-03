@@ -16,6 +16,7 @@ try {
     await dialog.waitFor();
     const video = dialog.locator("video");
     if (!(await video.evaluate((element) => element.muted))) throw new Error("Video must start muted");
+    if (!(await video.evaluate((element) => element.paused && element.currentTime === 0))) throw new Error("Video started before the user pressed Play");
     if (await dialog.locator("h2, header").count()) throw new Error("Visible video header is still present");
     await video.evaluate((element) => new Promise((resolve, reject) => {
       if (element.readyState >= 1) return resolve();
@@ -24,11 +25,12 @@ try {
     }));
     const info = await video.evaluate((element) => ({
       src: new URL(element.currentSrc).pathname + new URL(element.currentSrc).search,
+      poster: new URL(element.poster).pathname,
       duration: element.duration,
       width: element.videoWidth,
       height: element.videoHeight,
     }));
-    if (!info.src.includes("/videos/geoflow-hero-preview/route-building.mp4?v=20261130-1033") || info.duration < 60 || info.width !== 1920 || info.height !== 1080) {
+    if (info.src !== "/videos/geoflow-hero-preview/geoflow-route-demo-final.mp4" || info.poster !== "/videos/geoflow-hero-preview/route-building-poster.png" || Math.abs(info.duration - 150) > 1 || info.width !== 1920 || info.height !== 1080) {
       throw new Error(`Unexpected video metadata: ${JSON.stringify(info)}`);
     }
     await page.screenshot({ path: `preview-checks/video-popup-${width}.png` });
@@ -48,14 +50,15 @@ try {
       throw new Error(`Close hover is unreadable: ${JSON.stringify(hoverStyle)}`);
     }
     await close.screenshot({ path: `preview-checks/video-close-hover-${width}.png` });
+    await video.evaluate((element) => element.play());
     await page.waitForFunction(() => {
       const element = document.querySelector('[role="dialog"] video');
-      return element && element.autoplay && !element.paused && element.currentTime > 0;
+      return element && !element.paused && element.currentTime > 0;
     }, null, { timeout: 10000 });
     await page.keyboard.press("Escape");
     if (await dialog.count()) throw new Error("Dialog did not close with Escape");
     if (!(await trigger.evaluate((element) => element === document.activeElement))) throw new Error("Focus did not return to the trigger");
-    console.log(`${width}px: video plays, ${Math.round(info.duration)}s, ${info.width}×${info.height}; dialog closes and restores focus`);
+    console.log(`${width}px: poster shown until Play, then video plays, ${Math.round(info.duration)}s, ${info.width}×${info.height}; dialog closes and restores focus`);
     await page.close();
   }
 } finally {

@@ -3,9 +3,9 @@
 .section h2:has(+ .panels) { margin-bottom: var(--section-heading-content-gap); }
 .description { max-width: 750px; margin: 0 0 48px; font-size: var(--section-description-size); line-height: var(--section-description-line-height); }
 .panels { display: flex; gap: 10px; height: 420px; }
-.panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border: 1px solid #46535a; border-radius: 20px; background: #283136; transition: flex-grow .5s ease, border-color .25s; }
-.panel:hover, .active { border-color: var(--accent); }
-.active { flex-grow: 5.5; background: radial-gradient(ellipse 60% 65% at 0 100%, color-mix(in srgb, var(--accent) 16%, transparent), transparent), #283136; }
+.panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 20px; background: #283136; transition: flex-grow .5s ease; }
+.panel:not(.active):hover { background: radial-gradient(ellipse 120% 75% at 50% 110%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 78%), #283136; }
+.active { flex-grow: 5.5; }
 .trigger { position: absolute; z-index: 1; inset: 0; display: flex; width: 100%; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 8px; border: 0; background: transparent; color: #fff; font: inherit; cursor: pointer; text-align: left; }
 .trigger:focus-visible, .dots button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .active .trigger { visibility: hidden; pointer-events: none; }
@@ -24,10 +24,9 @@
 .detail span { color: rgb(255 255 255 / 64%); font-size: var(--type-text-s-size); line-height: var(--type-text-s-line-height); }
 .detail p { margin: 6px 0 0; font-size: var(--card-description-size); line-height: var(--card-description-line-height); }
 .navigation { margin-top: 24px; }
-.dots { position: relative; display: flex; width: 100%; justify-content: space-between; }
-.dots::before { position: absolute; top: 50%; right: 14px; left: 14px; height: 2px; background: rgb(255 255 255 / 64%); content: ""; }
+.dots { position: relative; display: flex; width: 100%; justify-content: space-between; background: linear-gradient(#acafb0 0 0) center / calc(100% - 28px) 2px no-repeat; }
 .dots button { position: relative; z-index: 1; display: grid; width: 28px; height: 28px; flex: none; place-items: center; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
-.dots button span { width: 10px; height: 10px; border-radius: 50%; background: rgb(255 255 255 / 64%); }
+.dots button span { width: 10px; height: 10px; border-radius: 50%; background: #acafb0; }
 .dots .selectedDot span { width: 16px; height: 16px; border: 4px solid #12951a; background: #283136; }
 @media (max-width: 1099px) {
   .panels { height: auto; flex-direction: column; }

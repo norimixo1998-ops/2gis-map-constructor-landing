@@ -65,8 +65,8 @@ export const intermediateCta: IntermediateCtaProps = {
   title: "Карта 2ГИС на вашем сайте за несколько минут",
   primaryAction: { label: "Создать карту", href: constructorUrl },
   image: {
-    desktop: "/images/intermediate-cta/illustration-desktop.png",
-    mobile: "/images/intermediate-cta/illustration-mobile.png",
+    desktop: "/images/intermediate-cta/geoflow-route-desktop.png",
+    mobile: "/images/intermediate-cta/geoflow-route-mobile.png",
     alt: "",
   },
 };

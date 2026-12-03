@@ -38,6 +38,7 @@ export type HeroMedia = { kind: "placeholder"; label: string } | HeroMediaBase &
 ) & { video?: string };
 
 type HeroBase = {
+  holidayDecor?: boolean;
   eyebrow?: string;
   eyebrowIconSrc?: string;
   title: string;
@@ -94,7 +95,7 @@ function HeroImage({ media }: { media: HeroMedia }) {
   );
 }
 
-export function Hero({ eyebrow, eyebrowIconSrc, title, titleBreakAfter, description, actions, media }: HeroProps) {
+export function Hero({ eyebrow, eyebrowIconSrc, title, titleBreakAfter, description, actions, media, holidayDecor = false }: HeroProps) {
   const breakIndex = titleBreakAfter ? title.indexOf(titleBreakAfter) : -1;
   const titleContent = breakIndex >= 0 && titleBreakAfter ? (
     <>
@@ -105,7 +106,11 @@ export function Hero({ eyebrow, eyebrowIconSrc, title, titleBreakAfter, descript
   ) : title;
 
   return (
-    <section className={styles.hero}>
+    <section className={`${styles.hero} ${holidayDecor ? styles.holidayHero : ""}`}>
+      {holidayDecor && <div className={styles.sideGlows} aria-hidden="true">
+        <img className={styles.glowLeft} src={publicAsset("/images/hero/glow-left.png")} alt="" />
+        <img className={styles.glowRight} src={publicAsset("/images/hero/glow-right.png")} alt="" />
+      </div>}
       <div className={styles.layout}>
         <div className={styles.copy}>
           <div className={styles.text}>
@@ -130,6 +135,10 @@ export function Hero({ eyebrow, eyebrowIconSrc, title, titleBreakAfter, descript
         </div>
         <div className={styles.visual}>
           <HeroImage media={media} />
+          {holidayDecor && <div className={styles.snow} aria-hidden="true">
+            <img className={styles.snowDesktop} src={publicAsset("/images/hero/snow.png?v=20261202-1849")} alt="" />
+            <img className={styles.snowMobile} src={publicAsset("/images/hero/snow-mobile.png")} alt="" />
+          </div>}
         </div>
       </div>
     </section>

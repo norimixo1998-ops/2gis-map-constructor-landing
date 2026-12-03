@@ -77,8 +77,8 @@ export const finalCta: IntermediateCtaProps = {
   title: "Подключите своих курьеров и планируйте на своих заказах",
   primaryAction: { label: "Подключить своих курьеров", disabled: true },
   image: {
-    desktop: "/images/intermediate-cta/illustration-desktop.png",
-    mobile: "/images/intermediate-cta/illustration-mobile.png",
+    desktop: "/images/intermediate-cta/geoflow-route-desktop.png",
+    mobile: "/images/intermediate-cta/geoflow-route-mobile.png",
     alt: "",
     fit: "contain",
   },

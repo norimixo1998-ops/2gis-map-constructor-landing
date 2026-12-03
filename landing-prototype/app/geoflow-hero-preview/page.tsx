@@ -17,11 +17,11 @@ import styles from "./page.module.css";
 const copy = typographContent({ hero, keyPoints, audienceScenarios, numericFacts, workflow, deliveryScenarios, capabilities, workTools, faq, connectCta });
 
 export const metadata: Metadata = {
-  title: "Доставка на завтра — акция ГеоПотока",
+  title: "Планируйте маршруты доставки за минуты — акция ГеоПотока",
   description: hero.description,
   robots: { index: false, follow: false },
 };
 
 export default function GeoflowHeroPreviewPage() {
-  return <><CampaignHeader holidayGarland /><main className={styles.page}><div className={styles.heroStage}><Hero {...copy.hero} /></div><AudienceScenarios {...copy.audienceScenarios} /><MainValues {...copy.keyPoints} /><NumericFacts {...copy.numericFacts} /><StartWork {...copy.workflow} /><DeliveryScenarios {...copy.deliveryScenarios} /><IconFeatureNumbers {...copy.workTools} /><ImageFeatureCards {...copy.capabilities} /><Faq {...copy.faq} /><IntermediateCta {...copy.connectCta} /></main></>;
+  return <><CampaignHeader /><main className={styles.page}><div className={styles.heroStage}><Hero {...copy.hero} holidayDecor /></div><AudienceScenarios {...copy.audienceScenarios} /><MainValues {...copy.keyPoints} /><NumericFacts {...copy.numericFacts} /><StartWork {...copy.workflow} /><DeliveryScenarios {...copy.deliveryScenarios} /><IconFeatureNumbers {...copy.workTools} /><ImageFeatureCards {...copy.capabilities} /><Faq {...copy.faq} /><IntermediateCta {...copy.connectCta} /></main></>;
 }

@@ -59,7 +59,7 @@ export function VideoPopup({ label, media, className }: VideoPopupProps) {
         <button ref={closeRef} type="button" className={styles.close} onClick={() => setOpen(false)} aria-label="Закрыть видео">
           <img src={publicAsset("/icons/ai-chat/close.svg")} alt="" width="32" height="32" />
         </button>
-        {media.src ? <video className={styles.video} controls autoPlay muted playsInline preload="metadata" tabIndex={0} poster={media.poster ? publicAsset(media.poster) : undefined} src={publicAsset(media.src)}>
+        {media.src ? <video className={styles.video} controls muted playsInline preload="metadata" tabIndex={0} poster={media.poster ? publicAsset(media.poster) : undefined} src={publicAsset(media.src)}>
           Ваш браузер не поддерживает воспроизведение видео.
         </video> : <div className={styles.pending}>Видео о построении маршрута появится здесь после загрузки файла.</div>}
       </div>

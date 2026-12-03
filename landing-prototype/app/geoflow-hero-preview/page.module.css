@@ -24,6 +24,30 @@
   .page > section:first-of-type { margin-top: 64px; }
 }
 
+@media (min-width: 900px) {
+  .page > :global(#connect) :global(picture) {
+    transform: translateX(calc(7.65% - 48px));
+  }
+}
+
+@media (min-width: 900px) and (max-width: 991px) {
+  .page > :global(#connect) :global(picture) {
+    transform: translateX(calc(7.65% - 32px));
+  }
+}
+
+@media (max-width: 899px) {
+  .page > :global(#key-points) :global(ul > li:last-child) {
+    flex-basis: 350px;
+    min-width: 350px;
+    max-width: 350px;
+  }
+
+  .page > :global(#connect) :global(picture) {
+    transform: translateX(8.5%);
+  }
+}
+
 @media (max-width: 767px) {
   .heroStage > section > div > div:last-child {
     aspect-ratio: auto;

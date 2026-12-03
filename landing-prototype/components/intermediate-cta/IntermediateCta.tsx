@@ -32,12 +32,6 @@ export function IntermediateCta({
           <h2 id={`${id}-title`}>{title}</h2>
           {description && <p>{description}</p>}
         </div>
-        {image ? <div className={`${styles.visual} ${image.fit === "contain" ? styles.contain : ""}`}>
-            <picture>
-              {image.mobile && <source media="(max-width: 899px)" srcSet={publicAsset(image.mobile)} />}
-              <img src={publicAsset(image.desktop)} alt={image.alt} />
-            </picture>
-        </div> : null}
         <div className={styles.actions}>
           {primaryAction.disabled ? (
             <button className={`${styles.action} ${styles.primary}`} type="button" disabled>
@@ -54,6 +48,12 @@ export function IntermediateCta({
             {secondaryAction.label}
           </a>}
         </div>
+        {image ? <div className={`${styles.visual} ${image.fit === "contain" ? styles.contain : ""}`}>
+            <picture>
+              {image.mobile && <source media="(max-width: 899px)" srcSet={publicAsset(image.mobile)} />}
+              <img src={publicAsset(image.desktop)} alt={image.alt} />
+            </picture>
+        </div> : null}
       </div>
     </section>
   );
