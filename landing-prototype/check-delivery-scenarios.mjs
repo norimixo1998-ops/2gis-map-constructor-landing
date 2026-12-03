@@ -37,14 +37,15 @@ try {
       return {
         borders: panels.map(panel => getComputedStyle(panel).borderTopWidth),
         idleGlow: getComputedStyle(panels[0]).backgroundImage,
+        closedIdleGlow: getComputedStyle(panels[1]).backgroundImage,
         line: getComputedStyle(dots).backgroundImage,
         inactiveDot: getComputedStyle(dots.querySelectorAll("button span")[1]).backgroundColor,
       };
     });
-    if (surface.borders.some(border => border !== "0px") || surface.idleGlow !== "none" || !surface.line.includes("linear-gradient") || surface.inactiveDot !== "rgb(172, 175, 176)") throw new Error(`${width}: panel surface or navigation colors ${JSON.stringify(surface)}`);
+    if (surface.borders.some(border => border !== "0px") || !surface.idleGlow.includes("radial-gradient") || !surface.idleGlow.includes("at 0px 100%") || surface.closedIdleGlow !== "none" || !surface.line.includes("linear-gradient") || surface.inactiveDot !== "rgb(172, 175, 176)") throw new Error(`${width}: panel surface or navigation colors ${JSON.stringify(surface)}`);
     await section.locator("article").first().hover();
     const activeHover = await section.locator("article").first().evaluate(panel => getComputedStyle(panel).backgroundImage);
-    if (activeHover !== "none") throw new Error(`${width}: active panel has a hover glow`);
+    if (activeHover !== surface.idleGlow) throw new Error(`${width}: active panel glow changed on hover`);
     await section.locator("article").nth(1).hover();
     const collapsedHover = await section.locator("article").nth(1).evaluate(panel => getComputedStyle(panel).backgroundImage);
     if (!collapsedHover.includes("radial-gradient") || !collapsedHover.includes("50% 110%")) throw new Error(`${width}: bottom-centered collapsed hover glow missing`);

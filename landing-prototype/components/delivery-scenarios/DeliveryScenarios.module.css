@@ -5,7 +5,7 @@
 .panels { display: flex; gap: 10px; height: 420px; }
 .panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 20px; background: #283136; transition: flex-grow .5s ease; }
 .panel:not(.active):hover { background: radial-gradient(ellipse 120% 75% at 50% 110%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 78%), #283136; }
-.active { flex-grow: 5.5; }
+.active { flex-grow: 5.5; background: radial-gradient(ellipse 60% 65% at 0 100%, color-mix(in srgb, var(--accent) 16%, transparent), transparent), #283136; }
 .trigger { position: absolute; z-index: 1; inset: 0; display: flex; width: 100%; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 8px; border: 0; background: transparent; color: #fff; font: inherit; cursor: pointer; text-align: left; }
 .trigger:focus-visible, .dots button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .active .trigger { visibility: hidden; pointer-events: none; }
