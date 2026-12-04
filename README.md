@@ -44,7 +44,7 @@ O01 открывается поверх страницы и не занимае�
 | --- | --- | --- | --- |
 | Конструктор карт | [`/`](landing-prototype/app/page.tsx) | [Открыть](https://norimixo1998-ops.github.io/2gis-map-constructor-landing/) | S01 → S02 → S04 → S11 → S08 → S09 → S10 → S12 → S13 |
 | Ранний черновик акции ГеоПотока | [`/geoflow-holiday`](landing-prototype/app/geoflow-holiday/page.tsx) | [Открыть](https://norimixo1998-ops.github.io/2gis-map-constructor-landing/geoflow-holiday/) | S01 → S07 → S02 → S08 → S09 → S11 → S12 |
-| Новая сборка акции ГеоПотока | [`/geoflow-hero-preview`](landing-prototype/app/geoflow-hero-preview/page.tsx) | [Открыть](https://norimixo1998-ops.github.io/2gis-map-constructor-landing/geoflow-hero-preview/) | S01 → S07 → S03 → S15 → S09 → S14 → S05 → S04 → S12 → S11 |
+| Новая сборка акции ГеоПотока | [`/geoflow-hero-preview`](landing-prototype/app/geoflow-hero-preview/page.tsx) | [Открыть](https://norimixo1998-ops.github.io/2gis-map-constructor-landing/geoflow-hero-preview/) | S01 → S07 → S03 → S15 → S09 → S14 → S05 → S04 → S11 → S12 |
 
 В новой сборке акции S01 использует новогодние иллюстрации для десктопа и мобильного экрана; над секциями расположен упрощённый Header, а вторая кнопка S01 открывает вспомогательный блок O01. Header и O01 не входят в последовательность секций таблицы.
 

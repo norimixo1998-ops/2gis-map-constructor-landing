@@ -23,7 +23,7 @@ try {
       playing: !element.paused,
       loop: element.loop,
     }));
-    if (state.src !== "/videos/geoflow-hero-preview/christmas-tree.webm?v=20261203-1233" || !state.width || !state.height || !state.playing || !state.loop) {
+    if (state.src !== "/videos/geoflow-hero-preview/christmas-tree.webm?v=20261204-compact" || !state.width || !state.height || !state.playing || !state.loop) {
       throw new Error(`${width}px: unexpected video state ${JSON.stringify(state)}`);
     }
     await page.locator("main > div:first-child section").screenshot({ path: `preview-checks/hero-new-video-${width}.png` });

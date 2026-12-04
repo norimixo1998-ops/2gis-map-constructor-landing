@@ -21,7 +21,7 @@ export const hero: HeroProps = {
   ],
   media: {
     kind: "meaningful",
-    video: "/videos/geoflow-hero-preview/christmas-tree.webm?v=20261203-1233",
+    video: "/videos/geoflow-hero-preview/christmas-tree.webm?v=20261204-compact",
     desktop: { src: "/images/hero/Christmas-tree-desktop.png?v=20261201", placement: "contain" },
     mobile: { src: "/images/hero/Christmas-tree-mobile.png?v=20261201", placement: "contain" },
     alt: "Зелёная новогодняя ёлка в форме маршрута с метками ГеоПотока",

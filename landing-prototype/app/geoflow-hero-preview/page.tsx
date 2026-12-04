@@ -9,6 +9,7 @@ import { IconFeatureNumbers } from "../../components/icon-feature-numbers/IconFe
 import { NumericFacts } from "../../components/numeric-facts/NumericFacts";
 import { DeliveryScenarios } from "../../components/delivery-scenarios/DeliveryScenarios";
 import { IntermediateCta } from "../../components/intermediate-cta/IntermediateCta";
+import { CampaignFooter } from "../../components/campaign-footer/CampaignFooter";
 import { AudienceScenarios } from "../../components/audience-scenarios/AudienceScenarios";
 import { audienceScenarios, capabilities, connectCta, deliveryScenarios, faq, hero, keyPoints, numericFacts, workTools, workflow } from "../../content/geoflow-hero-preview";
 import { typographContent } from "../../lib/typography";
@@ -23,5 +24,5 @@ export const metadata: Metadata = {
 };
 
 export default function GeoflowHeroPreviewPage() {
-  return <><CampaignHeader /><main className={styles.page}><div className={styles.heroStage}><Hero {...copy.hero} holidayDecor /></div><AudienceScenarios {...copy.audienceScenarios} /><MainValues {...copy.keyPoints} /><NumericFacts {...copy.numericFacts} /><StartWork {...copy.workflow} /><DeliveryScenarios {...copy.deliveryScenarios} /><IconFeatureNumbers {...copy.workTools} /><ImageFeatureCards {...copy.capabilities} /><Faq {...copy.faq} /><IntermediateCta {...copy.connectCta} /></main></>;
+  return <><CampaignHeader /><main className={styles.page}><div className={styles.heroStage}><Hero {...copy.hero} holidayDecor /></div><AudienceScenarios {...copy.audienceScenarios} /><MainValues {...copy.keyPoints} /><NumericFacts {...copy.numericFacts} /><StartWork {...copy.workflow} /><DeliveryScenarios {...copy.deliveryScenarios} /><IconFeatureNumbers {...copy.workTools} /><ImageFeatureCards {...copy.capabilities} /><IntermediateCta {...copy.connectCta} /><Faq {...copy.faq} /></main><CampaignFooter /></>;
 }
