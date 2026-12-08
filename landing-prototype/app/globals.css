@@ -1,5 +1,17 @@
 * { box-sizing: border-box; }
-:root { --content-width: 1168px; --grid-column-width: 68px; --grid-gutter: 32px; --section-heading-content-gap: 48px; --section-heading-description-gap: 20px; --numeric-value-size: var(--type-heading-m-size); --numeric-value-line-height: var(--type-heading-m-line-height); --numeric-value-weight: var(--type-heading-weight); --numeric-label-size: var(--type-text-m-size); --numeric-label-line-height: var(--type-text-m-line-height); --numeric-label-color: rgb(255 255 255 / 64%); --button-primary-hover: #00830c; --button-secondary-hover: rgb(255 255 255 / 24%); }
+:root { --content-width: 1168px; --grid-column-width: 68px; --grid-gutter: 32px; --section-heading-content-gap: 48px; --section-heading-description-gap: 20px; --numeric-value-size: var(--type-heading-m-size); --numeric-value-line-height: var(--type-heading-m-line-height); --numeric-value-weight: var(--type-heading-weight); --numeric-label-size: var(--type-text-m-size); --numeric-label-line-height: var(--type-text-m-line-height); --numeric-label-color: rgb(255 255 255 / 64%); --button-primary-hover: #00830c; --button-secondary-hover: rgb(255 255 255 / 24%); --button-hover-duration: 240ms; --button-hover-easing: ease-out; }
+/* Shared transition for buttons and link-based actions; component styles define the hover colors. */
+:where(button, a) {
+  transition: background-color var(--button-hover-duration) var(--button-hover-easing),
+    color var(--button-hover-duration) var(--button-hover-easing),
+    border-color var(--button-hover-duration) var(--button-hover-easing),
+    box-shadow var(--button-hover-duration) var(--button-hover-easing),
+    filter var(--button-hover-duration) var(--button-hover-easing),
+    opacity var(--button-hover-duration) var(--button-hover-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(button, a) { transition: none !important; }
+}
 /* Approved Suisse Intl type scale; see specs/typography-spec.md. */
 :root {
   --type-heading-xl-size: 56px; --type-heading-xl-line-height: 68px;
@@ -37,7 +49,7 @@
     --type-text-s-size: 12px; --type-text-s-line-height: 16px;
     --type-text-xs-size: 10px; --type-text-xs-line-height: 14px;
     --type-accent-l-size: 16px; --type-accent-l-line-height: 20px;
-    --type-accent-m-size: 14px; --type-accent-m-line-height: 20px;
+    --type-accent-m-size: 16px; --type-accent-m-line-height: 20px;
     --type-accent-s-size: 12px; --type-accent-s-line-height: 16px;
     --type-accent-xs-size: 10px; --type-accent-xs-line-height: 14px;
     --card-description-size: var(--type-text-l-size);

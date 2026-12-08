@@ -13,7 +13,7 @@
 .logo { display: block; width: 166px; height: 56px; flex: none; }
 .desktopControls { display: flex; align-items: center; gap: 12px; }
 .desktopControls img, .mobileControls img, .navRow img { display: block; flex: none; }
-.search, .cabinet, .consultation { display: inline-flex; height: 48px; align-items: center; border-radius: 12px; white-space: nowrap; }
+.search, .cabinet, .consultation { display: inline-flex; height: 48px; align-items: center; border-radius: 12px; white-space: nowrap; transition: background-color var(--button-hover-duration) var(--button-hover-easing), color var(--button-hover-duration) var(--button-hover-easing); }
 .search { width: 200px; gap: 4px; padding: 0 8px; margin-right: 20px; background: rgb(255 255 255 / 12%); color: rgb(255 255 255 / 64%); font-size: var(--type-text-m-size); line-height: var(--type-text-m-line-height); }
 .search img { width: 24px; height: 24px; }
 .language { display: inline-flex; align-items: center; gap: 0; margin-right: 20px; white-space: nowrap; font-size: var(--type-text-m-size); line-height: var(--type-text-m-line-height); }
@@ -80,5 +80,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .header { transition: none; }
+  .header, .search, .cabinet, .consultation { transition: none; }
 }

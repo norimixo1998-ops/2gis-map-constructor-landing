@@ -1,6 +1,6 @@
 # O01 Видео в поп-апе
 
-**Тип:** вспомогательный блок. `O01` обозначает тип поп-апа, а не позицию в потоке секций `S01–S15`. Он открывается поверх страницы действием другой секции и поэтому не добавляется в порядок секций маршрута. Текущая реализация — второе действие S01 на `/geoflow-hero-preview`.
+**Тип:** вспомогательный блок. `O01` обозначает тип поп-апа, а не позицию в потоке секций `S01–S18`. Он открывается поверх страницы действием другой секции и поэтому не добавляется в порядок секций маршрута. Текущая реализация — второе действие S01 на `/geoflow-hero-preview`.
 
 **Компонент:** [`VideoPopup.tsx`](../landing-prototype/components/video-popup/VideoPopup.tsx) и [`VideoPopup.module.css`](../landing-prototype/components/video-popup/VideoPopup.module.css). **Контент:** [`content/geoflow-hero-preview.ts`](../landing-prototype/content/geoflow-hero-preview.ts). **Проверка:** [`check-video-popup.mjs`](../landing-prototype/check-video-popup.mjs).
 
