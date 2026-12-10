@@ -14,5 +14,10 @@
 }
 
 .section > :global(#key-points) {
-  margin-top: 20px;
+  margin-top: 48px;
+  margin-bottom: 0;
+}
+
+.section :global(#key-points li > div) {
+  gap: 8px;
 }
