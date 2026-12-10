@@ -69,6 +69,10 @@
 .copy { grid-area: copy; }
 .text { display: grid; gap: 20px; }
 .actions { margin-top: 40px; }
+.offer { display: grid; gap: 4px; margin-top: 24px; }
+.offer p { margin: 0; }
+.offerTitle { font-size: var(--type-text-m-size); font-weight: var(--type-accent-weight); line-height: var(--type-text-m-line-height); }
+.offerNote { color: rgb(255 255 255 / 64%); font-size: var(--type-text-s-size); line-height: var(--type-text-s-line-height); }
 .visual { grid-area: visual; width: 100%; aspect-ratio: 485 / 399; }
 
 .holidayHero .visual { position: relative; isolation: isolate; }

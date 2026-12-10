@@ -44,6 +44,8 @@ type HeroBase = {
   title: string;
   titleBreakAfter?: string; // optional soft wrap hint; does not force a line break
   description: string;
+  offerTitle?: string;
+  offerNote?: string;
   actions: [HeroAction<"primary">] | [HeroAction<"secondary">, HeroAction<"primary">] | [HeroAction<"primary">, HeroAction<"secondary">];
   media: HeroMedia;
 };
@@ -95,7 +97,7 @@ function HeroImage({ media }: { media: HeroMedia }) {
   );
 }
 
-export function Hero({ eyebrow, eyebrowIconSrc, title, titleBreakAfter, description, actions, media, holidayDecor = false }: HeroProps) {
+export function Hero({ eyebrow, eyebrowIconSrc, title, titleBreakAfter, description, offerTitle, offerNote, actions, media, holidayDecor = false }: HeroProps) {
   const breakIndex = titleBreakAfter ? title.indexOf(titleBreakAfter) : -1;
   const titleContent = breakIndex >= 0 && titleBreakAfter ? (
     <>
@@ -132,6 +134,10 @@ export function Hero({ eyebrow, eyebrowIconSrc, title, titleBreakAfter, descript
               </a>
             ))}
           </div>
+          {offerTitle || offerNote ? <div className={styles.offer}>
+            {offerTitle ? <p className={styles.offerTitle}>{offerTitle}</p> : null}
+            {offerNote ? <p className={styles.offerNote}>{offerNote}</p> : null}
+          </div> : null}
         </div>
         <div className={styles.visual}>
           <HeroImage media={media} />
