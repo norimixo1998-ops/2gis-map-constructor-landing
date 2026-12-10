@@ -1,0 +1,18 @@
+.section {
+  display: flow-root;
+  margin-top: 64px;
+}
+
+.heading {
+  width: min(calc(100% - 32px), var(--content-width));
+  margin: 0 auto;
+  color: #fff;
+  font-family: var(--font-suisse), Arial, sans-serif;
+  font-size: var(--type-heading-m-size);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-m-line-height);
+}
+
+.section > :global(#key-points) {
+  margin-top: 20px;
+}

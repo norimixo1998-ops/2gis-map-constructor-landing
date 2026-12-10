@@ -14,6 +14,7 @@ import { AudienceScenarios } from "../../components/audience-scenarios/AudienceS
 import { audienceScenarios, capabilities, connectCta, deliveryScenarios, faq, hero, keyPoints, numericFacts, workTools, workflow } from "../../content/geoflow-hero-preview";
 import { typographContent } from "../../lib/typography";
 import styles from "./page.module.css";
+import keyPointsStyles from "./key-points-heading.module.css";
 
 const copy = typographContent({ hero, keyPoints, audienceScenarios, numericFacts, workflow, deliveryScenarios, capabilities, workTools, faq, connectCta });
 
@@ -24,5 +25,5 @@ export const metadata: Metadata = {
 };
 
 export default function GeoflowHeroPreviewPage() {
-  return <><CampaignHeader /><main className={styles.page}><div className={styles.heroStage}><Hero {...copy.hero} holidayDecor /></div><AudienceScenarios {...copy.audienceScenarios} /><MainValues {...copy.keyPoints} /><NumericFacts {...copy.numericFacts} /><StartWork {...copy.workflow} /><DeliveryScenarios {...copy.deliveryScenarios} /><IconFeatureNumbers {...copy.workTools} /><ImageFeatureCards {...copy.capabilities} /><IntermediateCta {...copy.connectCta} /><Faq {...copy.faq} /></main><CampaignFooter /></>;
+  return <><CampaignHeader /><main className={styles.page}><div className={styles.heroStage}><Hero {...copy.hero} holidayDecor /></div><AudienceScenarios {...copy.audienceScenarios} /><div className={keyPointsStyles.section}><h3 className={keyPointsStyles.heading}>Для новых клиентов в рамках акции</h3><MainValues {...copy.keyPoints} /></div><NumericFacts {...copy.numericFacts} /><StartWork {...copy.workflow} /><DeliveryScenarios {...copy.deliveryScenarios} /><IconFeatureNumbers {...copy.workTools} /><ImageFeatureCards {...copy.capabilities} /><IntermediateCta {...copy.connectCta} /><Faq {...copy.faq} /></main><CampaignFooter /></>;
 }
