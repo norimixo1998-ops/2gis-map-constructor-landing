@@ -73,8 +73,10 @@ try {
       result.frame.background !== "rgba(255, 255, 255, 0.12)" || result.frame.shadow !== "none" || !result.card.glow.includes("glow.png") || result.card.glowOpacity !== (width < 700 ? "0.6" : "0.85") ||
       (width < 700 ? !result.image?.src.endsWith("api-key-mobile.png") || result.image.width !== 1172 || result.image.height !== 1260 : !result.image?.src.endsWith("api-key-desktop.png") || result.image.width !== 3012 || result.image.height !== 1868) ||
       result.image.display !== "block" || result.image.fit !== "cover" || !close(result.image.renderedWidth, result.slot.width) || !close(result.image.renderedHeight, result.slot.height) || result.placeholder !== null ||
-      (width === 1440 && (!close(result.card.width, 1168) || !close(result.media.width, 1072) || !close(result.media.height, 661) || !close(result.slot.width, 1048) || !close(result.slot.height, 649))) ||
-      (width === 375 && (!close(result.card.width, 343) || !close(result.media.width, 303) || !close(result.media.height, 320)))
+      !close(result.image.renderedHeight, result.image.renderedWidth * result.image.height / result.image.width) ||
+      !close(result.frame.height, result.image.renderedHeight + frameInset) ||
+      (width === 1440 && (!close(result.card.width, 1168) || !close(result.media.width, 1072) || !close(result.slot.width, 1048))) ||
+      (width === 375 && (!close(result.card.width, 343) || !close(result.media.width, 303)))
     ) process.exitCode = 1;
     await page.close();
   }

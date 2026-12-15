@@ -8,3 +8,10 @@ landing-prototype/preview-checks/
 landing-prototype/exports/
 video-draft/
 *.log
+delivery/*.zip
+delivery/*.png
+delivery/geoflow-holiday-only/
+delivery/geoflow-holiday-page/
+landing-prototype/retail-*-preview.png
+landing-prototype/retail-cards-equal-padding.png
+landing-prototype/retail-three-column-352x240.png

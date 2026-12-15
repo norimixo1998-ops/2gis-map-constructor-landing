@@ -25,12 +25,11 @@ export function TechnicalDemonstration({
   description,
   action,
   variant,
-  glowSrc,
+  glowSrc = "/images/technical-demonstration/glow.png",
   image,
 }: TechnicalDemonstrationProps) {
-  const isFramed = variant === "framed";
   const isShowcase = image?.layout === "showcase";
-  const awaitingMobile = isFramed && Boolean(image) && !image?.mobile;
+  const isFramed = variant === "framed" || !isShowcase;
   const visual = image ? (
     <picture>
       {image.mobile && <source media="(max-width: 699px)" srcSet={encodeURI(publicAsset(image.mobile))} />}
@@ -56,10 +55,10 @@ export function TechnicalDemonstration({
           </div>}
         </div>
         <div
-          className={`${styles.media} ${isFramed ? styles.framed : ""} ${awaitingMobile ? styles.awaitingMobile : ""} ${!image && !isFramed ? styles.emptyMedia : ""} ${!isFramed && isShowcase ? styles.showcase : ""} ${!isFramed && isShowcase && image?.ambientGlow ? styles.withGlow : ""}`}
+          className={`${styles.media} ${isFramed ? styles.framed : ""} ${!image && !isFramed ? styles.emptyMedia : ""} ${!isFramed && isShowcase ? styles.showcase : ""} ${!isFramed && isShowcase && image?.ambientGlow ? styles.withGlow : ""}`}
           style={isShowcase && image?.ambientGlow ? ({ "--ambient-glow": image.ambientGlow } as CSSProperties) : undefined}
         >
-          {isFramed ? <div className={styles.frame}><div className={styles.imageSlot}>{visual}{awaitingMobile && <span className={styles.mobilePlaceholder}>Изображение для мобильной версии</span>}</div></div> : visual}
+          {isFramed ? <div className={styles.frame}><div className={styles.imageSlot}>{visual}</div></div> : visual}
         </div>
       </div>
     </section>

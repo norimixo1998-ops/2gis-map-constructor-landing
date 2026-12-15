@@ -24,11 +24,6 @@ export const schemeDemonstrationPreview: SchemeDemonstrationProps[] = [
     ...base,
     id: "scheme-three",
     items: items.slice(0, 3),
-    image: {
-      desktop: "/images/scheme-demonstration/placeholder-desktop.svg",
-      mobile: "/images/scheme-demonstration/placeholder-mobile-short.svg",
-      alt: "",
-    },
   },
   { ...base, id: "scheme-two", items: items.slice(0, 2) },
 ];

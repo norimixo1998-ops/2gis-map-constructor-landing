@@ -47,7 +47,7 @@ export function HolidayGarland() {
       >
         <span className={styles.pullCord} aria-hidden="true" />
         <span className={styles.pullOrnament} aria-hidden="true">
-          <img className={styles.pullIcon} src={publicAsset("/images/holiday-star-switch.svg")} alt="" />
+          <img className={styles.pullIcon} src={publicAsset("/icons/geoflow-holiday/holiday-star-switch.svg")} alt="" />
         </span>
       </button>
     </div>

@@ -4,7 +4,7 @@
 
 ## Данные
 
-`Reasons` принимает `title` и `items[]`; каждый элемент содержит `text`, `iconSrc` и при необходимости `href` и `target`. Число карточек следует данным ТЗ. Для `/` утверждённый набор хранится в [`content/map-constructor.ts`](../landing-prototype/content/map-constructor.ts). Данные [`content/geoflow-logistics-preview.ts`](../landing-prototype/content/geoflow-logistics-preview.ts) служат только для отдельного предпросмотра и не являются источником для нового лендинга. Иконки не встроены в компонент: текущий набор лежит в `public/images/benefits/2gis/` и отображается в размере 96 × 96 px из PNG 192 × 192 px. Ссылка на третьей карточке ведёт на страницу [о данных 2ГИС](https://dev.2gis.ru/company).
+`Reasons` принимает `title` и `items[]`; каждый элемент содержит `text`, `iconSrc` и при необходимости `href` и `target`. Число карточек следует данным ТЗ. Для `/` утверждённый набор хранится в [`content/map-constructor.ts`](../landing-prototype/content/map-constructor.ts). Данные [`content/geoflow-logistics-preview.ts`](../landing-prototype/content/geoflow-logistics-preview.ts) служат только для отдельного предпросмотра и не являются источником для нового лендинга. Иконки не встроены в компонент: текущий набор лежит в `public/icons/benefits/2gis/` и отображается в размере 96 × 96 px из PNG 192 × 192 px. Ссылка на третьей карточке ведёт на страницу [о данных 2ГИС](https://dev.2gis.ru/company).
 
 ## Композиция
 

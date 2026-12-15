@@ -9,6 +9,7 @@ export type TimedTab = {
   title: string;
   iconSrc: string;
   imageSrc: string;
+  mobileImageSrc?: string;
   imageAlt: string;
   caption: string;
   imagePosition?: string;
@@ -23,45 +24,26 @@ export type TimedTabsProps = {
 };
 
 function MediaCard({ item, desktop = false }: { item: TimedTab; desktop?: boolean }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const captionRef = useRef<HTMLParagraphElement>(null);
-
-  useEffect(() => {
-    if (!desktop || !cardRef.current || !captionRef.current) return;
-    const card = cardRef.current;
-    const caption = captionRef.current;
-    const updateHeight = () => {
-      const captionHeight = caption.getBoundingClientRect().height;
-      card.style.minHeight = captionHeight ? `${Math.ceil(captionHeight / 0.4)}px` : "";
-    };
-    const observer = new ResizeObserver(updateHeight);
-    observer.observe(caption);
-    updateHeight();
-    return () => observer.disconnect();
-  }, [desktop, item.caption]);
-
-  return <div ref={cardRef} className={styles.mediaCard}>
+  return <div className={styles.mediaCard}>
     <div className={styles.imageSlot}>
-      <img key={item.id} src={publicAsset(item.imageSrc)} alt={item.imageAlt} decoding="async" style={{ objectPosition: item.imagePosition ?? "center" }} />
+      <img key={item.id} src={publicAsset(!desktop && item.mobileImageSrc ? item.mobileImageSrc : item.imageSrc)} alt={item.imageAlt} decoding="async" style={{ objectPosition: item.imagePosition ?? "center" }} />
     </div>
-    <p key={item.id} ref={captionRef} className={styles.caption}>{item.caption}</p>
+    <p key={item.id} className={styles.caption}>{item.caption}</p>
   </div>;
 }
 
 export function TimedTabs({ id = "timed-tabs", title, description, items, durationMs = 7000 }: TimedTabsProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const elapsed = useRef(0);
   const progressRef = useRef<HTMLSpanElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const safeDuration = Math.max(durationMs, 1000);
-  const paused = hovered || focused || !visible || reducedMotion;
+  const paused = !visible || reducedMotion;
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.35 });
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.05 });
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
@@ -107,10 +89,7 @@ export function TimedTabs({ id = "timed-tabs", title, description, items, durati
     setActiveIndex(index);
   };
 
-  return <section ref={sectionRef} id={id} className={styles.section} aria-labelledby={`${id}-title`}
-    onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
-    onFocusCapture={(event) => setFocused(event.target.matches(":focus-visible"))}
-    onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
+  return <section ref={sectionRef} id={id} className={styles.section} aria-labelledby={`${id}-title`}>
     <div className={styles.heading}>
       <h2 id={`${id}-title`}>{title}</h2>
       {description && <p>{description}</p>}

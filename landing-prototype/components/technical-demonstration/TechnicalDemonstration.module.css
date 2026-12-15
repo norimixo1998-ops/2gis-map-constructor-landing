@@ -46,6 +46,7 @@
 .summaryRow:has(p) { margin-top: var(--section-heading-description-gap); }
 
 .copy p {
+  max-width: 750px;
   margin: 0;
   font-size: var(--card-description-size);
   line-height: var(--card-description-line-height);
@@ -134,7 +135,13 @@
 .imageSlot picture { height: 100%; }
 .imageSlot img { height: 100%; max-height: none; object-fit: cover; object-position: center; }
 .imageSlot .placeholder { height: 100%; min-height: 0; }
-.mobilePlaceholder { display: none; }
+
+/* The image determines the frame height; the aspect ratio above sizes an empty slot. */
+.framed:has(picture) { aspect-ratio: auto; }
+.framed:has(picture) .frame,
+.framed:has(picture) .imageSlot,
+.framed:has(picture) .imageSlot picture,
+.framed:has(picture) .imageSlot img { height: auto; }
 
 .showcase {
   aspect-ratio: 1072 / 497;
@@ -190,16 +197,6 @@
   }
   .framed .frame { padding: 5px 5px 0; border-radius: 9px 9px 0 0; }
   .framed .imageSlot { border-radius: 6px 6px 0 0; }
-  .awaitingMobile .imageSlot picture { display: none; }
-  .awaitingMobile .mobilePlaceholder {
-    display: grid;
-    width: 100%;
-    height: 100%;
-    place-items: center;
-    color: rgb(255 255 255 / 56%);
-    font-size: var(--type-text-s-size);
-    text-align: center;
-  }
   .showcase.withGlow::before {
     content: "";
     position: absolute;

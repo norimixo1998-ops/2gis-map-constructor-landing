@@ -5,7 +5,7 @@ const icons = ["route-mini-map", "map-pins", "clock", "tuning-right", "layers"] 
 const items: IconFeatureCardItem[] = icons.map((icon) => ({
   title: "Заголовок",
   description: "Описание",
-  iconSrc: `/images/icon-feature-cards/${icon}.svg`,
+  iconSrc: `/icons/feature-cards/${icon}.svg`,
 }));
 
 const longItems: IconFeatureCardItem[] = items.map((item, index) => ({

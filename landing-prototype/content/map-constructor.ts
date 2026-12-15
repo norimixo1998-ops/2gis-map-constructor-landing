@@ -44,9 +44,9 @@ export const heroVariant2: HeroVariant2Props = {
 export const mainValues: MainValuesProps = {
   title: "Покажите на карте всё, что нужно вашим клиентам и посетителям",
   items: [
-    { title: "Адреса и филиалы", description: "Отметьте офисы, магазины и пункты выдачи с названиями и пояснениями к каждой точке", iconSrc: "/images/benefits/main-values/constructor-2.png" },
-    { title: "Как пройти или проехать", description: "Нарисуйте маршрут от остановки, обозначьте вход, парковку или место встречи на карте", iconSrc: "/images/benefits/main-values/constructor-3.png" },
-    { title: "Территории и зоны", description: "Выделите зону обслуживания, территорию мероприятия или нужный участок с помощью фигур", iconSrc: "/images/benefits/main-values/constructor-1.png" },
+    { title: "Адреса и филиалы", description: "Отметьте офисы, магазины и пункты выдачи с названиями и пояснениями к каждой точке", iconSrc: "/icons/benefits/main-values/constructor-2.png" },
+    { title: "Как пройти или проехать", description: "Нарисуйте маршрут от остановки, обозначьте вход, парковку или место встречи на карте", iconSrc: "/icons/benefits/main-values/constructor-3.png" },
+    { title: "Территории и зоны", description: "Выделите зону обслуживания, территорию мероприятия или нужный участок с помощью фигур", iconSrc: "/icons/benefits/main-values/constructor-1.png" },
   ],
 };
 
@@ -54,10 +54,10 @@ export const imageFeatureCards: ImageFeatureCardsProps = {
   id: "image-feature-cards",
   title: "Все инструменты для создания карты",
   items: [
-    { title: "Метки с информацией", description: "Добавьте отметки по адресу или на карте — с подписями и описаниями", imageSrc: "/images/image-feature-cards/constructor-desktop-1.png", mobileImageSrc: "/images/image-feature-cards/constructor-mobile-1.png", imageAlt: "Карта с метками и карточкой объекта" },
-    { title: "Линии и области", description: "Рисуйте линии, круги, прямоугольники и многоугольники. Настраивайте цвет и оформление фигур", imageSrc: "/images/image-feature-cards/constructor-desktop-2.png", mobileImageSrc: "/images/image-feature-cards/constructor-mobile-2.png", imageAlt: "Линии и области на карте" },
-    { title: "Объекты под контролем", description: "Выбирайте объекты в списке или на карте, меняйте настройки и порядок наложения", imageSrc: "/images/image-feature-cards/constructor-desktop-3.png", mobileImageSrc: "/images/image-feature-cards/constructor-mobile-3.png", imageAlt: "Редактирование объектов на карте" },
-    { title: "Размер карты для сайта", description: "Настройте ширину и высоту карты и получите готовый код для вставки", imageSrc: "/images/image-feature-cards/constructor-desktop-4.png", mobileImageSrc: "/images/image-feature-cards/constructor-mobile-4.png", imageAlt: "Настройка размеров карты и код для встраивания" },
+    { title: "Метки с информацией", description: "Добавьте отметки по адресу или на карте — с подписями и описаниями", imageSrc: "/images/image-feature-cards/constructor-map/constructor-desktop-1.png", mobileImageSrc: "/images/image-feature-cards/constructor-map/constructor-mobile-1.png", imageAlt: "Карта с метками и карточкой объекта" },
+    { title: "Линии и области", description: "Рисуйте линии, круги, прямоугольники и многоугольники. Настраивайте цвет и оформление фигур", imageSrc: "/images/image-feature-cards/constructor-map/constructor-desktop-2.png", mobileImageSrc: "/images/image-feature-cards/constructor-map/constructor-mobile-2.png", imageAlt: "Линии и области на карте" },
+    { title: "Объекты под контролем", description: "Выбирайте объекты в списке или на карте, меняйте настройки и порядок наложения", imageSrc: "/images/image-feature-cards/constructor-map/constructor-desktop-3.png", mobileImageSrc: "/images/image-feature-cards/constructor-map/constructor-mobile-3.png", imageAlt: "Редактирование объектов на карте" },
+    { title: "Размер карты для сайта", description: "Настройте ширину и высоту карты и получите готовый код для вставки", imageSrc: "/images/image-feature-cards/constructor-map/constructor-desktop-4.png", mobileImageSrc: "/images/image-feature-cards/constructor-map/constructor-mobile-4.png", imageAlt: "Настройка размеров карты и код для встраивания" },
   ],
 };
 
@@ -98,10 +98,10 @@ export const startWork: StartWorkProps = {
 export const reasons: ReasonsProps = {
   title: "Четыре причины выбрать 2ГИС",
   items: [
-    { iconSrc: "/images/benefits/2gis/database.png", text: "В основе всех решений — данные, которые мы сами собираем и обновляем" },
-    { iconSrc: "/images/benefits/2gis/hand.png", text: "С 1999 года работаем с данными, которым можно верить" },
-    { iconSrc: "/images/benefits/2gis/target.png", text: "95% — точность данных 2ГИС. Объясняем, как мы этого добились", href: "https://dev.2gis.ru/company", target: "_blank" },
-    { iconSrc: "/images/benefits/2gis/handshake.png", text: "Нам доверяют тысячи клиентов в России и странах СНГ" },
+    { iconSrc: "/icons/benefits/2gis/database.png", text: "В основе всех решений — данные, которые мы сами собираем и обновляем" },
+    { iconSrc: "/icons/benefits/2gis/hand.png", text: "С 1999 года работаем с данными, которым можно верить" },
+    { iconSrc: "/icons/benefits/2gis/target.png", text: "95% — точность данных 2ГИС. Объясняем, как мы этого добились", href: "https://dev.2gis.ru/company", target: "_blank" },
+    { iconSrc: "/icons/benefits/2gis/handshake.png", text: "Нам доверяют тысячи клиентов в России и странах СНГ" },
   ],
 };
 

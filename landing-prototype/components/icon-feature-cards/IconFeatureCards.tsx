@@ -52,7 +52,7 @@ export function IconFeatureCards({ id, title, items, cta }: IconFeatureCardsProp
               <h3>{item.title}</h3>
               <p>{item.description}</p>
             </div>
-            <div className={styles.iconSlot}><img src={publicAsset(item.iconSrc)} alt="" width="48" height="48" /></div>
+            <div className={styles.iconSlot}><img src={publicAsset(item.iconSrc)} alt="" width="32" height="32" /></div>
           </li>
         ))}
         {cta ? (

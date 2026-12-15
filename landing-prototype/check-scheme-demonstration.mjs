@@ -71,19 +71,16 @@ try {
     if (result.typography.some((actual, i) => actual.slice(0, 3).join() !== expectedType[i].join() || !actual[3])) {
       throw new Error(`Scheme typography failed at ${width}px: ${JSON.stringify(result.typography)}`);
     }
-    if (width === 375 && (result.sections[1].media.size.join() !== "295,480" || [result.sections[0], result.sections[2]].some(({ media }) => media.size.join() !== "295,780"))) {
-      throw new Error("Blank mobile slots must be 295 × 780 px; the uploaded short image must size its container to 295 × 480 px");
+    if (width === 375 && result.sections.some(({ media }) => media.size.join() !== "295,780")) {
+      throw new Error("Blank mobile slots must be 295 × 780 px");
     }
-    if (width < 700 && !result.sections[1].media.imageSource?.endsWith("placeholder-mobile-short.svg")) {
-      throw new Error(`Mobile image source failed at ${width}px`);
-    }
-    if (width >= 700 && !result.sections[1].media.imageSource?.endsWith("placeholder-desktop.svg")) {
-      throw new Error(`Desktop image source failed at ${width}px`);
+    if (result.sections.some(({ media }) => media.imageSource !== null)) {
+      throw new Error(`Preview must use empty image slots at ${width}px`);
     }
     if (width === 1440 && result.sections.some(({ media }) => media.size[0] !== 1072 || media.size[1] !== 300)) {
       throw new Error("Desktop image slot must be 1072 × 300 px at 1440px viewport");
     }
-    if (result.sections.some(({ columnGap, rowGap }) => columnGap !== "32px" || rowGap !== (width < 700 ? "24px" : "36px"))) {
+    if (result.sections.some(({ columnGap, rowGap }) => columnGap !== "36px" || rowGap !== (width < 700 ? "24px" : "36px"))) {
       throw new Error(`Text grid gaps failed at ${width}px`);
     }
     if (width < 700 && result.sections.some(({ panelGap, imageGap, footerGap }, index) => panelGap !== "28px" || imageGap !== 28 || (index === 0 ? footerGap !== 36 : footerGap !== null))) {
@@ -95,10 +92,13 @@ try {
     if (width < 700 && result.sections[0].footer.paddingLeft !== "20px") {
       throw new Error(`Mobile footer padding failed at ${width}px`);
     }
-    if (width === 1440 && (result.sections[0].footer.size.join() !== "1072,72" || result.sections[0].footer.paddingLeft !== "28px" || result.sections[0].columnGap !== "32px")) {
+    if (width === 1440 && (result.sections[0].footer.size.join() !== "1072,72" || result.sections[0].footer.paddingLeft !== "28px" || result.sections[0].columnGap !== "36px")) {
       throw new Error("Desktop footer or two-column gap differs from design");
     }
-    if ((width === 768 || width === 1024) && result.sections.some(({ panelPadding, panelGap, columnGap, imageGap, footerGap }, index) => panelPadding !== "28px" || panelGap !== "24px" || columnGap !== "32px" || imageGap !== 36 || (index === 0 ? footerGap !== 24 : footerGap !== null))) {
+    if (width === 1440 && result.sections.some(({ panelGap, imageGap, footerGap }, index) => panelGap !== "48px" || imageGap !== 48 || (index === 0 ? footerGap !== 48 : footerGap !== null))) {
+      throw new Error("Desktop gaps around the scheme must be 48px");
+    }
+    if ((width === 768 || width === 1024) && result.sections.some(({ panelPadding, panelGap, columnGap, imageGap, footerGap }, index) => panelPadding !== "28px" || panelGap !== "24px" || columnGap !== "36px" || imageGap !== 36 || (index === 0 ? footerGap !== 24 : footerGap !== null))) {
       throw new Error(`Tablet spacing failed at ${width}px`);
     }
     if (width === 375 || width === 1440) {

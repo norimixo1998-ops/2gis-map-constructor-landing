@@ -34,9 +34,9 @@ export const keyPoints: MainValuesProps = {
   id: "key-points",
   orientation: "horizontal",
   items: [
-    { title: "До 3 месяцев за 0 ₽", description: "Для новых клиентов", iconSrc: "/images/benefits/main-values/clock-blue.png" },
-    { title: "До 5 курьеров", description: "Вместе с диспетчером", iconSrc: "/images/benefits/main-values/courier.png" },
-    { title: "Без ограничений", description: "На количество маршрутов", iconSrc: "/images/benefits/main-values/gear.png" },
+    { title: "До 3 месяцев за 0 ₽", description: "Для новых клиентов", iconSrc: "/icons/benefits/main-values/clock-blue.png" },
+    { title: "До 5 курьеров", description: "Вместе с диспетчером", iconSrc: "/icons/benefits/main-values/courier.png" },
+    { title: "Без ограничений", description: "На количество маршрутов", iconSrc: "/icons/benefits/main-values/gear.png" },
   ],
 };
 
@@ -52,8 +52,8 @@ export const audienceScenarios: AudienceScenariosProps = {
     "Сравнение плана и факта",
   ],
   image: {
-    desktop: "/images/audience-scenarios/geopotok-image-desktop.png?v=20261127",
-    mobile: "/images/audience-scenarios/geopotok-image-mobile.png?v=20261127",
+    desktop: "/images/audience-scenarios/geopotok/geopotok-image-desktop.png?v=20261127",
+    mobile: "/images/audience-scenarios/geopotok/geopotok-image-mobile.png?v=20261127",
     alt: "Мобильный навигатор курьера на фоне карты с маршрутами доставки",
   },
 };
@@ -88,16 +88,16 @@ export const deliveryScenarios: DeliveryScenariosProps = {
   title: "Сценарий для доставки, где важно выполнить задачу вовремя",
   description: "Сценарии для команд, которые сейчас распределяют заказы в CRM, Service desk, таблицах, мессенджерах и по телефону",
   items: [
-    { title: "Интернет-магазины с собственной доставкой", color: "#12951a", iconSrc: "/images/audience-scenarios/24/shopping-bag-fill.svg", situation: "Вечером заказы нужно распределить по районам", automation: "Постройте маршруты, чтобы утром каждый курьер получил свой план" },
-    { title: "Подарки и праздничная атрибутика", color: "#f4776e", iconSrc: "/images/audience-scenarios/24/star-fill.svg", situation: "В пиковый день адресов больше, а подарок нужен к точному времени", automation: "Задайте время доставки — маршрут учтёт временные окна" },
-    { title: "Дистрибьюторы", color: "#ffbf45", iconSrc: "/images/audience-scenarios/24/truck-3t-fill.svg", situation: "Товар нужно забрать у производителя и развезти по торговым точкам. У каждой — своё время приёмки.", automation: "Рассчитайте маршрут от производителя до торговых точек с учётом времени доставки" },
-    { title: "Документы и полиграфия", color: "#65aaff", iconSrc: "/images/audience-scenarios/24/document-text-fill.svg", situation: "Оригиналы и тиражи нужно передать в офисы до конца рабочего дня", automation: "Укажите сроки доставки для каждого получателя при построении маршрута" },
-    { title: "Строительные и хозяйственные магазины", color: "#a892ff", iconSrc: "/images/audience-scenarios/24/wrench-fill.svg", situation: "В фургон помещается не всё: важно, что и в каком порядке везти", automation: "Группируйте точки по объёму заказа и району доставки" },
-    { title: "Зоомагазины и ветаптеки", color: "#ef75b0", iconSrc: "/images/audience-scenarios/24/teddybear-head-fill.svg", situation: "Корм заказывают регулярно, по одним и тем же адресам", automation: "Добавляйте повторные доставки в маршрут в один клик" },
-    { title: "Цветы и флористика", color: "#40c4b3", iconSrc: "/images/audience-scenarios/24/flower-fill.svg", situation: "Букет нужен к часу, а получателя может не быть дома", automation: "Задайте временное окно и запас времени на вручение при построении маршрута" },
-    { title: "Фермерские продукты и подписки", color: "#a5d65b", iconSrc: "/images/audience-scenarios/24/fork-knife-fill.svg", situation: "Каждую неделю — одни и те же клиенты в разных районах", automation: "Сохраните регулярные маршруты и повторяйте их по расписанию" },
-    { title: "Аптеки и медтовары", color: "#59bed4", iconSrc: "/images/audience-scenarios/24/pills-fill.svg", situation: "Часть заказов срочные, часть — плановые на день", automation: "Поставьте срочные точки в начало маршрута" },
-    { title: "Коммунальные службы и управляющие компании", color: "#f4a261", iconSrc: "/images/audience-scenarios/24/city-fill.svg", situation: "В течение дня поступили срочные заявки. Нужно определить ответственных.", automation: "Перепланирование списка задач с учётом доступных исполнителей и отправка им уведомлений об изменениях" },
+    { title: "Интернет-магазины с собственной доставкой", color: "#12951a", iconSrc: "/icons/scenarios/24/shopping-bag-fill.svg", situation: "Вечером заказы нужно распределить по районам", automation: "Постройте маршруты, чтобы утром каждый курьер получил свой план" },
+    { title: "Подарки и праздничная атрибутика", color: "#f4776e", iconSrc: "/icons/scenarios/24/star-fill.svg", situation: "В пиковый день адресов больше, а подарок нужен к точному времени", automation: "Задайте время доставки — маршрут учтёт временные окна" },
+    { title: "Дистрибьюторы", color: "#ffbf45", iconSrc: "/icons/scenarios/24/truck-3t-fill.svg", situation: "Товар нужно забрать у производителя и развезти по торговым точкам. У каждой — своё время приёмки.", automation: "Рассчитайте маршрут от производителя до торговых точек с учётом времени доставки" },
+    { title: "Документы и полиграфия", color: "#65aaff", iconSrc: "/icons/scenarios/24/document-text-fill.svg", situation: "Оригиналы и тиражи нужно передать в офисы до конца рабочего дня", automation: "Укажите сроки доставки для каждого получателя при построении маршрута" },
+    { title: "Строительные и хозяйственные магазины", color: "#a892ff", iconSrc: "/icons/scenarios/24/wrench-fill.svg", situation: "В фургон помещается не всё: важно, что и в каком порядке везти", automation: "Группируйте точки по объёму заказа и району доставки" },
+    { title: "Зоомагазины и ветаптеки", color: "#ef75b0", iconSrc: "/icons/scenarios/24/teddybear-head-fill.svg", situation: "Корм заказывают регулярно, по одним и тем же адресам", automation: "Добавляйте повторные доставки в маршрут в один клик" },
+    { title: "Цветы и флористика", color: "#40c4b3", iconSrc: "/icons/scenarios/24/flower-fill.svg", situation: "Букет нужен к часу, а получателя может не быть дома", automation: "Задайте временное окно и запас времени на вручение при построении маршрута" },
+    { title: "Фермерские продукты и подписки", color: "#a5d65b", iconSrc: "/icons/scenarios/24/fork-knife-fill.svg", situation: "Каждую неделю — одни и те же клиенты в разных районах", automation: "Сохраните регулярные маршруты и повторяйте их по расписанию" },
+    { title: "Аптеки и медтовары", color: "#59bed4", iconSrc: "/icons/scenarios/24/pills-fill.svg", situation: "Часть заказов срочные, часть — плановые на день", automation: "Поставьте срочные точки в начало маршрута" },
+    { title: "Коммунальные службы и управляющие компании", color: "#f4a261", iconSrc: "/icons/scenarios/24/city-fill.svg", situation: "В течение дня поступили срочные заявки. Нужно определить ответственных.", automation: "Перепланирование списка задач с учётом доступных исполнителей и отправка им уведомлений об изменениях" },
   ],
 };
 
@@ -110,15 +110,15 @@ export const capabilities: ImageFeatureCardsProps = {
     {
       title: "Веб-панель администратора",
       description: "Управляйте маршрутами и загрузкой курьеров, отслеживайте точки доставки и порядок их посещения на карте. Настраивайте временные окна и контролируйте статус задач в реальном времени.",
-      imageSrc: "/images/image-feature-cards/Web-logistics-desktops.png",
-      mobileImageSrc: "/images/image-feature-cards/Web-logistics-mobile-2.png",
+      imageSrc: "/images/image-feature-cards/geopotok-actions/Web-logistics-desktops.png",
+      mobileImageSrc: "/images/image-feature-cards/geopotok-actions/Web-logistics-mobile-2.png",
       imageAlt: "Маршруты курьеров и точки доставки на карте веб-панели",
     },
     {
       title: "Приложение курьера",
       description: "Получайте готовую последовательность адресов на рабочий день и детальный список задач для каждой точки. Удобный мобильный интерфейс поможет эффективно выполнять работу без лишних действий.",
-      imageSrc: "/images/image-feature-cards/Web-logistics-desktop.png",
-      mobileImageSrc: "/images/image-feature-cards/Web-logistics-mobile.png",
+      imageSrc: "/images/image-feature-cards/geopotok-actions/Web-logistics-desktop.png",
+      mobileImageSrc: "/images/image-feature-cards/geopotok-actions/Web-logistics-mobile.png",
       imageAlt: "Маршрут курьера на карте в мобильном приложении",
     },
   ],
@@ -131,17 +131,17 @@ export const workTools: IconFeatureNumbersProps = {
     {
       title: "Веб-панель администратора",
       description: "Удобная загрузка заказов, настройка расчёта и контроль на карте",
-      iconSrc: "/images/icon-feature-cards/image-stroke.svg",
+      iconSrc: "/icons/feature-cards/image-stroke.svg",
     },
     {
       title: "Простое мобильное приложение сотрудника",
       description: "Маршрут, список точек и задачи курьера на Android 10 и iOS",
-      iconSrc: "/images/icon-feature-cards/point-top-right-to-bottom-left-fill.svg",
+      iconSrc: "/icons/feature-cards/point-top-right-to-bottom-left-fill.svg",
     },
     {
       title: "Публичный API",
       description: "Передача заказов из вашей учётной системы. Настройка обмена выполняется отдельно.",
-      iconSrc: "/images/icon-feature-cards/globe-stroke.svg",
+      iconSrc: "/icons/feature-cards/globe-stroke.svg",
       action: { label: "Публичный API", href: "https://docs.2gis.com/logistics/api/overview", target: "_blank" },
     },
   ],

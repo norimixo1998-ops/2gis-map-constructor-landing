@@ -25,9 +25,9 @@ export const offer: MainValuesProps = {
   id: "offer",
   title: "Условия акции",
   items: [
-    { title: "Для новых клиентов", description: "Одна компания может участвовать один раз.", iconSrc: "/images/benefits/main-values/hand-marker.png" },
-    { title: "Три месяца доступа", description: "Срок начинается с момента регистрации по акции.", iconSrc: "/images/benefits/main-values/clock-blue.png" },
-    { title: "До пяти курьеров", description: "Лимит действует для одной компании.", iconSrc: "/images/benefits/main-values/courier.png" },
+    { title: "Для новых клиентов", description: "Одна компания может участвовать один раз.", iconSrc: "/icons/benefits/main-values/hand-marker.png" },
+    { title: "Три месяца доступа", description: "Срок начинается с момента регистрации по акции.", iconSrc: "/icons/benefits/main-values/clock-blue.png" },
+    { title: "До пяти курьеров", description: "Лимит действует для одной компании.", iconSrc: "/icons/benefits/main-values/courier.png" },
   ],
 };
 

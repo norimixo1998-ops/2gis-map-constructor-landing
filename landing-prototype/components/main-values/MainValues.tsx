@@ -18,6 +18,12 @@ export type MainValuesProps = {
   orientation?: "vertical" | "horizontal";
 };
 
+const Arrow = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M4 12h16m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 export function MainValues({ items, title, id = "main-values", orientation = "vertical" }: MainValuesProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const carousel = useCardCarousel(styles.dragging);
@@ -41,15 +47,9 @@ export function MainValues({ items, title, id = "main-values", orientation = "ve
 
   return (
     <section className={`${styles.section} ${orientation === "horizontal" ? styles.horizontal : ""}`} id={id} aria-labelledby={title ? `${id}-title` : undefined} aria-label={title ? undefined : "Ключевые тезисы"}>
-      {title || sliding ? (
+      {title ? (
         <div className={styles.heading}>
-          {title ? <h2 id={`${id}-title`}>{title}</h2> : <span />}
-          {sliding ? (
-            <div className={styles.controls} aria-label="Управление карточками преимуществ">
-              <button type="button" onClick={() => advance(-1)} disabled={position < 2} aria-label="Предыдущие преимущества">←</button>
-              <button type="button" onClick={() => advance(1)} disabled={position >= (listRef.current ? listRef.current.scrollWidth - listRef.current.clientWidth - 2 : Infinity)} aria-label="Следующие преимущества">→</button>
-            </div>
-          ) : null}
+          <h2 id={`${id}-title`}>{title}</h2>
         </div>
       ) : null}
       <ul
@@ -78,6 +78,10 @@ export function MainValues({ items, title, id = "main-values", orientation = "ve
           </li>
         ))}
       </ul>
+      {sliding ? <div className={`${styles.controls} ${title ? styles.controlsWithTitle : ""}`} aria-label="Управление карточками преимуществ">
+        <button type="button" onClick={() => advance(-1)} disabled={position < 2} aria-label="Предыдущие преимущества"><Arrow /></button>
+        <button type="button" onClick={() => advance(1)} disabled={position >= (listRef.current ? listRef.current.scrollWidth - listRef.current.clientWidth - 2 : Infinity)} aria-label="Следующие преимущества"><Arrow /></button>
+      </div> : null}
     </section>
   );
 }

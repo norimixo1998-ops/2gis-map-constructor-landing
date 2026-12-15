@@ -33,7 +33,7 @@ type TextFieldProps = {
   idPrefix?: string;
 };
 
-const assetPath = publicAsset("/images/lead-form/");
+const assetPath = publicAsset("/icons/lead-form/");
 
 const productOptions = [
   { id: "2gis-pro", label: "2ГИС Про" },
@@ -393,7 +393,7 @@ export function LeadForm({
             </div>
             {previewMessage && <p className={styles.previewMessage} role="status">{previewMessage}</p>}
           </form>
-          <img className={styles.illustration} src={`${assetPath}illustration.png`} alt="" />
+          <img className={styles.illustration} src={publicAsset("/images/lead-form/illustration.png")} alt="" />
         </div>
       </div>
       <div className={styles.contacts}>
