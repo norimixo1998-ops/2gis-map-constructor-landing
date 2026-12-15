@@ -2,16 +2,40 @@ import type { ImageFeatureCardItem } from "../components/image-feature-cards/Ima
 
 const imageBase = "/images/image-feature-cards/retail-tech-hub";
 
+// Prefer verified product pages; services without a landing link to their own docs.
+const productPages: Record<string, NonNullable<ImageFeatureCardItem["action"]>> = {
+  "map-tiles-api": { label: "Подробнее", href: "https://dev.2gis.ru/api/map-tiles" },
+  "static-api": { label: "Raster Tiles API", href: "https://dev.2gis.ru/api/raster-tiles" },
+  "mobile-sdk": { label: "Подробнее", href: "https://dev.2gis.ru/api/mobile-sdk" },
+  "routing-api": { label: "Подробнее", href: "https://dev.2gis.ru/api/routing-api" },
+  "distance-matrix-api": { label: "Подробнее", href: "https://dev.2gis.ru/api/matrix-api" },
+  "tsp-api": { label: "Подробнее", href: "https://docs.2gis.com/api/navigation/tsp/overview" },
+  "isochrone-api": { label: "Подробнее", href: "https://dev.2gis.ru/api/isochrone-api" },
+  "map-matching-api": { label: "Подробнее", href: "https://dev.2gis.ru/api/map-matching" },
+  "radar-api": { label: "Подробнее", href: "https://docs.2gis.com/api/navigation/radar/overview" },
+  "suggest-api": { label: "Подробнее", href: "https://dev.2gis.ru/api/suggest-api" },
+  geocoder: { label: "Подробнее", href: "https://dev.2gis.ru/api/geocoder" },
+  "places-api": { label: "Подробнее", href: "https://dev.2gis.ru/api/places-api" },
+  "markers-api": { label: "Подробнее", href: "https://docs.2gis.com/api/search/markers/overview" },
+  "categories-api": { label: "Categories API", href: "https://docs.2gis.com/api/search/categories/overview" },
+};
+
+const secondaryPages: Record<string, NonNullable<ImageFeatureCardItem["action"]>> = {
+  "static-api": { label: "Static API", href: "https://dev.2gis.ru/api/static-api" },
+  "categories-api": { label: "Regions API", href: "https://docs.2gis.com/api/search/regions/overview" },
+};
+
 const service = (title: string, description: string, imageName: string, hasMobileImage = true, imageVersion?: string): ImageFeatureCardItem => ({
   title,
   description,
   imageSrc: `${imageBase}/${imageName}-desktop.webp${imageVersion ? `?v=${imageVersion}` : ""}`,
   mobileImageSrc: hasMobileImage ? `${imageBase}/${imageName}-mobile.webp${imageVersion ? `?v=${imageVersion}` : ""}` : undefined,
   imageAlt: `Пример работы ${title}`,
-  action: { label: "Подробнее", href: "#image-feature-cards-groups" },
+  action: productPages[imageName],
+  secondaryAction: secondaryPages[imageName],
 });
 
-// Existing 15-card layout and grouping with copy from the editor column.
+// Existing 14-card layout and grouping with copy from the editor column.
 export const retailApiGroups = [
   {
     title: "Карты",

@@ -9,6 +9,7 @@ export type ImageFeatureCardItem = {
   mobileImageSrc?: string;
   imageAlt?: string;
   action?: { label: string; href: string; target?: "_self" | "_blank" };
+  secondaryAction?: { label: string; href: string; target?: "_self" | "_blank" };
 };
 
 export type ImageFeatureCardsCta = {
@@ -53,7 +54,12 @@ export function ImageFeatureCards({ id, eyebrow, title, titleBreakBefore, descri
           <div className={styles.body}>
             {grouped ? <h4>{item.title}</h4> : <h3>{item.title}</h3>}
             <p>{item.description}</p>
-            {item.action ? (
+            {item.action && item.secondaryAction ? (
+              <div className={styles.cardActions}>
+                <a className={styles.action} href={item.action.href} {...actionLinkProps(item.action.href, item.action.target)}>{item.action.label}</a>
+                <a className={styles.action} href={item.secondaryAction.href} {...actionLinkProps(item.secondaryAction.href, item.secondaryAction.target)}>{item.secondaryAction.label}</a>
+              </div>
+            ) : item.action ? (
               <a className={styles.action} href={item.action.href} {...actionLinkProps(item.action.href, item.action.target)}>
                 {item.action.label}
               </a>
