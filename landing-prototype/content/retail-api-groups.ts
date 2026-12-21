@@ -5,7 +5,7 @@ const imageBase = "/images/image-feature-cards/retail-tech-hub";
 // Prefer verified product pages; services without a landing link to their own docs.
 const productPages: Record<string, NonNullable<ImageFeatureCardItem["action"]>> = {
   "map-tiles-api": { label: "Подробнее", href: "https://dev.2gis.ru/api/map-tiles" },
-  "static-api": { label: "Raster Tiles API", href: "https://dev.2gis.ru/api/raster-tiles" },
+  "static-api": { label: "Подробнее", href: "https://dev.2gis.ru/api/map" },
   "mobile-sdk": { label: "Подробнее", href: "https://dev.2gis.ru/api/mobile-sdk" },
   "routing-api": { label: "Подробнее", href: "https://dev.2gis.ru/api/routing-api" },
   "distance-matrix-api": { label: "Подробнее", href: "https://dev.2gis.ru/api/matrix-api" },
@@ -17,12 +17,7 @@ const productPages: Record<string, NonNullable<ImageFeatureCardItem["action"]>> 
   geocoder: { label: "Подробнее", href: "https://dev.2gis.ru/api/geocoder" },
   "places-api": { label: "Подробнее", href: "https://dev.2gis.ru/api/places-api" },
   "markers-api": { label: "Подробнее", href: "https://docs.2gis.com/api/search/markers/overview" },
-  "categories-api": { label: "Categories API", href: "https://docs.2gis.com/api/search/categories/overview" },
-};
-
-const secondaryPages: Record<string, NonNullable<ImageFeatureCardItem["action"]>> = {
-  "static-api": { label: "Static API", href: "https://dev.2gis.ru/api/static-api" },
-  "categories-api": { label: "Regions API", href: "https://docs.2gis.com/api/search/regions/overview" },
+  "categories-api": { label: "Подробнее", href: "https://dev.2gis.ru/api/catalog" },
 };
 
 const service = (title: string, description: string, imageName: string, hasMobileImage = true, imageVersion?: string): ImageFeatureCardItem => ({
@@ -32,7 +27,6 @@ const service = (title: string, description: string, imageName: string, hasMobil
   mobileImageSrc: hasMobileImage ? `${imageBase}/${imageName}-mobile.webp${imageVersion ? `?v=${imageVersion}` : ""}` : undefined,
   imageAlt: `Пример работы ${title}`,
   action: productPages[imageName],
-  secondaryAction: secondaryPages[imageName],
 });
 
 // Existing 14-card layout and grouping with copy from the editor column.
@@ -63,7 +57,7 @@ export const retailApiGroups = [
       service("Geocoder API", "Преобразование адресов в координаты и обратно", "geocoder"),
       service("Places API", "Поиск организаций, магазинов и объектов инфраструктуры для клиентских сервисов и аналитики", "places-api"),
       service("Markers API", "Поиск и отображение ваших объектов на карте, в том числе точек самовывоза", "markers-api"),
-      service("Categories API / Regions API", "Данные о категориях и регионах для уточнения поиска", "categories-api", true, "20261211-1105"),
+      service("Categories API / Regions API", "Данные о категориях и регионах для уточнения поиска", "categories-api", true, "20261221-0949"),
     ],
   },
 ];
