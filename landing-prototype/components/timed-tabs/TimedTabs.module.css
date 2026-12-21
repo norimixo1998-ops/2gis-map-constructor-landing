@@ -39,7 +39,7 @@
   .mobileMediaActive { grid-template-rows: 1fr; margin-top: 8px; opacity: 1; pointer-events: auto; }
   .mobileMediaInner { min-height: 0; overflow: hidden; }
   .desktopMedia { display: none; }
-  .mediaCard { min-height: 0; }
+  .mediaCard { min-height: 0; padding-bottom: 8px; }
   .imageSlot { aspect-ratio: 327 / 360; }
   .caption { padding: 16px; }
 }

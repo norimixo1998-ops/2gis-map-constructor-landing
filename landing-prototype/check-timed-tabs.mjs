@@ -79,7 +79,8 @@ try {
     if (result.sections.some((section) => section.activeRadius !== "20px" || section.inactiveRadius !== "20px" || section.activeIconRadius !== "12px" || section.inactiveIconRadius !== "12px" || section.activeIconBackground !== "rgba(255, 255, 255, 0.12)" || section.inactiveIconBackground !== "rgba(255, 255, 255, 0.12)" || section.activeGlyphOpacity !== "0.64" || section.inactiveGlyphOpacity !== "0.64")) failures++;
     if (result.sections.some((section) => section.activeBackground !== "rgba(255, 255, 255, 0.08)" || section.frameBackground !== "rgb(40, 49, 54)" || section.captionBackground !== "rgb(40, 49, 54)" || section.mobileCaptionBackground !== "rgb(40, 49, 54)" || section.imageRadius !== "12px" || section.mobileImageRadius !== "12px")) failures++;
     const expectedCaptionPadding = width <= 768 ? "16px 16px 16px 16px" : "20px 20px 20px 20px";
-    if (result.sections.some((section) => section.framePadding !== "8px 8px 0px 8px" || section.captionPadding !== expectedCaptionPadding || section.mobileCaptionPadding !== expectedCaptionPadding)) failures++;
+    const expectedFramePadding = width <= 768 ? "8px 8px 8px 8px" : "8px 8px 0px 8px";
+    if (result.sections.some((section) => section.framePadding !== expectedFramePadding || section.captionPadding !== expectedCaptionPadding || section.mobileCaptionPadding !== expectedCaptionPadding)) failures++;
     if (result.sections.some((section) => section.captionFont !== "16px/24px")) failures++;
     if (result.sections.some((section) => section.captionScrolls)) failures++;
     if (width > 768 && result.sections.some((section) => Math.abs(section.imageWidth / section.imageHeight - 551 / 352) > 0.002 || Math.abs(section.lastTabBottomGap) > 1)) failures++;
@@ -124,6 +125,13 @@ try {
       await first.screenshot({ path: "preview-checks/timed-tabs-mobile.png" });
       await first.locator("button").nth(4).click();
       await first.locator('[class*="mobileMediaActive"]').screenshot({ path: "preview-checks/timed-tabs-mobile-fifth.png" });
+      await page.goto(`${process.env.PREVIEW_BASE_URL ?? "http://127.0.0.1:3000"}/api/business/retail/`, { waitUntil: "networkidle" });
+      const retail = page.locator('#tasks');
+      await retail.locator('button').nth(3).click();
+      await page.waitForTimeout(400);
+      const bottomGap = await retail.locator('[class*="mobileMediaActive"] [class*="mediaCard"]').evaluate((card) => card.getBoundingClientRect().bottom - card.querySelector('[class*="caption"]').getBoundingClientRect().bottom);
+      if (Math.abs(bottomGap - 8) > 1) failures++;
+      await retail.locator('[class*="mobileMediaActive"]').screenshot({ path: "preview-checks/timed-tabs-retail-mobile.png" });
     }
     if (width === 768) await page.locator("main section").first().screenshot({ path: "preview-checks/timed-tabs-768-mobile.png" });
     if (width === 960) {
