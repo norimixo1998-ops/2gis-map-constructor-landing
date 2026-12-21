@@ -7,6 +7,6 @@ export default function TimedTabsPreview() {
     : item);
   return <main>
     <TimedTabs {...timedTabsPreview} />
-    <TimedTabs {...timedTabsPreview} id="timed-tabs-five" title="Те же табы с пятью пунктами" description="Высота изображения следует за высотой списка" items={fiveItems} />
+    <TimedTabs {...timedTabsPreview} id="timed-tabs-five" title="Те же табы с пятью пунктами" description="Изображение сохраняет пропорцию, а список и карточка выравниваются по нижнему краю" items={fiveItems} />
   </main>;
 }

@@ -28,7 +28,7 @@ function MediaCard({ item, desktop = false }: { item: TimedTab; desktop?: boolea
     <div className={styles.imageSlot}>
       <img key={item.id} src={publicAsset(!desktop && item.mobileImageSrc ? item.mobileImageSrc : item.imageSrc)} alt={item.imageAlt} decoding="async" style={{ objectPosition: item.imagePosition ?? "center" }} />
     </div>
-    <p key={item.id} className={styles.caption}>{item.caption}</p>
+    <p key={item.id} className={styles.caption}><span className={styles.captionText}>{item.caption}</span></p>
   </div>;
 }
 
