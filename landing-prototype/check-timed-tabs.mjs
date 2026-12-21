@@ -9,7 +9,7 @@ await mkdir("preview-checks", { recursive: true });
 let failures = 0;
 
 try {
-  for (const width of [375, 768, 769, 960, 1440]) {
+  for (const width of [375, 768, 769, 960, 1080, 1081, 1200, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     await page.goto(base, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
@@ -88,20 +88,23 @@ try {
     if (width <= 768 && result.sections.some((section) => section.activeFont !== "16px/20px" || section.headingFont !== "30px/38px" || section.desktopMediaDisplay !== "none" || section.mobileMediaDisplay !== "grid")) failures++;
     console.log(width, JSON.stringify(result));
     if (width > 768) {
-      const stable = await page.locator("main section").nth(1).evaluate((section) => {
+      const stable = await page.locator("main section").nth(1).evaluate((section, width) => {
         const tabs = section.querySelector('[aria-label="Этапы демонстрации"]');
         const card = section.querySelector('[class*="desktopMedia"] [class*="mediaCard"]');
         const caption = card.querySelector('[class*="caption"]');
         const text = caption.querySelector('span');
-        const measure = () => ({ tabs: tabs.getBoundingClientRect().height, card: card.getBoundingClientRect().height, text: text.getBoundingClientRect().height });
+        const measure = () => ({ tabsTop: tabs.getBoundingClientRect().top, tabsBottom: tabs.getBoundingClientRect().bottom, cardTop: card.getBoundingClientRect().top, cardBottom: card.getBoundingClientRect().bottom, text: text.getBoundingClientRect().height });
         text.textContent = 'Короткая подпись';
         const short = measure();
         text.textContent = 'Описание этапа с дополнительными данными по районам, объектам и результатам анализа. '.repeat(8);
         const long = measure();
-        return Math.abs(short.tabs - long.tabs) < 1 && Math.abs(short.card - long.card) < 1
-          && Math.abs(long.tabs - long.card) < 1 && long.text <= 48.5
-          && getComputedStyle(text).webkitLineClamp === '2';
-      });
+        const lines = width <= 1080 ? 3 : 2;
+        return Math.abs(short.tabsTop - long.tabsTop) < 1 && Math.abs(short.tabsBottom - long.tabsBottom) < 1
+          && Math.abs(short.cardTop - long.cardTop) < 1 && Math.abs(short.cardBottom - long.cardBottom) < 1
+          && Math.abs(long.tabsTop - long.cardTop) < 1 && Math.abs(long.tabsBottom - long.cardBottom) < 1
+          && long.text <= lines * 24 + 0.5 && caption.getBoundingClientRect().height >= lines * 24 + 40
+          && getComputedStyle(text).webkitLineClamp === String(lines);
+      }, width);
       if (!stable) failures++;
     }
     if (width === 769) await page.locator("main section").nth(1).screenshot({ path: "preview-checks/timed-tabs-769-five.png" });
@@ -133,9 +136,9 @@ try {
         const tabs = section.querySelector('[aria-label="Этапы демонстрации"]');
         const card = section.querySelector('[class*="desktopMedia"] [class*="mediaCard"]');
         const caption = card.querySelector('[class*="caption"]');
-        return { tabsBottom: tabs.getBoundingClientRect().bottom, cardBottom: card.getBoundingClientRect().bottom, captionHeight: caption.getBoundingClientRect().height, textHeight: caption.querySelector('span').getBoundingClientRect().height };
+        return { tabsTop: tabs.getBoundingClientRect().top, cardTop: card.getBoundingClientRect().top, tabsBottom: tabs.getBoundingClientRect().bottom, cardBottom: card.getBoundingClientRect().bottom, captionHeight: caption.getBoundingClientRect().height, textHeight: caption.querySelector('span').getBoundingClientRect().height };
       });
-      if (Math.abs(geometry.tabsBottom - geometry.cardBottom) > 1 || geometry.textHeight > 48.5 || geometry.captionHeight < 88) failures++;
+      if (Math.abs(geometry.tabsTop - geometry.cardTop) > 1 || Math.abs(geometry.tabsBottom - geometry.cardBottom) > 1 || geometry.textHeight > 72.5 || geometry.captionHeight < 112) failures++;
       await retail.screenshot({ path: "preview-checks/timed-tabs-retail-960.png" });
     }
     await page.close();
