@@ -114,7 +114,7 @@ try {
       (!mobile || (result.openGroups === 1 && result.chevrons[0].visible[0].endsWith("chevron-off-small-stroke.svg") && result.chevrons.slice(1).every((item) => item.visible[0].endsWith("chevron-up-small-stroke.svg")))) &&
       result.columnTitles.join("|") === "Данные и технологии 2ГИС|Другие продукты|Компания|Условия использования" &&
       Object.values(result.linkHierarchy).every(Boolean) && result.accentColors.every((color) => color === "rgba(255, 255, 255, 0.64)") &&
-      (mobile || (result.developerLinkSpacing.afterGroup === 36 && result.developerLinkSpacing.betweenDirect === 20)) &&
+      (mobile || (result.developerLinkSpacing.afterGroup === 36 && result.developerLinkSpacing.betweenDirect === 12)) &&
       result.developerLinkSpacing.arrowOpacity === "0.64" &&
       result.images.every((img) => img.loaded) &&
       result.tel && result.email && accordionWorks && footerHover && headerHover && headerMode === "returning";

@@ -132,7 +132,7 @@ function Accordion({ title, children, open = false, compact = false }: { title: 
 function ContactBar() {
   return <div className={styles.contactBar}>
     <div className={styles.contactInner}>
-      <p className={styles.copyright}>1999–2026 © 2ГИС. Все права защищены.</p>
+      <p className={styles.copyright}>1999–2027 © 2ГИС. Все права защищены.</p>
       <div className={styles.contacts}>
         <h3>Если появятся вопросы</h3>
         <div className={styles.contactLinks}>
