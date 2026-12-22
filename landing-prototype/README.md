@@ -4,7 +4,7 @@
 
 ## Текущие маршруты
 
-Страница ритейла — `/api/business/retail/`. Порядок: S01 → S02 → S07 → S08 → S06 → S17 → S11 → S04 → S18 → S16 → S10 → S19 → S12 → S13. Основной текст находится в `content/retail-editor.ts`, группы API — в `content/retail-api-groups.ts`, FAQ — в `content/retail-preserved-blocks.ts`; сборка — `app/api/business/retail/page.tsx`. Схема использует отдельный мобильный PNG; в табах шесть пар PNG для десктопа и телефона. Новый коллаж S08 — `public/images/technical-demonstration/retail/retail-platform-collage-v1.png`. Форма заявки пока работает как предпросмотр без CRM. Проверка: `node check-retail.mjs`; для опубликованной сборки можно задать `PREVIEW_BASE_URL` с префиксом проекта.
+Страница ритейла — `/api/business/retail/`. Порядок: S01 → S02 → S07 → S08 → S06 → S17 → S11 → S04 → S18 → S16 → S10 → S19 → S12 → S13. Основной текст находится в `content/retail-editor.ts`, группы API — в `content/retail-api-groups.ts`, FAQ — в `content/retail-preserved-blocks.ts`; сборка — `app/api/business/retail/page.tsx`. Схема использует отдельный мобильный PNG; в табах шесть пар PNG для десктопа и телефона. Коллаж S08 — `public/images/technical-demonstration/retail/retail-platform-collage.webp`. Форма заявки пока работает как предпросмотр без CRM. Проверка: `node check-retail.mjs`; для опубликованной сборки можно задать `PREVIEW_BASE_URL` с префиксом проекта.
 
 Все отдельно подключаемые иконки находятся в [`public/icons/`](public/icons/README.md). Используйте общий набор напрямую; `public/images/` содержит карты, схемы, коллажи и иллюстрации. Ранее используемые изображения предпросмотра табов сохранены отдельно в `public/images/timed-tabs/preview/`.
 
