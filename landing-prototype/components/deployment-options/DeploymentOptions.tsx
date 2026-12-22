@@ -1,5 +1,5 @@
 import { actionLinkProps } from "../../lib/action-link";
-import Image from "next/image";
+import { publicAsset } from "../../lib/public-asset";
 import styles from "./DeploymentOptions.module.css";
 
 export type DeploymentOption = {
@@ -51,8 +51,8 @@ export function DeploymentOptions(props: DeploymentOptionsProps) {
                 </div>
                 <p className={styles.description}>{option.description}</p>
                 <picture className={styles.illustration}>
-                  <source media="(max-width: 767px)" srcSet={option.image.mobile} />
-                  <Image src={option.image.desktop} alt={option.image.alt} fill sizes="(max-width: 767px) 287px, (max-width: 1200px) 45vw, 520px" />
+                  <source media="(max-width: 767px)" srcSet={publicAsset(option.image.mobile)} />
+                  <img src={publicAsset(option.image.desktop)} alt={option.image.alt} loading="lazy" />
                 </picture>
               </div>
               {option.action ? (
