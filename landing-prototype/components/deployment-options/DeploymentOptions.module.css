@@ -96,6 +96,37 @@
 }
 .action:hover { background: var(--button-secondary-hover); }
 .action:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.narrativeCard {
+  min-height: 543px;
+  padding: 24px;
+}
+.narrativeContent {
+  display: flex;
+  width: 100%;
+  flex: 1;
+  flex-direction: column;
+}
+.description {
+  margin: 16px 0 24px;
+  font-size: var(--card-description-size);
+  font-weight: var(--type-text-weight);
+  line-height: var(--card-description-line-height);
+}
+.illustration {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 241px;
+  overflow: hidden;
+}
+.illustration img {
+  object-fit: cover;
+  object-position: center top;
+}
+.narrativeCard .action {
+  width: min(100%, 320px);
+  margin-top: 36px;
+}
 @media (max-width: 999px) {
   .grid { gap: 16px; }
   .cardHeading { flex-wrap: wrap; }
@@ -110,4 +141,13 @@
   .cardHeading { flex-wrap: nowrap; }
   .badge { font-size: var(--type-text-m-size); line-height: var(--type-text-m-line-height); }
   .action { width: 100%; }
+  .narrative .grid { gap: 24px; }
+  .narrativeCard { min-height: 0; padding: 24px 28px; }
+  .narrativeCard .description {
+    margin: 16px 0;
+  }
+  .narrativeCard:nth-child(2) .description { margin-top: 12px; }
+  .narrativeCard .illustration { height: 186px; }
+  .narrativeCard:nth-child(2) .illustration { height: 149px; }
+  .narrativeCard .action { width: 100%; margin-top: 24px; }
 }

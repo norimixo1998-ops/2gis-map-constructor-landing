@@ -14,7 +14,6 @@ import { Cases } from "../../../../components/cases/Cases";
 import { Faq } from "../../../../components/faq/Faq";
 import { LeadForm } from "../../../../components/lead-form/LeadForm";
 import { retailApiGroups } from "../../../../content/retail-api-groups";
-import { deploymentOptionsPreview } from "../../../../content/deployment-options-preview";
 import { casePreviewItems } from "../../../../content/cases-preview";
 import { retailEditor, withoutSingleSentencePeriod } from "../../../../content/retail-editor";
 import { retailFaq } from "../../../../content/retail-preserved-blocks";
@@ -57,7 +56,25 @@ export default function RetailPage() {
       }}
       footer={{ text: "Данные о заказах, остатках, статусах и доступных исполнителях — из систем клиента" }}
     />
-    <DeploymentOptions {...deploymentOptionsPreview} id="deployment" />
+    <DeploymentOptions
+      id="deployment"
+      variant="narrative"
+      title={copy.deployment.title}
+      cloud={{
+        name: "В облаке",
+        badge: "Cloud",
+        description: copy.deployment.cloud,
+        image: { desktop: "/images/deployment-options/narrative/Cloud-image.png", mobile: "/images/deployment-options/narrative/Cloud-image-mobile.png", alt: "" },
+        action: { label: copy.deployment.action, href: "#lead-form" },
+      }}
+      onPremise={{
+        name: "Локально",
+        badge: "On-Premise",
+        description: copy.deployment.onPremise,
+        image: { desktop: "/images/deployment-options/narrative/On-premise-image.png", mobile: "/images/deployment-options/narrative/On-premise-image-mobile.png", alt: "" },
+        action: { label: copy.deployment.action, href: "#lead-form" },
+      }}
+    />
     <Reasons id="reasons" title={copy.reasons.title} items={copy.reasons.items.map((text, index) => ({ text: noDot(text), iconSrc: ["/icons/benefits/2gis/database.png", "/icons/benefits/2gis/hand.png", "/icons/benefits/2gis/target.png", "/icons/benefits/2gis/handshake.png"][index] }))} />
     <Cases id="cases" title="Как решения 2ГИС помогают ритейлу" items={retailCases} allCases={{ label: "Больше кейсов", href: "https://dev.2gis.ru/cases" }} />
     <Faq title="Вопросы и ответы" items={retailFaq} />
