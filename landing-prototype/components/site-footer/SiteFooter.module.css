@@ -29,7 +29,7 @@
 .group h3, .subscribe h3, .contacts h3 { color: rgb(255 255 255 / 64%); }
 .productColumns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
 .group + .group, .links + .group, .subscribe { margin-top: 32px; }
-.links, .directLinks, .subscribe ul { display: grid; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.links, .directLinks, .subscribe ul { display: grid; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
 .links a, .links span, .directLinks a, .directLinks span, .subscribe a, .subscribe span {
   display: inline-flex;
   align-items: center;
@@ -82,12 +82,11 @@
   .accordion summary img { display: block; width: 24px; height: 24px; flex: none; }
   .accordion .chevronUp, .accordion[open] .chevronDown { display: none; }
   .accordion[open] .chevronUp { display: block; }
-  .accordionBody { padding: 4px 0 16px 6px; }
-  .compact .accordionBody { padding-top: 0; }
-  .compact .accordionBody > .links:first-child { gap: 8px; margin-top: 16px; }
+  .accordionBody { padding: 16px 0 16px 6px; }
+  .compact .accordionBody > .links:first-child { gap: 12px; margin-top: 0; }
   .compact .accordionBody > .links + .group { margin-top: 20px; }
   .group h3 { margin: 0; font-size: var(--footer-secondary-size); font-weight: var(--type-accent-weight); line-height: var(--footer-secondary-line-height); }
-  .group .links { gap: 8px; margin-top: 8px; }
+  .group .links { gap: 12px; margin-top: 8px; }
   .group + .group { margin-top: 20px; }
   .directLinks { gap: 12px; margin-top: 16px; }
   .subscribe { margin-top: 32px; }

@@ -92,9 +92,9 @@ try {
       });
       if (width === 375) await footer.screenshot({ path: join(output, "footer-375-compact.png") });
       accordionWorks = secondOpened && firstClosed && companyNotRepeated &&
-        Math.abs(compactSpacing.companyTop - 16) < 1 && Math.abs(compactSpacing.itemGap - 8) < 1 &&
+        Math.abs(compactSpacing.companyTop - 16) < 1 && Math.abs(compactSpacing.itemGap - 12) < 1 &&
         Math.abs(compactSpacing.whatsNewGap - 20) < 1 && Math.abs(compactSpacing.legalTop - 16) < 1 &&
-        Math.abs(compactSpacing.legalItemGap - 8) < 1;
+        Math.abs(compactSpacing.legalItemGap - 12) < 1;
       if (!accordionWorks) errors.push(`compact spacing: ${JSON.stringify(compactSpacing)}`);
     }
     await page.evaluate(() => window.scrollTo(0, 0));
