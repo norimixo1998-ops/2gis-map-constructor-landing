@@ -35,11 +35,11 @@ const apiImage = (desktop: string, mobile: string) => ({
   imageAlt: "",
 });
 
-const valueIcons = ["truck", "gear", "hand_marker", "car"];
+const valueIcons = ["truck", "gear", "database_plus", "sdk"];
 const audiences = [[51, 52], [54, 55], [57, 58], [60, 61], [63, 64], [66, 67]];
 const audienceIcons = ["route-mini-map-stroke", "route-travel-time-stroke", "map-pins-stroke", "cart-stroke", "map-stroke", "gear-stroke"];
 const tabs = [[73, 74], [76, 77], [79, 80], [82, 83], [85, 86], [88, 89], [91, 92]];
-const tabIcons = ["route-mini-map-stroke", "map-pins-stroke", "ruler-fill", "clock-stroke", "percent-rectangle-stroke", "navigation-pole-stroke", "location-waves-north-fill"];
+const tabIcons = ["point-bottom-left-to-top-right-fill", "map-pins-stroke", "ruler-fill", "clock-stroke", "percent-rectangle-stroke", "navigation-pole-stroke", "location-waves-north-fill"];
 const tabImages = [
   "route truck",
   "point distributions",
