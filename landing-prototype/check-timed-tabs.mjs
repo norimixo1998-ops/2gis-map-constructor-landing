@@ -9,7 +9,7 @@ await mkdir("preview-checks", { recursive: true });
 let failures = 0;
 
 try {
-  for (const width of [375, 768, 769, 960, 1080, 1081, 1200, 1440]) {
+  for (const width of [375, 768, 769, 960, 1080, 1081, 1200, 1280, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     await page.goto(base, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
@@ -86,30 +86,33 @@ try {
     if (result.sections.some((section) => section.framePadding !== expectedFramePadding || section.captionPadding !== expectedCaptionPadding || section.mobileCaptionPadding !== expectedCaptionPadding)) failures++;
     if (result.sections.some((section) => section.captionFont !== "16px/24px")) failures++;
     if (result.sections.some((section) => section.captionScrolls || section.captionTextScrolls)) failures++;
-    if (width > 768 && result.sections.some((section) => section.imageHeight < 239 || Math.abs(section.lastTabBottomGap) > 1)) failures++;
+    if (width > 768 && result.sections.some((section) => section.imageHeight <= 0 || Math.abs(section.lastTabBottomGap) > 1)) failures++;
     if (width <= 768 && result.sections.some((section) => Math.abs(section.mobileImageWidth / section.mobileImageHeight - 327 / 360) > 0.002)) failures++;
     if (width > 768 && result.sections.some((section) => Math.abs(section.tabHeight - section.mediaHeight) > 1 || section.desktopMediaDisplay !== "block" || section.mobileMediaDisplay !== "none")) failures++;
     if (width <= 768 && result.sections.some((section) => section.activeFont !== "16px/20px" || section.headingFont !== "30px/38px" || section.desktopMediaDisplay !== "none" || section.mobileMediaDisplay !== "grid")) failures++;
     console.log(width, JSON.stringify(result));
     if (width > 768) {
-      const adaptive = await page.locator("main section").nth(1).evaluate((section) => {
-        const tabs = section.querySelector('[aria-label="Этапы демонстрации"]');
-        const card = section.querySelector('[class*="desktopMedia"] [class*="mediaCard"]');
-        const caption = card.querySelector('[class*="caption"]');
-        const image = card.querySelector('[class*="imageSlot"]');
-        const text = caption.querySelector('span');
-        const measure = () => ({ tabsTop: tabs.getBoundingClientRect().top, tabsBottom: tabs.getBoundingClientRect().bottom, cardTop: card.getBoundingClientRect().top, cardBottom: card.getBoundingClientRect().bottom, image: image.getBoundingClientRect().height, text: text.getBoundingClientRect().height, bottomGap: caption.getBoundingClientRect().bottom - text.getBoundingClientRect().bottom });
-        text.textContent = 'Короткая подпись';
-        const short = measure();
-        text.textContent = 'Описание этапа с дополнительными данными по районам, объектам и результатам анализа. '.repeat(3);
-        const long = measure();
-        return long.text > short.text && long.image <= short.image + 1 && long.image >= 239
-          && Math.abs(short.tabsTop - short.cardTop) < 1 && Math.abs(short.tabsBottom - short.cardBottom) < 1
-          && Math.abs(long.tabsTop - long.cardTop) < 1 && Math.abs(long.tabsBottom - long.cardBottom) < 1
-          && Math.abs(short.bottomGap - 20) < 5 && Math.abs(long.bottomGap - 20) < 5
-          && text.scrollHeight <= text.clientHeight + 1;
-      });
-      if (!adaptive) failures++;
+      for (const section of await page.locator("main section").all()) {
+        const adaptive = await section.evaluate((section) => {
+          const tabs = section.querySelector('[aria-label="Этапы демонстрации"]');
+          const card = section.querySelector('[class*="desktopMedia"] [class*="mediaCard"]');
+          const caption = card.querySelector('[class*="caption"]');
+          const image = card.querySelector('[class*="imageSlot"]');
+          const text = caption.querySelector('span');
+          const measure = () => ({ sectionHeight: section.getBoundingClientRect().height, tabsTop: tabs.getBoundingClientRect().top, tabsBottom: tabs.getBoundingClientRect().bottom, cardTop: card.getBoundingClientRect().top, cardBottom: card.getBoundingClientRect().bottom, image: image.getBoundingClientRect().height, text: text.getBoundingClientRect().height, bottomGap: caption.getBoundingClientRect().bottom - text.getBoundingClientRect().bottom });
+          text.textContent = 'Короткая подпись';
+          const short = measure();
+          text.innerHTML = 'Первая строка<br>Вторая строка<br>Третья строка';
+          const long = measure();
+          return Math.abs(long.text - short.text - 48) < 1 && Math.abs(short.image - long.image - 48) < 1 && long.image > 0
+            && Math.abs(short.sectionHeight - long.sectionHeight) < 1
+            && Math.abs(short.tabsTop - short.cardTop) < 1 && Math.abs(short.tabsBottom - short.cardBottom) < 1
+            && Math.abs(long.tabsTop - long.cardTop) < 1 && Math.abs(long.tabsBottom - long.cardBottom) < 1
+            && Math.abs(short.bottomGap - 20) < 5 && Math.abs(long.bottomGap - 20) < 5
+            && text.scrollHeight <= text.clientHeight + 1;
+        });
+        if (!adaptive) failures++;
+      }
     }
     if (width === 769) await page.locator("main section").nth(1).screenshot({ path: "preview-checks/timed-tabs-769-five.png" });
     if (width === 1440) {
@@ -149,8 +152,31 @@ try {
         const caption = card.querySelector('[class*="caption"]');
         return { tabsTop: tabs.getBoundingClientRect().top, cardTop: card.getBoundingClientRect().top, tabsBottom: tabs.getBoundingClientRect().bottom, cardBottom: card.getBoundingClientRect().bottom, imageHeight: card.querySelector('[class*="imageSlot"]').getBoundingClientRect().height, bottomGap: caption.getBoundingClientRect().bottom - caption.querySelector('span').getBoundingClientRect().bottom, textClipped: caption.querySelector('span').scrollHeight > caption.querySelector('span').clientHeight + 1 };
       });
-      if (Math.abs(geometry.tabsTop - geometry.cardTop) > 1 || Math.abs(geometry.tabsBottom - geometry.cardBottom) > 1 || geometry.imageHeight < 239 || Math.abs(geometry.bottomGap - 20) > 5 || geometry.textClipped) failures++;
+      if (Math.abs(geometry.tabsTop - geometry.cardTop) > 1 || Math.abs(geometry.tabsBottom - geometry.cardBottom) > 1 || geometry.imageHeight <= 0 || Math.abs(geometry.bottomGap - 20) > 5 || geometry.textClipped) failures++;
       await retail.screenshot({ path: "preview-checks/timed-tabs-retail-960.png" });
+    }
+    if (width === 1280) {
+      await page.goto(`${process.env.PREVIEW_BASE_URL ?? "http://127.0.0.1:3000"}/api/business/truck-routes/`, { waitUntil: "networkidle" });
+      await page.evaluate(() => document.fonts.ready);
+      const truck = page.locator('#tasks');
+      const geometries = [];
+      for (const button of await truck.locator('button[aria-expanded]').all()) {
+        await button.click();
+        geometries.push(await truck.evaluate((section) => {
+          const bounds = (selector) => section.querySelector(selector).getBoundingClientRect();
+          return {
+            section: section.getBoundingClientRect().height,
+            tabs: bounds('[aria-label="Этапы демонстрации"]').height,
+            card: bounds('[class*="desktopMedia"] [class*="mediaCard"]').height,
+            image: bounds('[class*="desktopMedia"] [class*="imageSlot"]').height,
+            caption: bounds('[class*="desktopMedia"] [class*="caption"]').height,
+          };
+        }));
+      }
+      const base = geometries[0];
+      if (geometries.length !== 7 || !geometries.some((item) => item.caption > base.caption)) failures++;
+      if (geometries.some((item) => Math.abs(item.section - base.section) > 1 || Math.abs(item.tabs - base.tabs) > 1 || Math.abs(item.card - base.card) > 1 || Math.abs(item.card - item.tabs) > 1 || Math.abs(item.image + item.caption - (base.image + base.caption)) > 1)) failures++;
+      console.log('truck-routes 1280', JSON.stringify(geometries));
     }
     await page.close();
   }
