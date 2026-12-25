@@ -51,7 +51,7 @@ const tabImages = [
 ] as const;
 const tabImageSrc = (index: number, mobile = false) => {
   const suffix = index === 6 ? "-1" : index === 3 && mobile ? "-v2" : "";
-  return `/images/timed-tabs/truck route/${tabImages[index]}_${mobile ? "mobile" : "desktop"}${suffix}.png`;
+  return `/images/timed-tabs/truck route/${tabImages[index]}_${mobile ? "mobile" : "desktop"}${suffix}.webp`;
 };
 const services = [
   [103, 104, "Routing API_desktop.png", "Routing API_desktop-1.png", "https://dev.2gis.ru/api/routing-api"],
