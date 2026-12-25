@@ -27,7 +27,7 @@ const noDot = withoutSingleSentencePeriod;
 const audienceIcons = ["plus-stroke", "cart-stroke", "map-pins-stroke", "route-travel-time-stroke", "gear-stroke"];
 const taskIcons = ["map-stroke", "map-pin-stroke", "clock-stroke", "route-mini-map-stroke", "location-waves-north-fill", "layers-stroke"];
 const taskImages = ["Map point", "Search_map", "Zone map", "Route_two", "Facts route", "Competitor"];
-const valueIcons = ["hand_marker", "truck", "gear", "marker"];
+const valueIcons = ["hand_marker", "truck", "isochrone", "marker"];
 const retailCases = typographContent([casePreviewItems[1], casePreviewItems[0], casePreviewItems[2]]);
 const heroTitle = "API 2ГИС для ритейла и e-commerce";
 
