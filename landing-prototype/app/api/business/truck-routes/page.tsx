@@ -49,8 +49,10 @@ const tabImages = [
   "navigator",
   "route comparison",
 ] as const;
-const tabImageSrc = (index: number, mobile = false) =>
-  `/images/timed-tabs/truck route/${tabImages[index]}_${mobile ? "mobile" : "desktop"}${index === 6 ? "-1" : ""}.png`;
+const tabImageSrc = (index: number, mobile = false) => {
+  const suffix = index === 6 ? "-1" : index === 3 && mobile ? "-v2" : "";
+  return `/images/timed-tabs/truck route/${tabImages[index]}_${mobile ? "mobile" : "desktop"}${suffix}.png`;
+};
 const services = [
   [103, 104, "Routing API_desktop.png", "Routing API_desktop-1.png", "https://dev.2gis.ru/api/routing-api"],
   [105, 106, "TSP API_desktop.png", "TSP API_mobile.png", "https://docs.2gis.com/api/navigation/tsp/overview"],
