@@ -11,7 +11,7 @@ export type TimedTab = {
   imageSrc: string;
   mobileImageSrc?: string;
   imageAlt: string;
-  caption: string;
+  caption?: string;
   imagePosition?: string;
 };
 
@@ -24,11 +24,11 @@ export type TimedTabsProps = {
 };
 
 function MediaCard({ item, desktop = false }: { item: TimedTab; desktop?: boolean }) {
-  return <div className={styles.mediaCard}>
+  return <div className={`${styles.mediaCard} ${item.caption ? "" : styles.mediaCardWithoutCaption}`}>
     <div className={styles.imageSlot}>
       <img key={item.id} src={publicAsset(!desktop && item.mobileImageSrc ? item.mobileImageSrc : item.imageSrc)} alt={item.imageAlt} decoding="async" style={{ objectPosition: item.imagePosition ?? "center" }} />
     </div>
-    <p key={item.id} className={styles.caption}><span className={styles.captionText}>{item.caption}</span></p>
+    {item.caption && <p key={item.id} className={styles.caption}><span className={styles.captionText}>{item.caption}</span></p>}
   </div>;
 }
 
@@ -81,7 +81,7 @@ export function TimedTabs({ id = "timed-tabs", title, description, items, durati
     void image.decode().catch(() => {});
   }, [activeIndex, items, visible]);
 
-  if (items.length < 5 || items.length > 6) return null;
+  if (items.length === 0) throw new Error("TimedTabs requires at least one item.");
   const selected = items[activeIndex] ?? items[0];
   const select = (index: number) => {
     elapsed.current = 0;

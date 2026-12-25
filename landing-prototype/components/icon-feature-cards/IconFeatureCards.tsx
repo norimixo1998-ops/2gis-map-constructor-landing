@@ -32,7 +32,7 @@ export function IconFeatureCards({ id, title, items, cta }: IconFeatureCardsProp
   const carousel = useCardCarousel(styles.dragging);
   const sliding = items.length + (cta ? 1 : 0) >= 3;
 
-  if (items.length === 0) return null;
+  if (items.length === 0) throw new Error("IconFeatureCards requires at least one item.");
 
   const grid = (
     <ul

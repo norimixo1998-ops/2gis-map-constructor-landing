@@ -34,7 +34,7 @@ export type ImageFeatureCardsProps = {
 export function ImageFeatureCards({ id, eyebrow, title, titleBreakBefore, description, items, groups, columns, cta }: ImageFeatureCardsProps) {
   if (items && groups) throw new Error("ImageFeatureCards accepts either items or groups, not both.");
   const cardGroups = groups ?? [{ title: "", items: items ?? [] }];
-  if (cardGroups.every((group) => group.items.length === 0)) return null;
+  if (cardGroups.every((group) => group.items.length === 0)) throw new Error("ImageFeatureCards requires at least one card.");
   const gridColumns = columns ?? (groups || items?.length === 3 ? 3 : 2);
   const breakAt = title && titleBreakBefore ? title.indexOf(titleBreakBefore) : -1;
   const renderCards = (cards: readonly ImageFeatureCardItem[], grouped: boolean, showCta: boolean) => (

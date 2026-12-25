@@ -34,9 +34,9 @@ export const keyPoints: MainValuesProps = {
   id: "key-points",
   orientation: "horizontal",
   items: [
-    { title: "До 3 месяцев за 0 ₽", description: "Для новых клиентов", iconSrc: "/icons/benefits/main-values/clock-blue.png" },
-    { title: "До 5 курьеров", description: "Вместе с диспетчером", iconSrc: "/icons/benefits/main-values/courier.png" },
-    { title: "Без ограничений", description: "На количество маршрутов", iconSrc: "/icons/benefits/main-values/gear.png" },
+    { title: "До 3 месяцев за 0 ₽", description: "Для новых клиентов", iconSrc: "/icons/benefits/blue icons 3d/96px/clock blue.png" },
+    { title: "До 5 курьеров", description: "Вместе с диспетчером", iconSrc: "/icons/benefits/blue icons 3d/96px/courier.png" },
+    { title: "Без ограничений", description: "На количество маршрутов", iconSrc: "/icons/benefits/blue icons 3d/96px/gear.png" },
   ],
 };
 

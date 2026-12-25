@@ -44,9 +44,9 @@ export const heroVariant2: HeroVariant2Props = {
 export const mainValues: MainValuesProps = {
   title: "Покажите на карте всё, что нужно вашим клиентам и посетителям",
   items: [
-    { title: "Адреса и филиалы", description: "Отметьте офисы, магазины и пункты выдачи с названиями и пояснениями к каждой точке", iconSrc: "/icons/benefits/main-values/constructor-2.png" },
-    { title: "Как пройти или проехать", description: "Нарисуйте маршрут от остановки, обозначьте вход, парковку или место встречи на карте", iconSrc: "/icons/benefits/main-values/constructor-3.png" },
-    { title: "Территории и зоны", description: "Выделите зону обслуживания, территорию мероприятия или нужный участок с помощью фигур", iconSrc: "/icons/benefits/main-values/constructor-1.png" },
+    { title: "Адреса и филиалы", description: "Отметьте офисы, магазины и пункты выдачи с названиями и пояснениями к каждой точке", iconSrc: "/icons/benefits/blue icons 3d/96px/marker.png" },
+    { title: "Как пройти или проехать", description: "Нарисуйте маршрут от остановки, обозначьте вход, парковку или место встречи на карте", iconSrc: "/icons/benefits/blue icons 3d/96px/map_marker.png" },
+    { title: "Территории и зоны", description: "Выделите зону обслуживания, территорию мероприятия или нужный участок с помощью фигур", iconSrc: "/icons/benefits/blue icons 3d/96px/eye.png" },
   ],
 };
 
@@ -98,10 +98,10 @@ export const startWork: StartWorkProps = {
 export const reasons: ReasonsProps = {
   title: "Четыре причины выбрать 2ГИС",
   items: [
-    { iconSrc: "/icons/benefits/2gis/database.png", text: "В основе всех решений — данные, которые мы сами собираем и обновляем" },
-    { iconSrc: "/icons/benefits/2gis/hand.png", text: "С 1999 года работаем с данными, которым можно верить" },
-    { iconSrc: "/icons/benefits/2gis/target.png", text: "95% — точность данных 2ГИС. Объясняем, как мы этого добились", href: "https://dev.2gis.ru/company", target: "_blank" },
-    { iconSrc: "/icons/benefits/2gis/handshake.png", text: "Нам доверяют тысячи клиентов в России и странах СНГ" },
+    { iconSrc: "/icons/benefits/green icons 3d/database.png", text: "В основе всех решений — данные, которые мы сами собираем и обновляем" },
+    { iconSrc: "/icons/benefits/green icons 3d/hand.png", text: "С 1999 года работаем с данными, которым можно верить" },
+    { iconSrc: "/icons/benefits/green icons 3d/target.png", text: "95% — точность данных 2ГИС. Объясняем, как мы этого добились", href: "https://dev.2gis.ru/company", target: "_blank" },
+    { iconSrc: "/icons/benefits/green icons 3d/handshake.png", text: "Нам доверяют тысячи клиентов в России и странах СНГ" },
   ],
 };
 

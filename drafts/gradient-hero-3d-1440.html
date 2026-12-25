@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Градиент под 3D-модель — 1440 × 900</title>
+  <style>
+    :root {
+      --base: #021B0F;
+      --green: #2D6832;
+      --emerald: #39C542;
+      --lime: #ABDF29;
+      --sage: #90A289;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; font-family: Arial, Helvetica, sans-serif; background: #eee; }
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      width: 100%; min-height: 900px; color: #F4FFFA;
+      background: var(--base); border-radius: 0 0 48px 48px;
+    }
+    /* Figma: frame 1440 × 900, fill #021B0F. Each spot is a radial gradient
+       with center opacity below, half opacity near 40%, transparent edge,
+       then Layer blur. The listed X/Y are positions before blur. */
+    .gradient { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
+    .spot { position: absolute; border-radius: 50%; pointer-events: none; }
+    /* Broad dark green depth across the upper-right area. */
+    .spot--forest {
+      left: 520px; top: -300px; width: 1100px; height: 850px;
+      background: radial-gradient(ellipse, #2D6832A6 0%, #2D68325C 42%, #2D683200 82%);
+      filter: blur(180px);
+    }
+    /* Low-opacity emerald connects the model's green face to the background. */
+    .spot--emerald {
+      left: 500px; top: 100px; width: 1050px; height: 800px;
+      background: radial-gradient(ellipse, #39C54270 0%, #39C54238 42%, #39C54200 82%);
+      filter: blur(220px);
+    }
+    /* A quiet, neutral reflection at the far left; keep the headline on dark. */
+    .spot--sage-left {
+      left: -540px; top: 200px; width: 900px; height: 800px;
+      background: radial-gradient(ellipse, #90A28947 0%, #90A28926 42%, #90A28900 82%);
+      filter: blur(230px);
+    }
+    /* Lime belongs behind the lower portion of the 3D object. */
+    .spot--lime {
+      left: 790px; top: 390px; width: 1050px; height: 800px;
+      background: radial-gradient(ellipse, #ABDF2999 0%, #ABDF2952 42%, #ABDF2900 82%);
+      filter: blur(210px);
+    }
+    /* Sage light echoes the translucent and silver panels. */
+    .spot--sage-right {
+      left: 1010px; top: 0; width: 830px; height: 690px;
+      background: radial-gradient(ellipse, #90A28970 0%, #90A28938 42%, #90A28900 82%);
+      filter: blur(190px);
+    }
+    .gradient::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 53% 73% at 18% 70%, #021B0FC4 0%, transparent 82%);
+    }
+    .content { position: relative; width: min(calc(100% - 112px), 1328px); margin: 0 auto; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px; margin-top: 30px; padding: 0 25px;
+      border-radius: 18px; background: #E6EEE323;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .brand { font-size: 30px; font-weight: 800; letter-spacing: -.06em; }
+    .links { font-size: 16px; letter-spacing: .01em; opacity: .9; }
+    h1 { margin: 205px 0 0; max-width: 600px; font-size: clamp(70px, 7.4vw, 106px); line-height: .96; letter-spacing: -.065em; font-weight: 600; }
+    p { margin: 28px 0 0; max-width: 460px; font-size: 19px; line-height: 1.42; color: #F4FFFADE; }
+    .buttons { display: flex; gap: 15px; margin-top: 66px; }
+    .buttons span { display: grid; place-items: center; min-width: 135px; height: 56px; padding: 0 22px; border-radius: 14px; background: #21B629; font-weight: 600; }
+    .buttons span + span { background: #E6EEE32E; }
+    .model-area { position: absolute; left: 51%; top: 17%; width: 42%; height: 68%; display: none; border: 1px dashed #F4FFFA99; border-radius: 28px; }
+    .model-area::after { content: "Место для 3D-модели"; position: absolute; right: 15px; bottom: 15px; padding: 8px 12px; background: #021B0FCC; border-radius: 8px; font-size: 12px; }
+    .labels { display: none; position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+    .label {
+      position: absolute; display: flex; align-items: center; gap: 9px; padding: 7px 12px 7px 7px;
+      border: 1px solid #F4FFFAAA; border-radius: 100px; background: #021B0FE8;
+      color: white; font: 600 13px/1.2 Arial, sans-serif; white-space: nowrap;
+    }
+    .label i { width: 29px; height: 29px; flex: none; border-radius: 50%; background: var(--c); border: 1px solid #FFFFFF9C; }
+    .label small { display: block; color: #F4FFFABD; font-size: 10px; font-weight: 400; }
+    .label--base { left: 35px; top: 28px; --c: #021B0F; }
+    .label--forest { left: 1020px; top: 55px; --c: #2D6832; }
+    .label--emerald { left: 655px; top: 420px; --c: #39C542; }
+    .label--sage-left { left: 24px; top: 515px; --c: #90A289; }
+    .label--lime { right: 55px; bottom: 105px; --c: #ABDF29; }
+    .label--sage-right { right: 30px; top: 260px; --c: #90A289; }
+    .toggle {
+      position: fixed; z-index: 5; right: 18px; bottom: 18px; cursor: pointer;
+      padding: 12px 16px; border: 1px solid #F4FFFAAA; border-radius: 10px;
+      background: #021B0FE8; color: white; font: 13px Arial, sans-serif;
+    }
+    .hero.inspect .content { display: none; }
+    .hero.inspect .model-area, .hero.inspect .labels { display: block; }
+    .hero.inspect .spot { filter: none; outline: 2px dashed #F4FFFA9C; }
+    .hero.inspect .gradient::after { display: none; }
+    @media (max-width: 900px) {
+      .content { width: calc(100% - 40px); }
+      .links { display: none; }
+      h1 { margin-top: 350px; font-size: clamp(62px, 12vw, 90px); }
+      .spot--lime { left: 40%; }
+      .spot--sage-right { left: 55%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero" id="hero">
+    <div class="gradient" aria-hidden="true">
+      <div class="spot spot--forest"></div>
+      <div class="spot spot--emerald"></div>
+      <div class="spot spot--sage-left"></div>
+      <div class="spot spot--lime"></div>
+      <div class="spot spot--sage-right"></div>
+    </div>
+    <div class="model-area" aria-hidden="true"></div>
+    <div class="labels" aria-hidden="true">
+      <div class="label label--base"><i></i><span>#021B0F<small>база</small></span></div>
+      <div class="label label--forest"><i></i><span>#2D6832<small>глубина сверху</small></span></div>
+      <div class="label label--emerald"><i></i><span>#39C542<small>из фасада модели</small></span></div>
+      <div class="label label--sage-left"><i></i><span>#90A289<small>слабый отражённый свет</small></span></div>
+      <div class="label label--lime"><i></i><span>#ABDF29<small>из верхней части модели</small></span></div>
+      <div class="label label--sage-right"><i></i><span>#90A289<small>стекло и серебро</small></span></div>
+    </div>
+    <div class="content">
+      <div class="nav"><span class="brand">2ГИС</span><span class="links">Пункт&nbsp;&nbsp;&nbsp;&nbsp; Пункт&nbsp;&nbsp;&nbsp;&nbsp; Пункт</span></div>
+      <h1>Типичная<br>промка</h1>
+      <p>Какой-то текст описания объёмом в две или три строки</p>
+      <div class="buttons"><span>Кнопка</span><span>Кнопка</span></div>
+    </div>
+  </main>
+  <button class="toggle" type="button" id="toggle" aria-pressed="false">Показать пятна и цвета</button>
+  <script>
+    document.getElementById('toggle').addEventListener('click', function () {
+      const active = document.getElementById('hero').classList.toggle('inspect');
+      this.setAttribute('aria-pressed', String(active));
+      this.textContent = active ? 'Показать hero' : 'Показать пятна и цвета';
+    });
+  </script>
+</body>
+</html>

@@ -35,7 +35,7 @@ export type NumericFactsProps = {
 };
 
 export function NumericFacts({ id, title, description, items, source }: NumericFactsProps) {
-  if (items.length === 0) return null;
+  if (items.length === 0) throw new Error("NumericFacts requires at least one item.");
 
   const footnotes = items.filter((item) => item.footnote);
 

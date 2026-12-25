@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: { cpus: 2 },
+  allowedDevOrigins: ["127.0.0.1"],
   ...(process.env.GITHUB_PAGES === "true"
     ? {
         output: "export",

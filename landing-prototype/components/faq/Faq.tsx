@@ -49,7 +49,7 @@ function FaqEntry({ item, initiallyOpen }: { item: FaqItem; initiallyOpen: boole
 }
 
 export function Faq({ title, items, id = "faq", defaultOpenIndex = 0 }: FaqProps) {
-  if (items.length === 0) return null;
+  if (items.length === 0) throw new Error("Faq requires at least one item.");
 
   return (
     <section className={styles.section} id={id} aria-labelledby={`${id}-title`}>

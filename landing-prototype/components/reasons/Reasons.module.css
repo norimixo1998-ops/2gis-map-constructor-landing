@@ -21,6 +21,8 @@
   padding: 0;
   list-style: none;
 }
+.twoAcross .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.twoAcross .card { min-height: 280px; }
 
 .list:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 20px; }
 .item { display: flex; min-width: 0; }
@@ -38,7 +40,10 @@
 }
 .cardTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .icon { display: block; flex: none; width: 96px; height: 96px; object-fit: contain; }
+.cardCopy { display: block; }
+.cardHeading { margin: 0 0 8px; font-size: var(--type-heading-s-size); font-weight: var(--type-heading-weight); line-height: var(--type-heading-s-line-height); letter-spacing: -0.01em; overflow-wrap: break-word; }
 .text { display: block; font-size: var(--card-description-size); font-weight: var(--type-text-weight); line-height: var(--card-description-line-height); letter-spacing: -0.01em; overflow-wrap: break-word; }
+.cardCopy .text { margin: 0; }
 .arrow { display: grid; width: 48px; height: 48px; flex: none; place-items: center; margin-top: 9px; border-radius: 12px; background: #40494e; transition: background-color 300ms ease; }
 .arrow img { display: block; width: 20px; height: 20px; transition: transform 300ms ease; }
 .cardLink { transition: transform 300ms ease, background-color 300ms ease; }
@@ -66,6 +71,7 @@
     -webkit-overflow-scrolling: touch;
     cursor: grab;
   }
+  .twoAcross .list { display: flex; }
   .dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
   .list::-webkit-scrollbar { display: none; }
   .list::after { content: ""; flex: 0 0 max(19px, calc(100% - 340px)); }

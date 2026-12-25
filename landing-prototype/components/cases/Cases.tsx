@@ -222,7 +222,7 @@ function CaseCarousel({ items, allCases, mobile }: { items: readonly CaseItem[];
 }
 
 export function Cases({ id, title, items, allCases }: CasesProps) {
-  if (items.length === 0) return null;
+  if (items.length === 0) throw new Error("Cases requires at least one item.");
   return (
     <section className={styles.section} id={id} aria-labelledby={`${id}-title`}>
       <div className={styles.layout}>

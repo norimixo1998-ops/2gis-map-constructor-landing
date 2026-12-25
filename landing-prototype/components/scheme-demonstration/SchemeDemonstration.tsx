@@ -9,6 +9,7 @@ export type SchemeDemonstrationProps = {
   items: { title: string; description: string }[];
   image?: { desktop: string; mobile: string; alt: string };
   footer?: { text: string; action?: { label: string; href: string; target?: ActionTarget } };
+  visualOnly?: boolean;
 };
 
 export function SchemeDemonstration({
@@ -18,7 +19,24 @@ export function SchemeDemonstration({
   items,
   image,
   footer,
+  visualOnly = false,
 }: SchemeDemonstrationProps) {
+  if (visualOnly && image) {
+    return <section className={`${styles.section} ${styles.visualOnly}`} id={id} aria-label="Схема работы API 2ГИС">
+      <div className={styles.panel}>
+        <div className={styles.media}>
+          <picture>
+            <source media="(max-width: 699px)" srcSet={encodeURI(publicAsset(image.mobile))} />
+            <img src={publicAsset(image.desktop)} alt={image.alt} />
+          </picture>
+        </div>
+        {footer && <div className={styles.footer}>
+          <p>{footer.text}</p>
+          {footer.action && <a href={footer.action.href} {...actionLinkProps(footer.action.href, footer.action.target)}>{footer.action.label}</a>}
+        </div>}
+      </div>
+    </section>;
+  }
   if (items.length < 2 || items.length > 4) {
     throw new Error("SchemeDemonstration requires 2–4 items.");
   }

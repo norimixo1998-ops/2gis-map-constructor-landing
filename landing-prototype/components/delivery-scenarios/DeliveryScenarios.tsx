@@ -29,7 +29,7 @@ export function DeliveryScenarios({ id = "delivery-scenarios", title, descriptio
     return () => observer.disconnect();
   }, [items]);
 
-  if (items.length === 0) return null;
+  if (items.length === 0) throw new Error("DeliveryScenarios requires at least one item.");
   const selected = Math.min(active, items.length - 1);
   return <section className={styles.section} id={id} aria-labelledby={`${id}-title`}>
     <h2 id={`${id}-title`}>{title}</h2>

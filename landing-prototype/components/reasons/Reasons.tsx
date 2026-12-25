@@ -6,6 +6,7 @@ import styles from "./Reasons.module.css";
 
 export type ReasonItem = {
   text: string;
+  description?: string;
   iconSrc: string;
   href?: string;
   target?: "_blank" | "_self";
@@ -15,15 +16,16 @@ export type ReasonsProps = {
   title: string;
   items: ReasonItem[];
   id?: string;
+  twoAcross?: boolean;
 };
 
-export function Reasons({ title, items, id = "reasons" }: ReasonsProps) {
+export function Reasons({ title, items, id = "reasons", twoAcross = false }: ReasonsProps) {
   const carousel = useCardCarousel(styles.dragging);
 
-  if (items.length === 0) return null;
+  if (items.length === 0) throw new Error("Reasons requires at least one item.");
 
   return (
-    <section className={styles.section} id={id} aria-labelledby={`${id}-title`}>
+    <section className={`${styles.section} ${twoAcross ? styles.twoAcross : ""}`} id={id} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`}>{title}</h2>
       <ul
         className={`${styles.list} ${carousel.isDragging ? styles.dragging : ""}`}
@@ -47,7 +49,10 @@ export function Reasons({ title, items, id = "reasons" }: ReasonsProps) {
                   </span>
                 ) : null}
               </span>
-              <span className={styles.text}>{item.text}</span>
+              {item.description ? <span className={styles.cardCopy}>
+                <h3 className={styles.cardHeading}>{item.text}</h3>
+                <p className={styles.text}>{item.description}</p>
+              </span> : <span className={styles.text}>{item.text}</span>}
             </>
           );
 

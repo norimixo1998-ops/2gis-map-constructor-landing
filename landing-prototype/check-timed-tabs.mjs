@@ -34,6 +34,7 @@ try {
           const inactiveIcon = inactive?.querySelector('[class*="icon"]');
           const card = section.querySelector('[class*="mediaCard"]');
           const caption = section.querySelector('[class*="desktopMedia"] [class*="caption"]');
+          const captionText = caption?.querySelector('[class*="captionText"]');
           const imageSlot = section.querySelector('[class*="desktopMedia"] [class*="imageSlot"]');
           const mobileCaption = section.querySelector('[class*="mobileMedia"] [class*="caption"]');
           const mobileImageSlot = section.querySelector('[class*="mobileMedia"] [class*="imageSlot"]');
@@ -63,6 +64,8 @@ try {
             mobileCaptionBackground: mobileCaption && getComputedStyle(mobileCaption).backgroundColor,
             mobileCaptionPadding: mobileCaption && ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft"].map((side) => getComputedStyle(mobileCaption)[side]).join(" "),
             captionScrolls: caption && caption.scrollHeight > caption.clientHeight + 1,
+            captionTextScrolls: captionText && captionText.scrollHeight > captionText.clientHeight + 1,
+            captionBottomGap: caption && captionText && caption.getBoundingClientRect().bottom - captionText.getBoundingClientRect().bottom,
             imageHeight: imageSlot?.getBoundingClientRect().height,
             imageWidth: imageSlot?.getBoundingClientRect().width,
             mobileImageWidth: mobileImageSlot?.getBoundingClientRect().width,
@@ -82,31 +85,31 @@ try {
     const expectedFramePadding = width <= 768 ? "8px 8px 8px 8px" : "8px 8px 0px 8px";
     if (result.sections.some((section) => section.framePadding !== expectedFramePadding || section.captionPadding !== expectedCaptionPadding || section.mobileCaptionPadding !== expectedCaptionPadding)) failures++;
     if (result.sections.some((section) => section.captionFont !== "16px/24px")) failures++;
-    if (result.sections.some((section) => section.captionScrolls)) failures++;
-    if (width > 768 && result.sections.some((section) => Math.abs(section.imageWidth / section.imageHeight - 551 / 352) > 0.002 || Math.abs(section.lastTabBottomGap) > 1)) failures++;
+    if (result.sections.some((section) => section.captionScrolls || section.captionTextScrolls)) failures++;
+    if (width > 768 && result.sections.some((section) => section.imageHeight < 239 || Math.abs(section.lastTabBottomGap) > 1)) failures++;
     if (width <= 768 && result.sections.some((section) => Math.abs(section.mobileImageWidth / section.mobileImageHeight - 327 / 360) > 0.002)) failures++;
     if (width > 768 && result.sections.some((section) => Math.abs(section.tabHeight - section.mediaHeight) > 1 || section.desktopMediaDisplay !== "block" || section.mobileMediaDisplay !== "none")) failures++;
     if (width <= 768 && result.sections.some((section) => section.activeFont !== "16px/20px" || section.headingFont !== "30px/38px" || section.desktopMediaDisplay !== "none" || section.mobileMediaDisplay !== "grid")) failures++;
     console.log(width, JSON.stringify(result));
     if (width > 768) {
-      const stable = await page.locator("main section").nth(1).evaluate((section, width) => {
+      const adaptive = await page.locator("main section").nth(1).evaluate((section) => {
         const tabs = section.querySelector('[aria-label="Этапы демонстрации"]');
         const card = section.querySelector('[class*="desktopMedia"] [class*="mediaCard"]');
         const caption = card.querySelector('[class*="caption"]');
+        const image = card.querySelector('[class*="imageSlot"]');
         const text = caption.querySelector('span');
-        const measure = () => ({ tabsTop: tabs.getBoundingClientRect().top, tabsBottom: tabs.getBoundingClientRect().bottom, cardTop: card.getBoundingClientRect().top, cardBottom: card.getBoundingClientRect().bottom, text: text.getBoundingClientRect().height });
+        const measure = () => ({ tabsTop: tabs.getBoundingClientRect().top, tabsBottom: tabs.getBoundingClientRect().bottom, cardTop: card.getBoundingClientRect().top, cardBottom: card.getBoundingClientRect().bottom, image: image.getBoundingClientRect().height, text: text.getBoundingClientRect().height, bottomGap: caption.getBoundingClientRect().bottom - text.getBoundingClientRect().bottom });
         text.textContent = 'Короткая подпись';
         const short = measure();
-        text.textContent = 'Описание этапа с дополнительными данными по районам, объектам и результатам анализа. '.repeat(8);
+        text.textContent = 'Описание этапа с дополнительными данными по районам, объектам и результатам анализа. '.repeat(3);
         const long = measure();
-        const lines = width <= 1080 ? 3 : 2;
-        return Math.abs(short.tabsTop - long.tabsTop) < 1 && Math.abs(short.tabsBottom - long.tabsBottom) < 1
-          && Math.abs(short.cardTop - long.cardTop) < 1 && Math.abs(short.cardBottom - long.cardBottom) < 1
+        return long.text > short.text && long.image <= short.image + 1 && long.image >= 239
+          && Math.abs(short.tabsTop - short.cardTop) < 1 && Math.abs(short.tabsBottom - short.cardBottom) < 1
           && Math.abs(long.tabsTop - long.cardTop) < 1 && Math.abs(long.tabsBottom - long.cardBottom) < 1
-          && long.text <= lines * 24 + 0.5 && caption.getBoundingClientRect().height >= lines * 24 + 40
-          && getComputedStyle(text).webkitLineClamp === String(lines);
-      }, width);
-      if (!stable) failures++;
+          && Math.abs(short.bottomGap - 20) < 5 && Math.abs(long.bottomGap - 20) < 5
+          && text.scrollHeight <= text.clientHeight + 1;
+      });
+      if (!adaptive) failures++;
     }
     if (width === 769) await page.locator("main section").nth(1).screenshot({ path: "preview-checks/timed-tabs-769-five.png" });
     if (width === 1440) {
@@ -144,9 +147,9 @@ try {
         const tabs = section.querySelector('[aria-label="Этапы демонстрации"]');
         const card = section.querySelector('[class*="desktopMedia"] [class*="mediaCard"]');
         const caption = card.querySelector('[class*="caption"]');
-        return { tabsTop: tabs.getBoundingClientRect().top, cardTop: card.getBoundingClientRect().top, tabsBottom: tabs.getBoundingClientRect().bottom, cardBottom: card.getBoundingClientRect().bottom, captionHeight: caption.getBoundingClientRect().height, textHeight: caption.querySelector('span').getBoundingClientRect().height };
+        return { tabsTop: tabs.getBoundingClientRect().top, cardTop: card.getBoundingClientRect().top, tabsBottom: tabs.getBoundingClientRect().bottom, cardBottom: card.getBoundingClientRect().bottom, imageHeight: card.querySelector('[class*="imageSlot"]').getBoundingClientRect().height, bottomGap: caption.getBoundingClientRect().bottom - caption.querySelector('span').getBoundingClientRect().bottom, textClipped: caption.querySelector('span').scrollHeight > caption.querySelector('span').clientHeight + 1 };
       });
-      if (Math.abs(geometry.tabsTop - geometry.cardTop) > 1 || Math.abs(geometry.tabsBottom - geometry.cardBottom) > 1 || geometry.textHeight > 72.5 || geometry.captionHeight < 112) failures++;
+      if (Math.abs(geometry.tabsTop - geometry.cardTop) > 1 || Math.abs(geometry.tabsBottom - geometry.cardBottom) > 1 || geometry.imageHeight < 239 || Math.abs(geometry.bottomGap - 20) > 5 || geometry.textClipped) failures++;
       await retail.screenshot({ path: "preview-checks/timed-tabs-retail-960.png" });
     }
     await page.close();

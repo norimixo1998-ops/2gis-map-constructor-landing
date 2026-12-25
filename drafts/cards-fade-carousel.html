@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карточки, растворяющиеся в фоне</title>
+  <style>
+    :root { --section-bg: #F5F5F5; --ink: #242424; --green: #12AE1E; --gap: 24px; --card-width: 340px; }
+    * { box-sizing: border-box; }
+    html { background: #444; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); }
+    button { font: inherit; }
+
+    .section {
+      width: min(100%, 1440px);
+      min-height: 872px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: var(--section-bg);
+    }
+    .section__header {
+      width: min(calc(100% - 64px), 1080px);
+      margin: 0 auto;
+      padding-top: 111px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 32px;
+    }
+    .section__copy { max-width: 660px; }
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 4.15vw, 60px);
+      line-height: .99;
+      letter-spacing: -.048em;
+      font-weight: 700;
+    }
+    .section__copy p { margin: 24px 0 0; color: #656565; font-size: 16px; line-height: 1.45; }
+    .controls { display: flex; gap: 13px; padding-bottom: 2px; }
+    .controls button {
+      display: grid; place-items: center;
+      width: 56px; height: 56px; border: 0; border-radius: 50%;
+      color: #fff; background: var(--green); cursor: pointer;
+      transition: background .18s ease, transform .18s ease, opacity .18s ease;
+    }
+    .controls button:hover { background: #0A9D17; transform: translateY(-2px); }
+    .controls button:focus-visible { outline: 3px solid #147B21; outline-offset: 4px; }
+    .controls button:disabled { opacity: .38; cursor: default; transform: none; }
+    .controls svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* The full cards stay sharp. Only cards crossing either viewport boundary
+       receive their own mask, so a newly aligned card is never faded. */
+    .carousel {
+      width: min(calc(100% - 64px), 1080px);
+      margin: 46px auto 0;
+    }
+    .carousel__scroller {
+      display: flex;
+      gap: var(--gap);
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      overscroll-behavior-inline: contain;
+      padding-bottom: 2px;
+    }
+    .carousel__scroller::-webkit-scrollbar { display: none; }
+    .card {
+      flex: 0 0 var(--card-width);
+      min-height: 424px;
+      padding: 8px 8px 21px;
+      border-radius: 32px;
+      background: #fff;
+    }
+    .card.is-fading-left {
+      -webkit-mask-image: linear-gradient(to right,
+        rgba(0, 0, 0, var(--edge-alpha)) var(--clip-left),
+        #000 calc(var(--clip-left) + var(--fade-width)));
+      mask-image: linear-gradient(to right,
+        rgba(0, 0, 0, var(--edge-alpha)) var(--clip-left),
+        #000 calc(var(--clip-left) + var(--fade-width)));
+    }
+    .card.is-fading-right {
+      -webkit-mask-image: linear-gradient(to right,
+        #000 calc(var(--visible-right) - var(--fade-width)),
+        transparent var(--visible-right));
+      mask-image: linear-gradient(to right,
+        #000 calc(var(--visible-right) - var(--fade-width)),
+        transparent var(--visible-right));
+    }
+    .card__image {
+      height: 232px;
+      display: grid; place-items: center;
+      border-radius: 25px;
+      background: #F3F3F3;
+      color: #A3A3A3;
+      font-size: 14px;
+      text-align: center;
+    }
+    .card__body { padding: 22px 20px 0; }
+    .card h2 { margin: 0; font-size: 21px; line-height: 1.1; letter-spacing: -.02em; }
+    .card p { margin: 11px 0 25px; font-size: 15px; line-height: 1.3; }
+    .card__button {
+      display: inline-grid; place-items: center;
+      min-width: 148px; height: 53px; padding: 0 18px;
+      border: 0; border-radius: 12px; background: #ECECEC;
+      color: var(--ink); font-weight: 600; font-size: 14px;
+    }
+    @media (max-width: 720px) {
+      :root { --card-width: min(78vw, 340px); --gap: 16px; }
+      .section { min-height: 740px; }
+      .section__header { width: calc(100% - 40px); padding-top: 72px; align-items: start; }
+      h1 { font-size: clamp(34px, 9vw, 50px); }
+      .section__copy p { margin-top: 18px; font-size: 14px; }
+      .controls { gap: 8px; padding-top: 5px; }
+      .controls button { width: 39px; height: 39px; }
+      .controls svg { width: 16px; height: 16px; }
+      .carousel { width: calc(100% - 40px); margin-top: 38px; }
+      .card { min-height: 370px; }
+      .card__image { height: 190px; }
+      .card__body { padding-top: 19px; }
+      .card h2 { font-size: 18px; }
+      .card p { font-size: 13px; margin-bottom: 17px; }
+      .card__button { height: 46px; min-width: 130px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="section" aria-labelledby="section-title">
+    <div class="section__header">
+      <div class="section__copy">
+        <h1 id="section-title">Что за предложение<br>и что в него входит</h1>
+        <p>Одно предложение о продукте или акции: что это и для какой задачи</p>
+      </div>
+      <div class="controls" aria-label="Управление карточками">
+        <button type="button" id="prev" aria-label="Предыдущие карточки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
+        <button type="button" id="next" aria-label="Следующие карточки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="carousel" id="carousel">
+      <div class="carousel__scroller" id="scroller" tabindex="0" aria-label="Карточки предложения">
+        <article class="card"><div class="card__image">красивая визуальная зацепка</div><div class="card__body"><h2>Текст блока</h2><p>Описание в две или три строки</p><span class="card__button">Текст кнопки</span></div></article>
+        <article class="card"><div class="card__image">красивая визуальная зацепка</div><div class="card__body"><h2>Текст блока</h2><p>Описание в две или три строки</p><span class="card__button">Текст кнопки</span></div></article>
+        <article class="card"><div class="card__image">красивая визуальная зацепка</div><div class="card__body"><h2>Текст блока</h2><p>Описание в две или три строки</p><span class="card__button">Текст кнопки</span></div></article>
+        <article class="card"><div class="card__image">красивая визуальная зацепка</div><div class="card__body"><h2>Текст блока</h2><p>Описание в две или три строки</p><span class="card__button">Текст кнопки</span></div></article>
+        <article class="card"><div class="card__image">красивая визуальная зацепка</div><div class="card__body"><h2>Текст блока</h2><p>Описание в две или три строки</p><span class="card__button">Текст кнопки</span></div></article>
+        <article class="card"><div class="card__image">красивая визуальная зацепка</div><div class="card__body"><h2>Текст блока</h2><p>Описание в две или три строки</p><span class="card__button">Текст кнопки</span></div></article>
+      </div>
+    </div>
+  </section>
+  <script>
+    const scroller = document.getElementById('scroller');
+    const cards = [...scroller.querySelectorAll('.card')];
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const positions = () => {
+      const width = cards[0].getBoundingClientRect().width;
+      const gap = parseFloat(getComputedStyle(scroller).gap);
+      const distance = width + gap;
+      const max = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+      const halfStep = (4 * width + 3 * gap - scroller.clientWidth) / 2;
+      const result = [0];
+      if (halfStep > 0 && halfStep < distance && scroller.clientWidth >= 700) {
+        for (let x = halfStep; x < max - 2; x += distance) result.push(x);
+      } else {
+        for (let x = distance; x < max - 2; x += distance) result.push(x);
+      }
+      if (max > 2) result.push(max);
+      return result;
+    };
+    const updateButtons = () => {
+      const atStart = scroller.scrollLeft <= 2;
+      const atEnd = scroller.scrollLeft >= scroller.scrollWidth - scroller.clientWidth - 2;
+      prev.disabled = atStart;
+      next.disabled = atEnd;
+      const viewportLeft = scroller.getBoundingClientRect().left;
+      const viewportWidth = scroller.clientWidth;
+      for (const card of cards) {
+        const left = card.getBoundingClientRect().left - viewportLeft;
+        const right = left + card.offsetWidth;
+        const leftPartial = !atStart && left < -0.5 && right > 0;
+        const rightPartial = !atStart && !atEnd && left < viewportWidth && right > viewportWidth + 0.5;
+        card.classList.toggle('is-fading-left', leftPartial);
+        card.classList.toggle('is-fading-right', rightPartial);
+        if (leftPartial) {
+          const clip = -left;
+          card.style.setProperty('--clip-left', `${clip}px`);
+          card.style.setProperty('--fade-width', `${Math.min(80, right)}px`);
+          card.style.setProperty('--edge-alpha', String(Math.max(0, 1 - clip / 80)));
+        } else if (rightPartial) {
+          const visible = viewportWidth - left;
+          card.style.setProperty('--visible-right', `${visible}px`);
+          card.style.setProperty('--fade-width', `${Math.min(80, visible)}px`);
+        }
+      }
+    };
+    prev.addEventListener('click', () => {
+      const target = positions().filter(x => x < scroller.scrollLeft - 2).at(-1) ?? 0;
+      scroller.scrollTo({ left: target, behavior: 'smooth' });
+    });
+    next.addEventListener('click', () => {
+      const target = positions().find(x => x > scroller.scrollLeft + 2);
+      if (target !== undefined) scroller.scrollTo({ left: target, behavior: 'smooth' });
+    });
+    scroller.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons);
+    requestAnimationFrame(() => {
+      scroller.style.scrollBehavior = 'auto';
+      scroller.scrollLeft = 0;
+      scroller.style.scrollBehavior = '';
+      updateButtons();
+    });
+  </script>
+</body>
+</html>

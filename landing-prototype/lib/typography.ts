@@ -39,6 +39,12 @@ function isCopy(value: string, key: string): boolean {
     && !/^(?:https?:|mailto:|tel:|\/|\.\/|\.\.\/|#)/i.test(value);
 }
 
+export function withoutSingleSentencePeriod(value: string): string {
+  return value.endsWith(".") && !/[.!?]\s+\S/u.test(value.slice(0, -1))
+    ? value.slice(0, -1)
+    : value;
+}
+
 export function typographContent<T>(content: T): T {
   function transform(value: unknown, key = ""): unknown {
     if (Array.isArray(value)) return value.map((item) => transform(item));
@@ -50,7 +56,7 @@ export function typographContent<T>(content: T): T {
     }
 
     return typeof value === "string" && isCopy(value, key)
-      ? typograf.execute(value).replace(/(^|[\s\u00a0])(где) (?=\S)/giu, "$1$2\u00a0")
+      ? withoutSingleSentencePeriod(typograf.execute(value).replace(/(^|[\s\u00a0])(где) (?=\S)/giu, "$1$2\u00a0"))
       : value;
   }
 

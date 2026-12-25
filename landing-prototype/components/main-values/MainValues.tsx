@@ -16,6 +16,9 @@ export type MainValuesProps = {
   title?: string;
   id?: string;
   orientation?: "vertical" | "horizontal";
+  density?: "default" | "compact";
+  showIcons?: boolean;
+  appearance?: "card" | "plain";
 };
 
 const Arrow = () => (
@@ -24,13 +27,13 @@ const Arrow = () => (
   </svg>
 );
 
-export function MainValues({ items, title, id = "main-values", orientation = "vertical" }: MainValuesProps) {
+export function MainValues({ items, title, id = "main-values", orientation = "vertical", density = "default", showIcons = true, appearance = "card" }: MainValuesProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const carousel = useCardCarousel(styles.dragging);
   const [position, setPosition] = useState(0);
   const sliding = items.length > 3;
 
-  if (items.length === 0) return null;
+  if (items.length === 0) throw new Error("MainValues requires at least one item.");
 
   function updatePosition() {
     const list = listRef.current;
@@ -46,7 +49,7 @@ export function MainValues({ items, title, id = "main-values", orientation = "ve
   }
 
   return (
-    <section className={`${styles.section} ${orientation === "horizontal" ? styles.horizontal : ""}`} id={id} aria-labelledby={title ? `${id}-title` : undefined} aria-label={title ? undefined : "Ключевые тезисы"}>
+    <section className={`${styles.section} ${orientation === "horizontal" ? styles.horizontal : ""} ${density === "compact" ? styles.compact : ""} ${showIcons ? "" : styles.textOnly} ${appearance === "plain" ? styles.plain : ""}`} id={id} aria-labelledby={title ? `${id}-title` : undefined} aria-label={title ? undefined : "Ключевые тезисы"}>
       {title ? (
         <div className={styles.heading}>
           <h2 id={`${id}-title`}>{title}</h2>
@@ -69,7 +72,9 @@ export function MainValues({ items, title, id = "main-values", orientation = "ve
         {items.map((item, index) => (
           <li className={styles.item} key={`${item.title}-${index}`}>
             <div className={styles.card}>
-              {item.iconSrc ? <img className={styles.icon} src={publicAsset(item.iconSrc)} width="96" height="96" alt="" /> : <span className={styles.iconPlaceholder} aria-hidden="true" />}
+              {showIcons && appearance !== "plain" && (item.iconSrc
+                ? <img className={styles.icon} src={publicAsset(item.iconSrc)} width="96" height="96" alt="" />
+                : <span className={styles.iconPlaceholder} aria-hidden="true" />)}
               <div className={styles.copy}>
                 <h3>{item.title}</h3>
                 {item.description ? <p>{item.description}</p> : null}

@@ -31,12 +31,12 @@ export const leadForm: LeadFormProps = {
   productLabel: "2ГИС ГеоПоток: Логистика",
 };
 
-// Макетные тексты; иконки блока берутся из public/icons/benefits/main-values/.
+// Макетные тексты; иконки блока берутся из public/icons/benefits/blue icons 3d/96px/.
 export const mainValues: MainValuesProps = {
   items: [
-    { title: "Заголовок", description: "Описание пункта в блоке", iconSrc: "/icons/benefits/main-values/car.png" },
-    { title: "Заголовок", description: "Описание пункта в блоке", iconSrc: "/icons/benefits/main-values/truck.png" },
-    { title: "Заголовок", description: "Описание пункта в блоке", iconSrc: "/icons/benefits/main-values/gear.png" },
+    { title: "Заголовок", description: "Описание пункта в блоке", iconSrc: "/icons/benefits/blue icons 3d/96px/car.png" },
+    { title: "Заголовок", description: "Описание пункта в блоке", iconSrc: "/icons/benefits/blue icons 3d/96px/truck.png" },
+    { title: "Заголовок", description: "Описание пункта в блоке", iconSrc: "/icons/benefits/blue icons 3d/96px/gear.png" },
   ],
 };
 
@@ -75,10 +75,10 @@ export const faq: FaqProps = {
 export const reasons: ReasonsProps = {
   title: "Четыре причины выбрать 2ГИС",
   items: [
-    { iconSrc: "/icons/benefits/2gis/database.png", text: "В основе всех решений — данные, которые мы сами собираем и обновляем" },
-    { iconSrc: "/icons/benefits/2gis/hand.png", text: "С 1999 года работаем с данными, которым можно верить" },
-    { iconSrc: "/icons/benefits/2gis/target.png", text: "95% — точность данных 2ГИС. Объясняем, как мы этого добились", href: "https://dev.2gis.ru/company", target: "_blank" },
-    { iconSrc: "/icons/benefits/2gis/handshake.png", text: "Нам доверяют тысячи клиентов в России и странах СНГ" },
+    { iconSrc: "/icons/benefits/green icons 3d/database.png", text: "В основе всех решений — данные, которые мы сами собираем и обновляем" },
+    { iconSrc: "/icons/benefits/green icons 3d/hand.png", text: "С 1999 года работаем с данными, которым можно верить" },
+    { iconSrc: "/icons/benefits/green icons 3d/target.png", text: "95% — точность данных 2ГИС. Объясняем, как мы этого добились", href: "https://dev.2gis.ru/company", target: "_blank" },
+    { iconSrc: "/icons/benefits/green icons 3d/handshake.png", text: "Нам доверяют тысячи клиентов в России и странах СНГ" },
   ],
 };
 

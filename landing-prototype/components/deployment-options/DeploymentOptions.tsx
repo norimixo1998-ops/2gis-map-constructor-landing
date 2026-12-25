@@ -36,7 +36,7 @@ export function DeploymentOptions(props: DeploymentOptionsProps) {
   const { id = "deployment-options", title, cloud, onPremise } = props;
   if (props.variant === "narrative") {
     const narrativeOptions = [props.cloud, props.onPremise].filter((option): option is DeploymentNarrativeOption => Boolean(option));
-    if (narrativeOptions.length === 0) return null;
+    if (narrativeOptions.length === 0) throw new Error("DeploymentOptions requires a cloud or on-premise option.");
 
     return (
       <section className={`${styles.section} ${styles.narrative}`} id={id} aria-labelledby={`${id}-title`}>
@@ -68,7 +68,7 @@ export function DeploymentOptions(props: DeploymentOptionsProps) {
   }
 
   const options = [cloud, onPremise].filter((option): option is DeploymentOption => Boolean(option));
-  if (options.length === 0) return null;
+  if (options.length === 0) throw new Error("DeploymentOptions requires a cloud or on-premise option.");
 
   return (
     <section className={styles.section} id={id} aria-labelledby={`${id}-title`}>

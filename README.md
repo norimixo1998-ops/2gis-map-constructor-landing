@@ -47,6 +47,7 @@ O01 открывается поверх страницы и не занимае�
 | Экран | Локальный маршрут | Опубликованная страница | Фактический порядок секций |
 | --- | --- | --- | --- |
 | Конструктор карт | [`/`](landing-prototype/app/page.tsx) | [Открыть](https://norimixo1998-ops.github.io/2gis-map-constructor-landing/) | S01 → S02 → S04 → S11 → S08 → S09 → S10 → S12 → S13 |
+| API для грузового транспорта | [`/api/business/truck-routes/`](landing-prototype/app/api/business/truck-routes/page.tsx) | [Открыть](https://norimixo1998-ops.github.io/2gis-map-constructor-landing/api/business/truck-routes/) | Порядок секций задан в маршруте; контент — в `content/truck-routes-copy.json` |
 | Ранний черновик акции ГеоПотока | [`/geoflow-holiday`](landing-prototype/app/geoflow-holiday/page.tsx) | [Открыть](https://norimixo1998-ops.github.io/2gis-map-constructor-landing/geoflow-holiday/) | S01 → S07 → S02 → S08 → S09 → S11 → S12 |
 | Новая сборка акции ГеоПотока | [`/geoflow-hero-preview`](landing-prototype/app/geoflow-hero-preview/page.tsx) | [Открыть](https://norimixo1998-ops.github.io/2gis-map-constructor-landing/geoflow-hero-preview/) | S01 → S07 → S03 → S15 → S09 → S14 → S05 → S04 → S11 → S12 |
 

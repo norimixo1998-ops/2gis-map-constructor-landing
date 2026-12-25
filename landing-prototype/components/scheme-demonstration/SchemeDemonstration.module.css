@@ -28,6 +28,9 @@
   background: #20282c;
 }
 
+.visualOnly .panel { margin-top: 0; }
+.visualOnly .media { margin-top: 0; }
+
 .items {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

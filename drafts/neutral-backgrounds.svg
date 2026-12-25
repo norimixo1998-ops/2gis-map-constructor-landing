@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" role="img" aria-labelledby="title desc">
+  <title id="title">Шесть нейтральных фонов для секции после зелёного hero</title>
+  <desc id="desc">Сравнение цветов F5F5F5, F2F4F1, F6F5F1, F0F2F0, EDEFEA и F4F3EF на примере заголовка и белой карточки.</desc>
+  <rect width="1440" height="860" fill="#DFE3DF"/>
+  <text x="48" y="55" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#19221C">Нейтральные фоны для следующей секции</text>
+  <text x="48" y="83" font-family="Inter, Arial, sans-serif" font-size="15" fill="#526057">Каждая плашка показывает фон, тёмный текст и белую карточку.</text>
+
+  <g transform="translate(48 116)">
+    <rect width="432" height="328" rx="18" fill="#F5F5F5"/>
+    <text x="28" y="51" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#252525">Чистый нейтральный</text>
+    <text x="28" y="80" font-family="Inter, Arial, sans-serif" font-size="15" fill="#666666">Текущий вариант · #F5F5F5</text>
+    <rect x="28" y="111" width="376" height="185" rx="16" fill="#FFFFFF"/>
+    <rect x="44" y="127" width="344" height="89" rx="10" fill="#EEF0ED"/>
+    <text x="44" y="249" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#252525">Белая карточка</text>
+    <text x="44" y="274" font-family="Inter, Arial, sans-serif" font-size="14" fill="#6A6A6A">Мягкий, привычный контраст</text>
+  </g>
+
+  <g transform="translate(504 116)">
+    <rect width="432" height="328" rx="18" fill="#F2F4F1"/>
+    <text x="28" y="51" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#252D26">Прохладный зелёный</text>
+    <text x="28" y="80" font-family="Inter, Arial, sans-serif" font-size="15" fill="#69736B">Рекомендую · #F2F4F1</text>
+    <rect x="28" y="111" width="376" height="185" rx="16" fill="#FFFFFF"/>
+    <rect x="44" y="127" width="344" height="89" rx="10" fill="#E6EBE5"/>
+    <text x="44" y="249" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#252D26">Белая карточка</text>
+    <text x="44" y="274" font-family="Inter, Arial, sans-serif" font-size="14" fill="#69736B">Связь с зелёным hero</text>
+  </g>
+
+  <g transform="translate(960 116)">
+    <rect width="432" height="328" rx="18" fill="#F6F5F1"/>
+    <text x="28" y="51" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#302D27">Тёплый фарфор</text>
+    <text x="28" y="80" font-family="Inter, Arial, sans-serif" font-size="15" fill="#756F65">Более редакционный · #F6F5F1</text>
+    <rect x="28" y="111" width="376" height="185" rx="16" fill="#FFFFFF"/>
+    <rect x="44" y="127" width="344" height="89" rx="10" fill="#ECEAE4"/>
+    <text x="44" y="249" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#302D27">Белая карточка</text>
+    <text x="44" y="274" font-family="Inter, Arial, sans-serif" font-size="14" fill="#756F65">Теплее и мягче</text>
+  </g>
+
+  <g transform="translate(48 468)">
+    <rect width="432" height="328" rx="18" fill="#F0F2F0"/>
+    <text x="28" y="51" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#27302A">Светлый туман</text>
+    <text x="28" y="80" font-family="Inter, Arial, sans-serif" font-size="15" fill="#66716A">Чуть больше глубины · #F0F2F0</text>
+    <rect x="28" y="111" width="376" height="185" rx="16" fill="#FFFFFF"/>
+    <rect x="44" y="127" width="344" height="89" rx="10" fill="#E4E9E5"/>
+    <text x="44" y="249" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#27302A">Белая карточка</text>
+    <text x="44" y="274" font-family="Inter, Arial, sans-serif" font-size="14" fill="#66716A">Карточки заметнее</text>
+  </g>
+
+  <g transform="translate(504 468)">
+    <rect width="432" height="328" rx="18" fill="#EDEFEA"/>
+    <text x="28" y="51" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#283128">Светлый шалфей</text>
+    <text x="28" y="80" font-family="Inter, Arial, sans-serif" font-size="15" fill="#657064">Выраженный оттенок · #EDEFEA</text>
+    <rect x="28" y="111" width="376" height="185" rx="16" fill="#FFFFFF"/>
+    <rect x="44" y="127" width="344" height="89" rx="10" fill="#E0E6DE"/>
+    <text x="44" y="249" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#283128">Белая карточка</text>
+    <text x="44" y="274" font-family="Inter, Arial, sans-serif" font-size="14" fill="#657064">Спокойный зелёный подтон</text>
+  </g>
+
+  <g transform="translate(960 468)">
+    <rect width="432" height="328" rx="18" fill="#F4F3EF"/>
+    <text x="28" y="51" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#302F2A">Светлый камень</text>
+    <text x="28" y="80" font-family="Inter, Arial, sans-serif" font-size="15" fill="#737069">Нейтрально-тёплый · #F4F3EF</text>
+    <rect x="28" y="111" width="376" height="185" rx="16" fill="#FFFFFF"/>
+    <rect x="44" y="127" width="344" height="89" rx="10" fill="#EAE9E4"/>
+    <text x="44" y="249" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#302F2A">Белая карточка</text>
+    <text x="44" y="274" font-family="Inter, Arial, sans-serif" font-size="14" fill="#737069">Чуть больше характера</text>
+  </g>
+</svg>

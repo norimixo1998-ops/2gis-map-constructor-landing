@@ -78,7 +78,3 @@ export const retailEditor = {
     ],
   },
 };
-
-export function withoutSingleSentencePeriod(value: string): string {
-  return value.endsWith(".") && !value.slice(0, -1).includes(". ") ? value.slice(0, -1) : value;
-}

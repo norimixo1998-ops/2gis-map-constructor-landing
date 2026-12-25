@@ -28,6 +28,20 @@
 
 .list:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 20px; }
 .item { display: flex; min-width: 0; }
+@media (min-width: 900px) {
+  .desktopSlider .list { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-inline: contain; cursor: grab; }
+  .desktopSlider .list::-webkit-scrollbar { display: none; }
+  .desktopSlider .item { flex: 0 0 calc((100% - 64px) / 3); scroll-snap-align: start; }
+  .desktopSlider .dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+}
+.controls { display: flex; justify-content: center; gap: 12px; margin-top: 36px; }
+.controls button { display: grid; width: 56px; height: 56px; place-items: center; border: 0; border-radius: 50%; background: #12951a; color: #fff; cursor: pointer; }
+.controls button:hover { background: var(--button-primary-hover); }
+.controls button:disabled { cursor: default; }
+.controls button:disabled svg { opacity: .64; }
+.controls button:first-child svg { transform: rotate(180deg); }
+.controls button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (min-width: 1200px) { .wideItem { grid-column: span 2; } }
 .card {
   position: relative;
   display: flex;
@@ -90,6 +104,7 @@
   .card { min-height: 236px; padding: 24px 20px; }
   .heading { font-size: var(--type-heading-s-size); line-height: var(--type-heading-s-line-height); }
   .sectionAction { width: 100%; margin-top: 24px; }
+  .controls { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) { .action { transition: none; } }
