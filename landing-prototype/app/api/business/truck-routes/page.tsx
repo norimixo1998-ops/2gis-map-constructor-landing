@@ -50,6 +50,7 @@ const tabImages = [
   "route comparison",
 ] as const;
 const tabImageSrc = (index: number, mobile = false) => {
+  if (index === 0 && !mobile) return "/images/timed-tabs/truck route/route truck_mobile.webp";
   const suffix = index === 6 ? "-1" : index === 3 && mobile ? "-v2" : "";
   return `/images/timed-tabs/truck route/${tabImages[index]}_${mobile ? "mobile" : "desktop"}${suffix}.webp`;
 };
