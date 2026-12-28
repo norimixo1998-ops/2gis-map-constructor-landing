@@ -19,6 +19,7 @@ import { retailEditor } from "../../../../content/retail-editor";
 import { retailFaq } from "../../../../content/retail-preserved-blocks";
 import { typographContent, withoutSingleSentencePeriod } from "../../../../lib/typography";
 import styles from "./page.module.css";
+import { ResetInitialScroll } from "./ResetInitialScroll";
 
 const copy = typographContent(retailEditor);
 const apiGroups = typographContent(retailApiGroups);
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
 
 export default function RetailPage() {
   return <main className={styles.page}>
+    <ResetInitialScroll />
     <Hero title={heroTitle} description={noDot(copy.hero.description)} actions={[{ kind: "primary", label: copy.hero.action, href: "#lead-form" }]} media={{ kind: "decorative", alt: "", desktop: { src: "/images/hero/retail-tech-hub/hero-api-desktop.png", placement: "contain" }, mobile: { src: "/images/hero/retail-tech-hub/hero-api-mobile.png", placement: "contain" } }} />
     <MainValues id="offers" items={copy.offers.map((item, index) => ({ ...item, description: noDot(item.description), iconSrc: `/icons/benefits/blue icons 3d/96px/${valueIcons[index]}.png` }))} />
     <AudienceScenarios id="problem" title={copy.problem.title} description={copy.problem.description} panelTitle="Проблемы ритейла" items={copy.problem.items} image={{ desktop: "/images/audience-scenarios/retail/problem-image-desktop.png?v=20261214-1125", mobile: "/images/audience-scenarios/retail/problemimage-mobile.png?v=20261214-1126", alt: "Сравнение маршрутов на карте: 8 км с экономией 10 минут и 9 км с задержкой 15 минут" }} />
