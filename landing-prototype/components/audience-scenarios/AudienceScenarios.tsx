@@ -10,7 +10,7 @@ export type AudienceScenariosProps = {
   image?: { desktop: string; mobile?: string; alt: string };
 };
 
-/** Optional B03 block. Omit it from the page when absent from the brief. */
+/** Optional S07 section. Omit it from the page when absent from the brief. */
 export function AudienceScenarios({ id = "audiences", title, description, panelTitle, items, image }: AudienceScenariosProps) {
   if (items.length === 0) throw new Error("AudienceScenarios requires at least one item.");
 

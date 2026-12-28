@@ -6,7 +6,7 @@
 
 Страница ритейла — `/api/business/retail/`. Порядок: S01 → S02 → S07 → S08 → S06 → S17 → S11 → S04 → S18 → S16 → S10 → S19 → S12 → S13. Основной текст находится в `content/retail-editor.ts`, группы API — в `content/retail-api-groups.ts`, FAQ — в `content/retail-preserved-blocks.ts`; сборка — `app/api/business/retail/page.tsx`. Схема использует отдельный мобильный PNG; в табах шесть пар PNG для десктопа и телефона. Коллаж S08 — `public/images/technical-demonstration/retail/retail-platform-collage.webp`. Форма заявки пока работает как предпросмотр без CRM. Проверка: `node check-retail.mjs`; для опубликованной сборки можно задать `PREVIEW_BASE_URL` с префиксом проекта.
 
-Страница грузового транспорта — `/api/business/truck-routes/`. Сборка находится в `app/api/business/truck-routes/page.tsx`, тексты — в `content/truck-routes-copy.json`. Первый экран, техническая демонстрация и семь табов используют отдельные изображения для десктопа и телефона из `public/images/`.
+Страница грузового транспорта — `/api/business/truck-routes/`. Сборка находится в `app/api/business/truck-routes/page.tsx`, типизированный контент — в `content/truck-routes.ts`, исходный бриф для сверки — в `content/truck-routes-copy.json`. CTA после карточек S04 показан отдельной широкой полосой `CtaStrip` по варианту из паспорта S04. Первый экран, техническая демонстрация и семь табов используют отдельные изображения для десктопа и телефона из `public/images/`.
 
 Все отдельно подключаемые иконки находятся в [`public/icons/`](public/icons/README.md). Используйте общий набор напрямую; `public/images/` содержит карты, схемы, коллажи и иллюстрации. Ранее используемые изображения предпросмотра табов сохранены отдельно в `public/images/timed-tabs/preview/`.
 
@@ -26,9 +26,9 @@
 
 `/optional-cta-form-preview` показывает [дополнительный CTA с короткой формой](../specs/optional-cta-form-spec.md) на основе полей S13. Это необязательный вариант, он не включён в канонический каталог и не используется в новой сборке акции.
 
-`/cases-preview` показывает S19 «Кейсы клиентов» с тремя опубликованными историями из [`content/cases-preview.ts`](content/cases-preview.ts). Готовый компонент [`Cases`](components/cases/Cases.tsx) принимает произвольное число карточек через `items`; на десктопе лента циклическая, на телефоне заканчивается последним кейсом или карточкой «Больше кейсов». Контракт, адаптив и правила для пустого и одиночного списка описаны в [паспорте S19](../specs/cases-spec.md).
+`/cases-preview` показывает S19 «Кейсы клиентов» с тремя историями из [`content/customer-cases.ts`](content/customer-cases.ts), собранными для предпросмотра в [`content/cases-preview.ts`](content/cases-preview.ts). Готовый компонент [`Cases`](components/cases/Cases.tsx) принимает произвольное число карточек через `items`; на десктопе лента циклическая, на телефоне заканчивается последним кейсом или карточкой «Больше кейсов». Контракт, адаптив и правила для пустого и одиночного списка описаны в [паспорте S19](../specs/cases-spec.md).
 
-Общие Header и Footer подключаются через [`app/layout.tsx`](app/layout.tsx) и [`SiteChrome`](components/site-chrome/SiteChrome.tsx); на `/geoflow-hero-preview` они скрыты, поскольку маршрут выводит собственный `CampaignHeader`. ИИ-чат подключён только на `/`; он пока показывает демонстрационный ответ и не связан с моделью. Форма заявки S13 без `action` тоже работает лишь как предпросмотр и не отправляет данные в CRM.
+Общие Header и Footer подключаются через [`app/layout.tsx`](app/layout.tsx) и [`SiteChrome`](components/site-chrome/SiteChrome.tsx); на `/geoflow-hero-preview` они скрыты, поскольку маршрут выводит собственные `CampaignHeader` и `CampaignFooter`. ИИ-чат подключён только на `/`; он пока показывает демонстрационный ответ и не связан с моделью. Форма заявки S13 без `action` тоже работает лишь как предпросмотр и не отправляет данные в CRM.
 
 ## Вспомогательный блок O01: видео в поп-апе
 

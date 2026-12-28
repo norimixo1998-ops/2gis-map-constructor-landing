@@ -81,7 +81,7 @@ export function TimedTabs({ id = "timed-tabs", title, description, items, durati
     void image.decode().catch(() => {});
   }, [activeIndex, items, visible]);
 
-  if (items.length === 0) throw new Error("TimedTabs requires at least one item.");
+  if (items.length < 5 || items.length > 7) throw new Error("TimedTabs requires 5–7 items.");
   const selected = items[activeIndex] ?? items[0];
   const select = (index: number) => {
     elapsed.current = 0;

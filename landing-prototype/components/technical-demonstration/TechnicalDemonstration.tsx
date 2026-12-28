@@ -25,7 +25,7 @@ export function TechnicalDemonstration({
   description,
   action,
   variant,
-  glowSrc = "/images/technical-demonstration/glow.png",
+  glowSrc = "/images/technical-demonstration/constructor map/glow.png",
   image,
 }: TechnicalDemonstrationProps) {
   const isShowcase = image?.layout === "showcase";

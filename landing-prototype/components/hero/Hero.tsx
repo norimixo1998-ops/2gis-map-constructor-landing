@@ -110,8 +110,8 @@ export function Hero({ eyebrow, eyebrowIconSrc, title, titleBreakAfter, descript
   return (
     <section className={`${styles.hero} ${holidayDecor ? styles.holidayHero : ""}`}>
       {holidayDecor && <div className={styles.sideGlows} aria-hidden="true">
-        <img className={styles.glowLeft} src={publicAsset("/images/hero/glow-left.png")} alt="" />
-        <img className={styles.glowRight} src={publicAsset("/images/hero/glow-right.png")} alt="" />
+        <img className={styles.glowLeft} src={publicAsset("/images/hero/geopotok-actions/glow-left.png")} alt="" />
+        <img className={styles.glowRight} src={publicAsset("/images/hero/geopotok-actions/glow-right.png")} alt="" />
       </div>}
       <div className={styles.layout}>
         <div className={styles.copy}>
@@ -142,8 +142,8 @@ export function Hero({ eyebrow, eyebrowIconSrc, title, titleBreakAfter, descript
         <div className={styles.visual}>
           <HeroImage media={media} />
           {holidayDecor && <div className={styles.snow} aria-hidden="true">
-            <img className={styles.snowDesktop} src={publicAsset("/images/hero/snow.png?v=20261202-1849")} alt="" />
-            <img className={styles.snowMobile} src={publicAsset("/images/hero/snow-mobile.png")} alt="" />
+            <img className={styles.snowDesktop} src={publicAsset("/images/hero/geopotok-actions/snow.png?v=20261202-1849")} alt="" />
+            <img className={styles.snowMobile} src={publicAsset("/images/hero/geopotok-actions/snow-mobile.png")} alt="" />
           </div>}
         </div>
       </div>

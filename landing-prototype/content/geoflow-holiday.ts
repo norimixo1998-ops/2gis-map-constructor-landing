@@ -16,8 +16,8 @@ export const hero: HeroProps = {
   media: {
     kind: "meaningful",
     alt: "Объёмная иллюстрация карты и маршрута ГеоПотока",
-    desktop: { src: "/images/hero/logistics-desktop.png", placement: "contain" },
-    mobile: { src: "/images/hero/logistics-mobile.png", placement: "contain" },
+    desktop: { src: "/images/hero/logistics/logistics-desktop.png", placement: "contain" },
+    mobile: { src: "/images/hero/logistics/logistics-mobile.png", placement: "contain" },
   },
 };
 

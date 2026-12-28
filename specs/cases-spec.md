@@ -9,7 +9,8 @@
 | [`landing-prototype/components/cases/Cases.tsx`](../landing-prototype/components/cases/Cases.tsx) | Публичный компонент `Cases`, типы `CasesProps` и `CaseItem`, карточки и управление лентой. |
 | [`landing-prototype/components/cases/Cases.module.css`](../landing-prototype/components/cases/Cases.module.css) | Сетка, адаптив, типографика, состояния и анимация. |
 | [`landing-prototype/app/cases-preview/page.tsx`](../landing-prototype/app/cases-preview/page.tsx) | Отдельный маршрут `/cases-preview` для просмотра блока. |
-| [`landing-prototype/content/cases-preview.ts`](../landing-prototype/content/cases-preview.ts) | Только демонстрационные данные предпросмотра. Данные нового лендинга хранятся в его собственном `content/<slug>.ts`. |
+| [`landing-prototype/content/customer-cases.ts`](../landing-prototype/content/customer-cases.ts) | Общие опубликованные истории, на которые ссылаются страницы ритейла, грузового транспорта и предпросмотр. |
+| [`landing-prototype/content/cases-preview.ts`](../landing-prototype/content/cases-preview.ts) | Порядок историй для отдельного предпросмотра; продуктовые маршруты его не импортируют. |
 | [`landing-prototype/public/images/cases/`](../landing-prototype/public/images/cases/) | Изображения примера и два служебных фона; изображения новых историй передаются через `items[].image`. |
 
 Порядок секций задаёт `app/<slug>/page.tsx`; страница импортирует `Cases` из `components/cases/Cases` и передаёт массив из своего файла контента. Обязательный H2 для новых применений блока: **«Как решения 2ГИС помогают нашим клиентам»**. Его передают через `title` без отраслевой подстановки и без вопросительного знака. На уже собранной странице ритейла сохраняется утверждённое исключение «Как решения 2ГИС помогают ритейлу»; это исключение не распространяется на другие страницы. Блок не зависит от конкретных трёх историй предпросмотра.
@@ -29,7 +30,7 @@
 
 | `items.length` | Результат |
 | --- | --- |
-| `0` | Секция не выводится. |
+| `0` | Не подключать S19 в маршруте. Если передать пустой массив в `Cases`, компонент выдаст явную ошибку. |
 | `1` | Одна карточка; кнопок перелистывания нет. На телефоне после неё показывается «Больше кейсов», если передан `allCases`. |
 | `2` и больше | Десктопная лента циклическая в обе стороны, порядок всегда следует `items[]`. Телефонная лента конечная: первый кейс → остальные кейсы → «Больше кейсов» при наличии `allCases`. |
 

@@ -22,8 +22,8 @@ export const hero: HeroProps = {
   media: {
     kind: "meaningful",
     alt: "Объёмная иллюстрация карты с метками и маршрутами",
-    desktop: { src: "/images/hero/constructor-desktop.png", placement: "contain" },
-    mobile: { src: "/images/hero/constructor-mobile.png", placement: "contain" },
+    desktop: { src: "/images/hero/constructor-map/constructor-desktop.png", placement: "contain" },
+    mobile: { src: "/images/hero/constructor-map/constructor-mobile.png", placement: "contain" },
   },
 };
 
@@ -76,10 +76,10 @@ export const technicalDemonstration: TechnicalDemonstrationProps = {
   description: "В Менеджере Платформы 2ГИС собраны все инструменты: конструктор карт, редактор стилей, управление ключами и статистика",
   action: { label: "Получить демо-ключ", href: "https://platform.2gis.ru/" },
   variant: "framed",
-  glowSrc: "/images/technical-demonstration/glow.png",
+  glowSrc: "/images/technical-demonstration/constructor map/glow.png",
   image: {
-    desktop: "/images/technical-demonstration/api-key-desktop.png",
-    mobile: "/images/technical-demonstration/api-key-mobile.png",
+    desktop: "/images/technical-demonstration/constructor map/api-key-desktop.png",
+    mobile: "/images/technical-demonstration/constructor map/api-key-mobile.png",
     alt: "Менеджер Платформы с настройками ключей API, редактором стилей и картой",
   },
 };

@@ -1,3 +1,5 @@
+import { customerCases } from "./customer-cases";
+
 // Только колонка «Текст от редактора» из ТЗ от 09.12.2026.
 export const retailEditor = {
   hero: {
@@ -78,3 +80,5 @@ export const retailEditor = {
     ],
   },
 };
+
+export const retailCases = [customerCases.pharmacy, customerCases.restaurant, customerCases.cafe];

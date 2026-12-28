@@ -20,8 +20,8 @@ export const hero: HeroProps = {
   media: {
     kind: "meaningful",
     alt: "Иллюстрация сервиса 2ГИС ГеоПоток:Логистика с картой и маршрутом",
-    desktop: { src: "/images/hero/logistics-desktop.png", placement: "contain" },
-    mobile: { src: "/images/hero/logistics-mobile.png", placement: "contain" },
+    desktop: { src: "/images/hero/logistics/logistics-desktop.png", placement: "contain" },
+    mobile: { src: "/images/hero/logistics/logistics-mobile.png", placement: "contain" },
   },
 };
 

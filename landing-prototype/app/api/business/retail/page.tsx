@@ -14,8 +14,7 @@ import { Cases } from "../../../../components/cases/Cases";
 import { Faq } from "../../../../components/faq/Faq";
 import { LeadForm } from "../../../../components/lead-form/LeadForm";
 import { retailApiGroups } from "../../../../content/retail-api-groups";
-import { casePreviewItems } from "../../../../content/cases-preview";
-import { retailEditor } from "../../../../content/retail-editor";
+import { retailEditor, retailCases } from "../../../../content/retail-editor";
 import { retailFaq } from "../../../../content/retail-preserved-blocks";
 import { typographContent, withoutSingleSentencePeriod } from "../../../../lib/typography";
 import styles from "./page.module.css";
@@ -28,7 +27,7 @@ const audienceIcons = ["plus-stroke", "cart-stroke", "map-pins-stroke", "route-t
 const taskIcons = ["map-stroke", "map-pin-stroke", "clock-stroke", "route-mini-map-stroke", "location-waves-north-fill", "layers-stroke"];
 const taskImages = ["Map point", "Search_map", "Zone map", "Route_two", "Facts route", "Competitor"];
 const valueIcons = ["hand_marker", "truck", "isochrone", "marker"];
-const retailCases = typographContent([casePreviewItems[1], casePreviewItems[0], casePreviewItems[2]]);
+const cases = typographContent(retailCases);
 const heroTitle = "API 2ГИС для ритейла и e-commerce";
 
 export const metadata: Metadata = {
@@ -78,7 +77,7 @@ export default function RetailPage() {
       }}
     />
     <Reasons id="reasons" title={copy.reasons.title} items={copy.reasons.items.map((text, index) => ({ text: noDot(text), iconSrc: ["/icons/benefits/green icons 3d/database.png", "/icons/benefits/green icons 3d/hand.png", "/icons/benefits/green icons 3d/target.png", "/icons/benefits/green icons 3d/handshake.png"][index] }))} />
-    <Cases id="cases" title="Как решения 2ГИС помогают ритейлу" items={retailCases} allCases={{ label: "Больше кейсов", href: "https://dev.2gis.ru/cases" }} />
+    <Cases id="cases" title="Как решения 2ГИС помогают ритейлу" items={cases} allCases={{ label: "Больше кейсов", href: "https://dev.2gis.ru/cases" }} />
     <Faq title="Вопросы и ответы" items={faqItems} />
     <LeadForm title="Расскажите о задаче — поможем её решить" productId="retail-api" productLabel="API 2ГИС для ритейла" submitLabel="Отправить заявку" />
   </main>;
